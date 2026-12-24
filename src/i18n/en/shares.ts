@@ -56,7 +56,7 @@ export const shares = {
       thanks: 'Thank you, second floor.',
     },
     title: 'Newsletters get a room of their own.',
-    body: 'Rules recognise newsletters, receipts <span class="more">(invoice, payment, order) </span>and machine notifications the moment they arrive, and set them aside on their own board. What a person wrote stays in front of you.',
+    body: 'Rules recognise newsletters, receipts <span class="more">(invoice, payment, order) </span>and machine notifications <span class="more">the moment they arrive, </span>and set them aside on their own board. What a person wrote stays in front of you.',
     chips: ['Newsletters', 'Receipts', 'Notifications'],
   },
   mailboxes: {

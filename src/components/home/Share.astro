@@ -50,7 +50,7 @@ const Drawing = scenes[problem].drawing;
           <Title as="h3">{words.title}</Title>
         </div>
       </div>
-      <div class="say__more">
+      <div class="say__more" data-words-below>
         <div class="say__before">
           {speakers.map(({ aside, when }) => <p class="say__aside" data-for={when}>{aside}</p>)}
           <p class="say__go needs-js">

@@ -259,6 +259,10 @@
       display: contents;
     }
 
+    html:not(.js) .say {
+      grid-area: auto;
+    }
+
     .say__who {
       grid-area: who;
     }
@@ -278,7 +282,9 @@
       width: 100%;
       margin-top: 18px;
     }
+  }
 
+  @media (min-width: 621px) and (max-width: 899px) {
     /* Below the scene, what is not shown takes no room. */
     html.js .share:not(.is-pain) .say__more .say__before,
     html.js .share.is-pain .say__more .say__after {
@@ -289,14 +295,139 @@
     }
   }
 
+  /* On a phone a share is one screen, before as after: the words take the room they need, and the drawing has the
+     rest, down to a size where it can still be read. */
   @media (max-width: 620px) {
-    .say__room,
-    .say__thanks {
-      font-size: var(--hand-s);
+    .share {
+      scroll-margin-top: 53px;
     }
 
-    /* Smaller, the words under the answer say it all again. */
-    .say__tags {
+    .share__inner,
+    .share--flip .share__inner {
+      grid-template-areas: "head" "stage" "more";
+      padding: 14px 20px 18px;
+    }
+
+    /* The window, without the bar of the agenda and the line above the share. */
+    html.js .share .share__inner {
+      grid-template-rows: auto minmax(262px, 1fr) auto;
+      min-height: min(100svh - 56px, 760px);
+    }
+
+    /* Who speaks, the title and the answer share one place, so that the switch stays under the thumb. */
+    .say__who {
+      grid-area: head;
+      align-self: start;
+      transition: opacity .3s;
+    }
+
+    html.js .share:not(.is-pain) .say__who {
+      opacity: 0;
+    }
+
+    .say__head {
+      margin-top: 0;
+    }
+
+    html.js .say__head .say__before {
+      position: relative;
+      align-self: start;
+      padding-top: 48px;
+    }
+
+    .say__head .say__after {
+      align-self: center;
+    }
+
+    /* The sticker lies on one line, and the room answers beside it. */
+    .say__who .badge {
+      --hello: var(--text-md);
+      grid-auto-flow: column;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .say__who .badge__name {
+      padding: 8px 9px 6px;
+      font-size: var(--hand-xs);
+    }
+
+    html.js .say__room {
+      position: absolute;
+      top: 9px;
+      right: 0;
+    }
+
+    .say__room {
+      font-size: var(--hand-xs);
+    }
+
+    .say__thanks {
+      font-size: var(--text-xl);
+    }
+
+    .say__thanks {
+      margin-top: 0;
+    }
+
+    .say .title {
+      margin-bottom: 0;
+      font-size: var(--title-share);
+      line-height: 1.02;
+    }
+
+    /* What the number in the bar and the raised hand say already, and what the words under the answer say again. */
+    .say__mine,
+    .say__quote,
+    .say .say__tags {
+      display: none;
+    }
+
+    .stage {
+      align-self: stretch;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stage .switch span {
+      min-height: 38px;
+    }
+
+    html.js .stage .scene {
+      flex: 1 1 0;
+      min-height: 0;
+    }
+
+    /* What is not shown keeps its room: nothing moves when the switch is pressed. */
+    .say__more {
+      margin-top: 8px;
+    }
+
+    .say__body {
+      margin-top: 0;
+      font-size: var(--text-sm);
+      line-height: 1.4;
+    }
+
+    .say__aside {
+      font-size: var(--text-sm);
+    }
+
+    .say__go {
+      margin-top: 10px;
+    }
+  }
+
+  /* On a short one, the drawing gives a little more. */
+  @media (max-width: 620px) and (max-height: 600px) {
+    html.js .share .share__inner {
+      grid-template-rows: auto minmax(232px, 1fr) auto;
+    }
+  }
+
+  /* On the narrowest ones, the sticker has the line for itself. */
+  @media (max-width: 349px) {
+    html.js .say__room {
       display: none;
     }
   }

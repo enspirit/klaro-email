@@ -18,6 +18,7 @@ export function runShares(): Share[] {
 
 function run(element: HTMLElement, play: Play | undefined): void {
   const stage = one('[data-stage]', element)!;
+  const words = one('[data-words-below]', element)!;
   const control = one('[data-switch]', element)!;
   const strip = one('[data-strip]');
   let live = false;
@@ -36,12 +37,16 @@ function run(element: HTMLElement, play: Play | undefined): void {
     if (live) start(after ? 'relief' : 'pain');
   };
 
-  /* Choosing is watching: the scene comes into view, and the switch stays under the hand. */
+  /* Choosing is watching: the whole share comes into view, its drawing and its words. Where it is taller than the
+     window, it goes up until the switch is under the bar, and no further. */
   const bring = () => {
-    const under = (strip?.offsetHeight ?? 0) + 12;
-    const over = stage.getBoundingClientRect().bottom - innerHeight + 14;
-    const by = Math.min(over, control.getBoundingClientRect().top - under);
-    if (by > 24) scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' });
+    const under = strip?.offsetHeight ?? 0;
+    const top = element.getBoundingClientRect().top - under;
+    const bottom = Math.max(...[stage, words].map((part) => part.getBoundingClientRect().bottom)) + 14;
+    const over = Math.min(bottom - innerHeight, control.getBoundingClientRect().top - under - 12);
+    const back = bottom - top - under <= innerHeight - under ? Math.min(0, top) : 0;
+    const by = over > 0 ? over : back;
+    if (Math.abs(by) > 8) scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' });
   };
 
   for (const choice of all<HTMLInputElement>('input', control)) {
@@ -49,8 +54,8 @@ function run(element: HTMLElement, play: Play | undefined): void {
     choice.addEventListener('change', () => {
       touched = true;
       control.classList.remove('is-nudging');
-      bring();
       show(choice.value === 'after');
+      bring();
     });
   }
 
