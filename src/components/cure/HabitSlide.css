@@ -30,7 +30,7 @@
     .cure__mine b { margin-right: .3em; color: var(--red-deep); }
   }
 
-  /* Where the habits are numbers, the number of a ticked one is red, with a dot under it. */
+  /* Where the habits are numbers, the number of a ticked one is red, with a dot at its shoulder. */
   @media (max-width: 1099px) {
     .cure .carousel { --tabs: 70px; }
     .habit-slide__lead { min-height: 0; }
@@ -40,14 +40,15 @@
     .cure .carousel__tab.is-mine::after {
       content: "";
       position: absolute;
-      left: 50%;
-      bottom: -9px;
+      top: 4px;
+      right: 4px;
       width: 6px;
       height: 6px;
-      margin-left: -3px;
       border-radius: var(--radius-pill);
       background: var(--red-deep);
     }
+
+    .cure .carousel__tab.is-mine[aria-current="true"]::after { background: var(--yolk); }
   }
 
   @media (max-width: 620px) {
