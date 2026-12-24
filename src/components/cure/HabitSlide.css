@@ -1,7 +1,11 @@
 @layer components {
   /* A window taller than a screen needs leaves some room over: a part of it goes between the lines. */
   .cure { --air: clamp(0px, (100vh - 780px) * .2, 44px); padding-bottom: var(--section-l); }
-  .cure .carousel { padding-top: calc(clamp(18px, 2.2vw, 28px) + var(--air)); scroll-margin-top: 56px; }
+  .cure .carousel { --bar: 56px; --over: calc(clamp(18px, 2.2vw, 28px) + var(--air)); padding-top: var(--over); scroll-margin-top: var(--bar); }
+
+  /* The browser goes to a slide by its address, and may do so after the script: what stands above it stays in sight,
+     the bar, and the numbers where they are on a line of their own (--tabs). */
+  .cure .slide { scroll-margin-top: calc(var(--bar) + var(--over) + var(--tabs, 0px)); }
 
   .habit-slide__lead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; min-height: 38px; }
   .habit-slide__lead h3 { font-size: var(--title-4); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; }
@@ -28,6 +32,7 @@
 
   /* Where the habits are numbers, the number of a ticked one is red, with a dot under it. */
   @media (max-width: 1099px) {
+    .cure .carousel { --tabs: 46px; }
     .habit-slide__lead { min-height: 0; }
     .cure .carousel__tab.is-mine { position: relative; color: var(--red-deep); }
     .cure .carousel__tab.is-mine[aria-current="true"] { color: var(--white); }
@@ -47,7 +52,7 @@
 
   @media (max-width: 620px) {
     .cure { --air: 0px; }
-    .cure .carousel { padding-top: 16px; scroll-margin-top: 48px; }
+    .cure .carousel { --over: 6px; --tabs: 44px; padding-top: 16px; scroll-margin-top: 46px; }
     .habit-slide .screens { margin-top: 12px; }
     .habit-slide__cures { flex-basis: 100%; }
   }
