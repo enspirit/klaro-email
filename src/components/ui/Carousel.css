@@ -84,8 +84,8 @@
     }
 
     .carousel--list :is(.carousel__nav, .carousel__tabs, .carousel__set) { display: block; }
-    .carousel--list .carousel__name { padding: 0 10px 3px; }
-    .carousel--list .carousel__group + .carousel__group { margin-top: 14px; }
+    .carousel--list .carousel__name { padding: 0 10px 9px; }
+    .carousel--list .carousel__group + .carousel__group { margin-top: 20px; }
 
     .carousel--list .carousel__tab {
       align-items: baseline;
