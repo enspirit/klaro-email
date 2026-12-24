@@ -1,7 +1,8 @@
 ---
-/** The nine habits, each with the mail clients it can be set up in, and where doing it by hand stops. A mail client
+/** The nine habits in their three groups, each with the mail clients it can be set up in, and where doing it by hand stops. A mail client
  *  without a link is an article to come. */
 import './ByHand.css';
+import Title from '../ui/Title.astro';
 import Marker from '../ui/Marker.astro';
 import Voiced from '../ui/Voiced.astro';
 import { articleOf, howTosOf } from '../../data/articles';
@@ -18,28 +19,35 @@ const list = await Promise.all(habits.map(async ({ key, cures }) => ({
   article: await articleOf(key, Astro.currentLocale),
   howTos: await howTosOf(key, Astro.currentLocale),
 })));
+const size = list.length / cure.groups.length;
+const groups = cure.groups.map((name, g) => ({ name, first: g * size, habits: list.slice(g * size, (g + 1) * size) }));
 ---
-<ol class="by-hand">
-  {list.map(({ key, cures, name, move, limit, article, howTos }) => (
-    <li>
-      <div>
-        <h2>{article ? <a href={links.habit(key)}><Marker>{name}</Marker></a> : <Marker>{name}</Marker>}</h2>
-        <p class="by-hand__move">{move}</p>
-        <p class="by-hand__cures"><span class="by-hand__say">{cure.cures}</span> {cures.map((problem) => <Fragment><q><Voiced {...problems[problem]} /></q>{' '}</Fragment>)}</p>
-      </div>
-      <div class="by-hand__how">
-        <p>
-          <span class="by-hand__say">{byHand.in}</span>
-          {clientKeys.map((client) => howTos[client]
-            ? <a class="by-hand__client" href={links.howTo(key, client)}>{clients[client].name}</a>
-            : <span class="by-hand__client by-hand__client--to-come">{clients[client].name}</span>)}
-        </p>
-        <p><span class="by-hand__say">{byHand.stops}</span> {limit}</p>
-        <p class="by-hand__go">
-          {article && <a href={links.habit(key)} aria-label={`${byHand.read}: ${name}`}>{byHand.read}</a>}
-          <a href={links.cureOf(key)} aria-label={`${byHand.see}: ${name}`}>{byHand.see}</a>
-        </p>
-      </div>
-    </li>
-  ))}
-</ol>
+{groups.map(({ name: group, first, habits: those }) => (
+  <section class="by-hand">
+    <Title as="h2" size={3}>{group}</Title>
+    <ol start={first + 1}>
+      {those.map(({ key, cures, name, move, limit, article, howTos }) => (
+        <li>
+          <div>
+            <h3>{article ? <a href={links.habit(key)}><Marker>{name}</Marker></a> : <Marker>{name}</Marker>}</h3>
+            <p class="by-hand__move">{move}</p>
+            <p class="by-hand__cures"><span class="by-hand__say">{cure.cures}</span> {cures.map((problem) => <Fragment><q><Voiced {...problems[problem]} /></q>{' '}</Fragment>)}</p>
+          </div>
+          <div class="by-hand__how">
+            <p>
+              <span class="by-hand__say">{byHand.in}</span>
+              {clientKeys.map((client) => howTos[client]
+                ? <a class="by-hand__client" href={links.howTo(key, client)}>{clients[client].name}</a>
+                : <span class="by-hand__client by-hand__client--to-come">{clients[client].name}</span>)}
+            </p>
+            <p><span class="by-hand__say">{byHand.stops}</span> {limit}</p>
+            <p class="by-hand__go">
+              {article && <a href={links.habit(key)} aria-label={`${byHand.read}: ${name}`}>{byHand.read}</a>}
+              <a href={links.cureOf(key)} aria-label={`${byHand.see}: ${name}`}>{byHand.see}</a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+))}

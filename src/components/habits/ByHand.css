@@ -1,5 +1,6 @@
 @layer components {
-  .by-hand { border-top: var(--line-thin) solid var(--ink); }
+  .by-hand + .by-hand { margin-top: var(--section); }
+  .by-hand ol { margin: 16px 0 0; padding: 0; list-style: none; border-top: var(--line-thick) solid var(--ink); }
 
   .by-hand li {
     display: grid;
@@ -9,8 +10,8 @@
     border-bottom: var(--line-thin) solid var(--ink);
   }
 
-  .by-hand h2 { font-size: var(--title-4); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
-  .by-hand h2 a { text-decoration: none; }
+  .by-hand h3 { font-size: var(--title-4); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+  .by-hand h3 a { text-decoration: none; }
   .by-hand__move { max-width: 40ch; margin-top: 8px; }
   .by-hand__how p + p { margin-top: 9px; }
   .by-hand__say { margin-right: .5em; font-size: var(--text-2xs); font-weight: 700; color: var(--ink-soft); }
