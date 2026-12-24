@@ -64,10 +64,16 @@ function run(carousel: HTMLElement): void {
     show(i);
   };
 
-  /* Asked for by hand, a slide is brought whole into the window when its carousel stands lower. */
+  /* Asked for by hand, a slide is brought whole into the window when its carousel stands lower. On a phone, where
+     it is taller than the window, the names of the slides go to the top, and it is read from its first line. */
   const whole = () => {
     const { top } = carousel.getBoundingClientRect();
-    if (phone.matches || top <= (strip?.offsetHeight ?? 0) + 6 || top + slides[at]!.offsetHeight + 40 <= innerHeight) return;
+    if (phone.matches) {
+      const by = list.getBoundingClientRect().top - (strip?.offsetHeight ?? 0) - 6;
+      scrollBy({ top: by, behavior: calm ? 'instant' : 'smooth' });
+      return;
+    }
+    if (top <= (strip?.offsetHeight ?? 0) + 6 || top + slides[at]!.offsetHeight + 40 <= innerHeight) return;
     carousel.scrollIntoView({ behavior: calm ? 'instant' : 'smooth', block: 'start' });
   };
   const choose = (i: number) => {
