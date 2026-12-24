@@ -6,6 +6,7 @@ import Closing from '../components/home/Closing.astro';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import Seo from '../components/seo/Seo.astro';
+import { config } from '../config';
 import { localeOf, wordsFor } from '../i18n';
 import { alternatesOf, type Alternate } from '../i18n/alternates';
 import { linksFor, type Links } from '../i18n/links';
@@ -30,8 +31,8 @@ const { site } = wordsFor(Astro.currentLocale);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style is:inline>@layer tokens, base, components, utilities;</style>
     <Seo {...seo} alternates={alternates} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={`${config.root}favicon.svg`} type="image/svg+xml" />
+    <link rel="sitemap" href={`${config.root}sitemap-index.xml`} />
     <link rel="alternate" type="application/rss+xml" title={site.name} href={linksFor(Astro.currentLocale).feed} />
     <slot name="head" />
     {/* Before anything is drawn: that there is a script, and who came (src/scripts/visitor.ts keeps it). */}

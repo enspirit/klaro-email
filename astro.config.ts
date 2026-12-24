@@ -11,8 +11,12 @@ if (SITE_INDEXABLE === 'true' && new URL(SITE_URL).hostname === 'localhost') {
   throw new Error('SITE_INDEXABLE is true and SITE_URL is still localhost: set the public address of the site.');
 }
 
+/* The address may have a path, when the site shares its host with others: every link then starts with it. */
+const { origin, pathname } = new URL(SITE_URL);
+
 export default defineConfig({
-  site: SITE_URL,
+  site: origin,
+  base: pathname,
   output: 'static',
   trailingSlash: 'always',
   /* Spaces between inline elements are part of the text. */

@@ -2,6 +2,8 @@ import * as env from 'astro:env/server';
 
 /* What the site was built with, under the names the pages use. Only this file reads the environment. */
 export const config = {
+  /** The path the site stands under, between slashes: / unless SITE_URL has one. */
+  root: `${import.meta.env.BASE_URL}/`.replace(/\/+$/, '/'),
   indexable: env.SITE_INDEXABLE,
   showDrafts: env.SHOW_DRAFTS,
   signupUrl: env.SIGNUP_URL,

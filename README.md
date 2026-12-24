@@ -78,6 +78,10 @@ In the Markdown, link to a page with `page:pricing`, to a habit with `habit:asid
 
 `public/og.png`, 1200 by 630: the top of the first page, without its bar. Take it again if that page changes.
 
+## The review site
+
+Each push to `main` is checked, built with the values of `.env.example`, drafts included, and put on GitHub Pages ([`review.yml`](.github/workflows/review.yml)). Anybody who has its address can read it; no page of it is to be indexed by a search engine.
+
 ## Not decided yet
 
-Where the site is hosted, and what builds it. Any static host does: it runs `npm ci && npm run build` with the variables above and serves `dist/`.
+Where the public site is hosted, and what builds it. Any static host does: it runs `npm ci && npm run build` with the variables above and serves `dist/`.

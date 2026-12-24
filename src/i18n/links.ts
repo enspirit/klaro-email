@@ -1,11 +1,12 @@
 import { defaultLocale, localeOf, wordsFor, type Locale } from '.';
+import { config } from '../config';
 import { clients, type ClientKey } from '../data/clients';
 import type { HabitKey } from '../data/habits';
 import type { PageKey } from './en/slugs';
 
 /* The addresses of the site, in a language. A slug is a word like another: each language has its own. */
 const address = (locale: Locale, ...parts: string[]) =>
-  '/' + [locale === defaultLocale ? '' : locale, ...parts].filter(Boolean).join('/') + (parts.length || locale !== defaultLocale ? '/' : '');
+  config.root + [locale === defaultLocale ? '' : locale, ...parts].filter(Boolean).join('/') + (parts.length || locale !== defaultLocale ? '/' : '');
 
 export function linksFor(current: string | undefined) {
   const locale = localeOf(current);
