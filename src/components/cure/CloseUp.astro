@@ -1,0 +1,24 @@
+---
+/** On a phone, one detail of the product instead of its screens: the one that proves the habit, ringed by hand. */
+import './CloseUp.css';
+import { getImage } from 'astro:assets';
+import { closeUps } from '../../data/closeUps';
+import type { HabitKey } from '../../data/habits';
+import { defaultLocale, localeOf, wordsFor } from '../../i18n';
+interface Props { habit: HabitKey }
+const { habit } = Astro.props;
+const { alt, caption } = wordsFor(Astro.currentLocale).closeUps[habit];
+const { rings } = closeUps[habit];
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/shots/*/close/*.png', { eager: true });
+const picture = [localeOf(Astro.currentLocale), defaultLocale].map((locale) => files[`/src/assets/shots/${locale}/close/${habit}.png`]?.default).find(Boolean);
+if (!picture) throw new Error(`No close-up of the habit "${habit}": src/data/closeUps.ts, then npm run close-ups`);
+const { src } = await getImage({ src: picture, format: 'webp' });
+---
+<figure class="close-up">
+  <div class="close-up__frame" style={`--ratio:${picture.width}/${picture.height}`}>
+    <img src={src} width={picture.width} height={picture.height} loading="lazy" decoding="async" alt={alt} />
+    {rings.map(([x, y, w, h]) => <span class="close-up__ring" aria-hidden="true" style={`--x:${x};--y:${y};--w:${w};--h:${h}`}></span>)}
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --test 'test/*.test.ts'"
+    "test": "node --test 'test/*.test.ts'",
+    "close-ups": "node scripts/close-ups.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   }
 }

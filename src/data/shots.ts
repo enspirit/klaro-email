@@ -26,6 +26,3 @@ export const naturalWidth = {
 } as const;
 
 export type ShotName = keyof typeof naturalWidth;
-
-/** The screens that say nothing on a phone: they were not taken there. */
-export const wideOnly: ShotName[] = ['mailboxes-list', 'replies'];

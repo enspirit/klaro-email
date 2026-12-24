@@ -33,6 +33,8 @@ src/data/               the problems, the habits, the mail clients, the screens:
 src/i18n/               the words and the addresses, one folder per language
 src/content/            the long texts, in Markdown: articles/ and legal/, one folder per language
 src/assets/shots/       the screens of the product, one folder per language
+                        and close/, the one detail that shows each habit on a phone: `src/data/closeUps.ts` says
+                        where it is cut and what is ringed; `npm run close-ups` cuts it
 ```
 
 ## The design system

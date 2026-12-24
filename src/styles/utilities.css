@@ -22,11 +22,11 @@
     white-space: nowrap;
   }
 
-  /* A phone is told less: "more" and "only-wide" are what it leaves out, "less" what only it says. */
+  /* A phone is told less: "more" is what it leaves out, "less" what only it says. */
   .less { display: none; }
 
   @media (max-width: 620px) {
-    .more, .only-wide { display: none; }
+    .more { display: none; }
     .less { display: inline; }
   }
 

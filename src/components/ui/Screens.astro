@@ -1,27 +1,26 @@
 ---
 /** Several screens for one thing: their names on a line, one screen at a time. A line of text may stand before the
- *  names (the slot). A screen may be too much for a phone (wideOnly), and a width left with one shows no choice. */
+ *  names (the slot). */
 import './Screens.css';
 import Shot from './Shot.astro';
 import type { ShotName } from '../../data/shots';
 import { wordsFor } from '../../i18n';
-interface Props { shots: { name: ShotName; label?: string | undefined; wideOnly?: boolean | undefined }[] }
+interface Props { shots: { name: ShotName; label?: string | undefined }[] }
 const { shots } = Astro.props;
 const { site: { carousel } } = wordsFor(Astro.currentLocale);
 const choice = shots.length > 1;
-const alone = shots.filter(({ wideOnly }) => !wideOnly).length < 2;
 ---
 <div class="screens" data-screens={choice ? '' : undefined}>
   <div class="screens__head">
     <slot />
     {choice && (
-      <div class:list={['screens__names', 'needs-js', alone && 'only-wide']} role="group" aria-label={carousel.which}>
-        {shots.map(({ label, wideOnly }, i) => <button type="button" class:list={[wideOnly && 'only-wide']} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+      <div class="screens__names needs-js" role="group" aria-label={carousel.which}>
+        {shots.map(({ label }, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
       </div>
     )}
   </div>
   <div class="screens__show" data-show>
-    {shots.map(({ name, wideOnly }) => <div class:list={['screens__one', wideOnly && 'only-wide']} data-screen><Shot name={name} /></div>)}
+    {shots.map(({ name }) => <div class="screens__one" data-screen><Shot name={name} /></div>)}
   </div>
 </div>
 <script>

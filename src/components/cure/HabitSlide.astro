@@ -1,14 +1,14 @@
 ---
 /** A habit on the cure page: its name and its move, the problems it cures, the screens where Klaro Inbox builds it
- *  in, then the two ways to take it. */
+ *  in (on a phone, one detail of them), then the two ways to take it. */
 import './HabitSlide.css';
+import CloseUp from './CloseUp.astro';
 import WaysOut from './WaysOut.astro';
 import Marker from '../ui/Marker.astro';
 import Screens from '../ui/Screens.astro';
 import Slide from '../ui/Slide.astro';
 import Voiced from '../ui/Voiced.astro';
 import type { Habit } from '../../data/habits';
-import { wideOnly } from '../../data/shots';
 import { wordsFor } from '../../i18n';
 interface Props { habit: Habit; nth: number; of: number }
 const { habit, nth, of } = Astro.props;
@@ -20,8 +20,9 @@ const words = habits[habit.key];
     <h3><Marker>{words.name}</Marker></h3>
     <p>{words.move}</p>
   </div>
-  <Screens shots={habit.shots.map((name, i) => ({ name, label: words.screens[i], wideOnly: wideOnly.includes(name) }))}>
+  <Screens shots={habit.shots.map((name, i) => ({ name, label: words.screens[i] }))}>
     <p class="habit-slide__cures">{cure.cures} {habit.cures.map((key) => <Fragment><q data-problem={key}><Voiced {...problems[key]} /></q>{' '}</Fragment>)}</p>
   </Screens>
+  <CloseUp habit={habit.key} />
   <WaysOut habit={habit.key} />
 </Slide>

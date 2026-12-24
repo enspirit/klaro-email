@@ -93,3 +93,43 @@ export const shots = {
     caption: 'On arrival, in the menu: the board Work split by category, and the board Set aside split into Newsletter, Receipt and Notification.',
   },
 };
+
+/** The one detail of the product that shows each habit on a phone: what it is, and what it proves, in a line or two. */
+export const closeUps = {
+  loop: {
+    alt: 'A conversation in Klaro Inbox: its path New, Open, Pending, Solved, with Open lit, above its three emails.',
+    caption: 'Three emails, one conversation. It stays open until it is solved.',
+  },
+  turn: {
+    alt: 'Two columns of a board: in Open every card says They wrote last, in Pending every card says We wrote last.',
+    caption: 'They wrote last: our turn. We wrote last: theirs.',
+  },
+  chase: {
+    alt: 'A sorting rule: when a conversation stands in Pending for 7 days, only if it is a quote, then it goes to Open.',
+    caption: 'A quote left unanswered for 7 days comes back to us.',
+  },
+  aside: {
+    alt: 'The board Set aside: each conversation is labelled Notification or Newsletter.',
+    caption: 'Nobody wrote these by hand. They land on a board of their own, labelled.',
+  },
+  decide: {
+    alt: 'The steps of a conversation, with their counts: New 5, Open 7, Pending 4, Solved 11, Discarded 2. Beside them, the cards of New.',
+    caption: 'Five to decide about, not hundreds of unread. One decision, and it leaves New.',
+  },
+  important: {
+    alt: 'The board Work narrowed to clients. Two cards are marked High.',
+    caption: 'Only the clients, and High says who goes first.',
+  },
+  desk: {
+    alt: 'Cards of one board, each with the mailbox it arrived in: claire, billing or contact.',
+    caption: 'One board, three mailboxes. Each card says where it arrived.',
+  },
+  split: {
+    alt: 'The menu splits the board Work into Undecided 6, Claire Martin 5 and Sam Keller 11.',
+    caption: 'Claire has 5, Sam has 11, and 6 are still to be taken.',
+  },
+  once: {
+    alt: 'The ready replies of an organisation: a standard one, an acknowledgement, and one for a question, a problem, a request and billing.',
+    caption: 'The answers you keep sending, written once and ready to use.',
+  },
+};
