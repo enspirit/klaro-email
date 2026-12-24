@@ -51,7 +51,21 @@
     .sheet { max-width: 560px; }
   }
 
+  /* On a phone, who came and the whole sheet are one screen: the stickers say what the lead would. */
   @media (max-width: 620px) {
-    .sign-in__who { gap: 22px 16px; }
+    .sign-in { padding-top: 16px; }
+    .sign-in__grid { gap: 14px; }
+    .sign-in .scrawl { font-size: var(--text-xl); }
+    .sign-in .title { margin: 2px 0 0; font-size: var(--title-line); }
+    .sign-in__lead { display: none; }
+    .sign-in__who { display: grid; grid-template-columns: 10fr 11fr; gap: 12px; margin-top: 14px; }
+
+    .sheet { padding: 20px 16px 12px; }
+    .sheet__title { font-size: var(--text-lg); }
+    .sheet__hint { margin-top: 0; font-size: var(--hand-xs); }
+    .sheet .sheet__list { margin-top: 8px; }
+    .sheet .tick { min-height: var(--control-s); padding: 3px 0; font-size: var(--text-sm); line-height: 1.2; }
+    .sheet__start { gap: 6px; margin-top: 0; padding-top: 12px; }
+    .sheet__next { font-size: var(--text-xs); line-height: 1.3; }
   }
 }

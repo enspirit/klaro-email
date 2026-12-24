@@ -35,6 +35,12 @@
   .name-sticker input:focus-visible + .name-sticker__paper { outline: 3px solid var(--ink); outline-offset: 5px; }
 
   @media (max-width: 620px) {
-    .name-sticker { --hello: 27px; }
+    /* It lies on one line; the one that was peeled is the yellow one. */
+    .name-sticker { --hello: var(--text-md); }
+    .name-sticker__paper { grid-template-columns: auto 1fr; align-items: stretch; width: 100%; min-height: var(--control-s); border-radius: var(--radius-m); }
+    .name-sticker .hello { padding: 7px 7px 5px; white-space: nowrap; }
+    .name-sticker__name { align-self: center; padding: 6px 4px; font-size: var(--text-xl); white-space: nowrap; }
+    .name-sticker__state { display: none; }
+    .name-sticker input:checked + .name-sticker__paper { background: var(--yolk); box-shadow: 4px 4px 0 var(--ink); transform: rotate(var(--tilt-on)); }
   }
 }
