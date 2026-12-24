@@ -1,0 +1,27 @@
+@layer components {
+  .ways { margin-top: var(--section); padding-top: 24px; border-top: var(--line-thick) solid var(--ink); }
+  .ways__lead { max-width: var(--measure); margin-top: 10px; font-size: var(--text-lead); }
+  .ways ul { margin: 26px 0 0; padding: 0; list-style: none; }
+  .ways li { padding: 22px 0; border-top: var(--line-thin) solid var(--ink); }
+  .ways h3 { font-size: var(--text-xl); font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
+  .ways h3 + p { max-width: 52ch; margin-top: 8px; }
+  .ways .shot { --natural: 100%; }
+
+  /* The text beside the screen says what it shows. */
+  .ways :is(.shot, .close-up) figcaption { display: none; }
+  .ways__go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 8px; font-weight: 700; }
+
+  @media (min-width: 800px) {
+    .ways li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--columns); align-items: start; }
+  }
+
+  @media (max-width: 799px) {
+    .ways :is(.shot, .close-up) { margin-top: 14px; }
+  }
+
+  /* The top of a screen taken on a phone is enough beside its text. */
+  @media (max-width: 620px) {
+    .ways__close .shot { display: none; }
+    .ways .shot--phone img { aspect-ratio: 1; object-fit: cover; object-position: 50% 0; }
+  }
+}

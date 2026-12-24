@@ -31,15 +31,18 @@
   .ways-out__hand a { background: var(--white); }
   .ways-out__hand a:hover { background: var(--yolk); }
 
+  .ways-out .ways-out__read { margin-left: auto; padding: 0 2px; border: 0; text-decoration: underline; }
+
   /* An article still to come. */
   .ways-out .ways-out__to-come { border-color: var(--ink-faint); border-style: dashed; color: var(--ink-soft); }
 
   /* On a phone the bar above has the way in already. */
   @media (max-width: 620px) {
-    .ways-out { --out: 38px; display: block; margin-top: 8px; }
+    .ways-out { --out: 38px; position: relative; display: block; margin-top: 8px; }
     .ways-out .ways-out__built { display: none; }
+    .ways-out .ways-out__read { position: absolute; top: -13px; right: 0; min-height: var(--control-s); font-size: var(--text-2xs); }
     .ways-out__hand { gap: 5px; }
     .ways-out__hand span:first-child { flex-basis: 100%; margin: 0; font-size: var(--text-2xs); }
-    .ways-out :is(a, .ways-out__to-come) { flex: 1 1 auto; justify-content: center; padding: 0 6px; font-size: var(--text-2xs); }
+    .ways-out__hand :is(a, .ways-out__to-come) { flex: 1 1 auto; justify-content: center; padding: 0 6px; font-size: var(--text-2xs); }
   }
 }

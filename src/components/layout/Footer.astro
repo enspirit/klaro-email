@@ -1,41 +1,70 @@
 ---
-/** The foot of every page: who makes it, the other pages, and the other languages once there are any. */
+/** The foot of every page: who makes it, the nine habits, the other pages, and the other languages once there are any. */
 import './Footer.css';
 import { config } from '../../config';
+import { articleOf } from '../../data/articles';
+import { habits } from '../../data/habits';
 import { languageNames, wordsFor } from '../../i18n';
 import { linksFor } from '../../i18n/links';
 import type { Alternate } from '../../i18n/alternates';
 interface Props { alternates: Alternate[] }
 const { alternates } = Astro.props;
-const { site } = wordsFor(Astro.currentLocale);
+const { site, habits: names } = wordsFor(Astro.currentLocale);
 const links = linksFor(Astro.currentLocale);
-const pages = [
-  { href: links.blog, text: site.nav.blog },
-  { href: links.habits, text: site.foot.habits },
-  { href: links.legalNotice, text: site.foot.legalNotice },
-  { href: links.privacy, text: site.foot.privacy },
-  { href: links.cookies, text: site.foot.cookies },
-  { href: links.terms, text: site.foot.terms },
+
+/* A habit leads to its article, or to the cure page while nobody can read it. */
+const nine = await Promise.all(habits.map(async ({ key }) => ({
+  href: (await articleOf(key, Astro.currentLocale)) ? links.habit(key) : links.cureOf(key),
+  text: names[key].name,
+})));
+const columns = [
+  { title: site.foot.nine, wide: true, pages: nine },
+  { title: site.foot.product, pages: [
+    { href: links.home, text: site.nav.chaos },
+    { href: links.cure, text: site.nav.cure },
+    { href: links.pricing, text: site.nav.pricing },
+    { href: links.faq, text: site.nav.faq },
+    { href: links.getStarted, text: site.nav.getStarted },
+  ] },
+  { title: site.foot.read, pages: [
+    { href: links.habits, text: site.foot.habits },
+    { href: links.blog, text: site.nav.blog },
+    { href: links.feed, text: site.foot.feed },
+  ] },
+  { title: site.foot.legal, pages: [
+    { href: links.legalNotice, text: site.foot.legalNotice },
+    { href: links.privacy, text: site.foot.privacy },
+    { href: links.cookies, text: site.foot.cookies },
+    { href: links.terms, text: site.foot.terms },
+  ] },
 ];
 ---
 <footer class="footer on-ink">
-  <div class="wrap footer__grid">
-    <div>
-      <p><b>{site.name}.</b> {site.tagline}</p>
-      <p class="footer__credit">
-        {site.name} {site.foot.by} <a href={config.klaroCardsUrl}>Klaro Cards</a> · {site.foot.engineered} <a href={config.enspiritUrl}>Enspirit</a>
-      </p>
-    </div>
-    <nav class="footer__pages" aria-label={site.foot.label}>
-      {pages.map(({ href, text }) => <a href={href}>{text}</a>)}
-    </nav>
-    {alternates.length > 1 && (
-      <nav class="footer__pages" aria-label={site.foot.languages}>
-        {alternates.map(({ locale, path }) => (
-          <a href={path} lang={locale} hreflang={locale} aria-current={path === Astro.url.pathname ? 'true' : undefined}>{languageNames[locale]}</a>
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__who">
+        <p class="footer__name"><svg viewBox="0 0 56 38" aria-hidden="true"><use href="#envelope"></use></svg>{site.name}</p>
+        <p>{site.tagline}</p>
+      </div>
+      <nav class="footer__columns" aria-label={site.foot.label}>
+        {columns.map(({ title, wide, pages }) => (
+          <div class:list={[wide && 'footer__wide']}>
+            <p class="footer__title hand">{title}</p>
+            <ul>{pages.map(({ href, text }) => <li><a href={href} aria-current={href === Astro.url.pathname ? 'page' : undefined}>{text}</a></li>)}</ul>
+          </div>
         ))}
       </nav>
-    )}
-    <p class="footer__joke">{site.foot.joke}</p>
+    </div>
+    <div class="footer__end">
+      <p>{site.name} {site.foot.by} <a href={config.klaroCardsUrl}>Klaro Cards</a> · {site.foot.engineered} <a href={config.enspiritUrl}>Enspirit</a></p>
+      {alternates.length > 1 && (
+        <nav class="footer__languages" aria-label={site.foot.languages}>
+          {alternates.map(({ locale, path }) => (
+            <a href={path} lang={locale} hreflang={locale} aria-current={path === Astro.url.pathname ? 'true' : undefined}>{languageNames[locale]}</a>
+          ))}
+        </nav>
+      )}
+      <p class="footer__joke">{site.foot.joke}</p>
+    </div>
   </div>
 </footer>

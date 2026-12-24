@@ -4,6 +4,9 @@
 import './ArticlePage.css';
 import { render } from 'astro:content';
 import Base from './Base.astro';
+import HabitsAround from '../components/habits/HabitsAround.astro';
+import InShort from '../components/habits/InShort.astro';
+import Ways from '../components/habits/Ways.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import Button from '../components/ui/Button.astro';
 import Marker from '../components/ui/Marker.astro';
@@ -23,12 +26,15 @@ import { linksFor } from '../i18n/links';
 interface Props { article: Article }
 const { article } = Astro.props;
 const { Content } = await render(article);
-const { title, description, status, habit: key, client, publishedOn, updatedOn, testedOn, sources } = article.data;
-const { articles: words, habits: names, site } = wordsFor(Astro.currentLocale);
+const { title, description, status, habit: key, client, publishedOn, updatedOn, testedOn, sources, ways } = article.data;
+const { articles: words, cure, habits: names, site } = wordsFor(Astro.currentLocale);
 const links = linksFor(Astro.currentLocale);
 const absolute = (path: string) => new URL(path, Astro.site).href;
 
 const habit = habits.find((one) => one.key === key);
+/* The page of the habit itself, not of a how-to. */
+const own = habit && !client ? habit : undefined;
+const nth = own ? habits.indexOf(own) : 0;
 const howTos = key ? await howTosOf(key, Astro.currentLocale) : {};
 const others = clientKeys.filter((one) => one !== client && howTos[one]);
 const related = (await Promise.all((habit?.related ?? []).map(async (one) => ((await articleOf(one, Astro.currentLocale)) ? [one] : [])))).flat();
@@ -63,6 +69,7 @@ const crumbs = [
       <nav class="article__crumbs" aria-label={words.crumbs}>
         {crumbs.map(({ text, href }) => <a href={href}>{text}</a>)}
       </nav>
+      {own && <p class="article__nth">{words.nth(nth + 1, habits.length)} · {cure.groups[Math.floor((nth * cure.groups.length) / habits.length)]}</p>}
       <Title as="h1" size={2}>{title}</Title>
       <p class="article__lead">{description}</p>
       <p class="article__facts">
@@ -74,9 +81,12 @@ const crumbs = [
       {status === 'draft' && <Note><Fragment set:html={client && !testedOn ? words.untested : words.draft} /></Note>}
     </header>
 
-    <Prose><Content /></Prose>
+    {own
+      ? <div class="article__body"><InShort habit={own} related={related} /><Prose><Content /></Prose></div>
+      : <Prose><Content /></Prose>}
 
-    {key && habit && (
+    {own && <Ways habit={own.key} ways={ways} />}
+    {key && habit && client && (
       <section class="article__built-in">
         <Title as="h2" size={3}>{words.builtIn.title}</Title>
         <p set:html={words.builtIn.text(names[key].name)} />
@@ -86,12 +96,13 @@ const crumbs = [
     )}
 
     <footer class="article__more">
-      {key && others.length > 0 && (
-        <p><strong>{client ? words.otherClients : words.thisHabitIn}</strong> {others.map((one) => <a href={links.howTo(key, one)}>{clients[one].name}</a>)}</p>
+      {key && client && others.length > 0 && (
+        <p><strong>{words.otherClients}</strong> {others.map((one) => <a href={links.howTo(key, one)}>{clients[one].name}</a>)}</p>
       )}
-      {related.length > 0 && <p><strong>{words.related}</strong> {related.map((one) => <a href={links.habit(one)}><Marker>{names[one].name}</Marker></a>)}</p>}
+      {!own && related.length > 0 && <p><strong>{words.related}</strong> {related.map((one) => <a href={links.habit(one)}><Marker>{names[one].name}</Marker></a>)}</p>}
       {sources.length > 0 && <p><strong>{words.sources}</strong> {sources.map(({ title: source, url }) => <a href={url}>{source}</a>)}</p>}
     </footer>
+    {own && <HabitsAround habit={own.key} />}
   </article>
   <ShotDialog />
 </Base>

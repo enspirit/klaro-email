@@ -42,7 +42,7 @@
   /* A screen taken on a phone is read as it stands: nothing to enlarge. */
   @media (max-width: 620px) {
     .shot--phone .shot__open { display: grid; pointer-events: none; }
-    .shot--phone .shot__glass { display: none; }
+    .shot--phone :is(.shot__glass, .ring) { display: none; }
     .shot--phone img { width: 100%; max-width: 390px; max-height: none; }
     .shot figcaption { margin-top: 8px; }
   }

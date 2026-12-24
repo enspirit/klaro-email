@@ -13,7 +13,12 @@ export const site = {
     getStarted: 'Get started',
   },
   foot: {
-    label: 'More pages',
+    label: 'All pages',
+    product: 'Klaro Inbox',
+    nine: 'The nine habits',
+    read: 'To read',
+    legal: 'Small print',
+    feed: 'RSS feed',
     by: 'by',
     engineered: 'Engineered by',
     habits: 'The habits, by hand',

@@ -68,6 +68,8 @@ An article is a file of `src/content/articles/<language>/`. Its frontmatter says
 | `habit` and `client` | a how-to, in one mail client | `/habits/work-or-aside/gmail/` |
 | neither | a post | `/blog/<file name>/` |
 
+The article of a habit also lists its `ways`: how Klaro Inbox can be set up for it, each with a title, a text and, where one shows it, the name of a screen (`src/data/shots.ts`).
+
 It starts with `status: draft`, and is then built only where `SHOW_DRAFTS` is true. To publish it, set `status: published` and `publishedOn`. A how-to also needs `testedOn`, the day somebody followed its steps in the mail client: the build refuses it otherwise. A link to an article nobody can read yet is shown as plain words.
 
 In the Markdown, link to a page with `page:pricing`, to a habit with `habit:aside`, and to a how-to with `how-to:aside/gmail`. The addresses follow the language.

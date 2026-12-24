@@ -1,0 +1,14 @@
+@layer components {
+  .in-short { padding: 20px 22px 24px; border: var(--line-thin) solid var(--ink); border-radius: var(--radius-l); background: var(--white); }
+  .in-short__name { font-size: var(--text-xl); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+  .in-short__move { margin-top: 8px; font-weight: 600; line-height: 1.35; }
+  .in-short dl { margin: 14px 0 18px; }
+  .in-short dl > div { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 9px 0; border-top: var(--line-thin) solid var(--ink-faint); font-size: var(--text-sm); }
+  .in-short dt { flex-basis: 100%; font-size: var(--text-2xs); font-weight: 700; color: var(--ink-soft); }
+  .in-short dd { margin: 0; font-weight: 700; }
+  .in-short q { color: var(--red-deep); }
+
+  @media (max-width: 999px) {
+    .in-short { max-width: var(--measure); margin-bottom: 26px; }
+  }
+}

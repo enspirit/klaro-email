@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { clientKeys } from './data/clients';
 import { habitKeys } from './data/habits';
+import { shotNames } from './data/shots';
 
 /* The first folder of a text is its language: src/content/<collection>/<language>/. */
 const markdown = (folder: string) => glob({ base: `./src/content/${folder}`, pattern: '**/*.md' });
@@ -26,9 +27,12 @@ const articles = defineCollection({
       testedOn: z.coerce.date().optional(),
       /** The pages of the mail client the steps come from. */
       sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
+      /** The ways a habit can be set up in Klaro Inbox, each with the screen that shows it where there is one. */
+      ways: z.array(z.object({ title: z.string(), text: z.string(), shot: z.enum(shotNames).optional() })).default([]),
       related: z.array(reference('articles')).default([]),
     })
     .refine((a) => !a.client || a.habit, 'A how-to says its habit as well as its client.')
+    .refine((a) => !a.habit || a.client || a.ways.length > 0, 'The article of a habit says how Klaro Inbox can be set up for it: ways.')
     .refine((a) => a.status === 'draft' || a.publishedOn, 'A published article says since when: publishedOn.')
     .refine((a) => a.status === 'draft' || !a.client || a.testedOn, 'A how-to is published once its steps were tried: testedOn.'),
 });

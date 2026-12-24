@@ -1,0 +1,34 @@
+---
+/** How Klaro Inbox can be set up for a habit: several ways, to choose from, with the screen that shows each. */
+import './Ways.css';
+import CloseUp from '../cure/CloseUp.astro';
+import Button from '../ui/Button.astro';
+import Shot from '../ui/Shot.astro';
+import Title from '../ui/Title.astro';
+import { closeUps } from '../../data/closeUps';
+import type { HabitKey } from '../../data/habits';
+import { rings } from '../../data/rings';
+import type { ShotName } from '../../data/shots';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+interface Props { habit: HabitKey; ways: { title: string; text: string; shot?: ShotName | undefined }[] }
+const { habit, ways } = Astro.props;
+const { articles: { ways: words, builtIn } } = wordsFor(Astro.currentLocale);
+/* The screen the close-up of the habit is cut from: a phone shows the close-up in its place. */
+const closest = closeUps[habit].from.replace('.phone', '');
+const links = linksFor(Astro.currentLocale);
+---
+<section class="ways">
+  <Title as="h2" size={3}>{words.title}</Title>
+  <p class="ways__lead">{words.lead}</p>
+  <ul>
+    {ways.map(({ title, text, shot }) => (
+      <li class:list={[shot === closest && 'ways__close']}>
+        <div><h3>{title}</h3><p>{text}</p></div>
+        {shot && <Shot name={shot} rings={rings[shot]} />}
+        {shot === closest && <CloseUp habit={habit} />}
+      </li>
+    ))}
+  </ul>
+  <p class="ways__go"><Button look="ink" href={links.getStarted}>{builtIn.go}</Button> <a href={links.cure}>{builtIn.see}</a></p>
+</section>

@@ -14,6 +14,6 @@ export const cure = {
   cures: 'It cures',
   builtIn: 'Built in, if you like it',
   byHand: 'Or by hand in',
-  readHabit: 'Read about this habit',
+  readHabit: 'Read more',
   keepMail: 'Or keep your mail: the nine habits, by hand',
 };

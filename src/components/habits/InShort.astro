@@ -1,0 +1,28 @@
+---
+/** A habit in short, beside its article: its move, what it cures, where it can be set up by hand, what goes with it. */
+import './InShort.css';
+import Button from '../ui/Button.astro';
+import Marker from '../ui/Marker.astro';
+import Voiced from '../ui/Voiced.astro';
+import { howTosOf } from '../../data/articles';
+import { clientKeys, clients } from '../../data/clients';
+import type { Habit, HabitKey } from '../../data/habits';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+interface Props { habit: Habit; related: HabitKey[] }
+const { habit, related } = Astro.props;
+const { articles: words, cure, habits: names, problems } = wordsFor(Astro.currentLocale);
+const links = linksFor(Astro.currentLocale);
+const howTos = await howTosOf(habit.key, Astro.currentLocale);
+const written = clientKeys.filter((client) => howTos[client]);
+---
+<aside class="in-short" aria-label={words.inShort}>
+  <p class="in-short__name"><Marker>{names[habit.key].name}</Marker></p>
+  <p class="in-short__move">{names[habit.key].move}</p>
+  <dl>
+    <div><dt>{cure.cures}</dt>{habit.cures.map((key) => <dd><q><Voiced {...problems[key]} /></q></dd>)}</div>
+    {written.length > 0 && <div><dt>{words.byHand.in}</dt>{written.map((client) => <dd><a href={links.howTo(habit.key, client)}>{clients[client].name}</a></dd>)}</div>}
+    {related.length > 0 && <div><dt>{words.related}</dt>{related.map((key) => <dd><a href={links.habit(key)}>{names[key].name}</a></dd>)}</div>}
+  </dl>
+  <Button look="ink" size="small" href={links.cureOf(habit.key)}>{words.byHand.see}</Button>
+</aside>

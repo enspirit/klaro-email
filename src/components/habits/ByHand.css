@@ -16,7 +16,10 @@
   .by-hand__say { margin-right: .5em; font-size: var(--text-2xs); font-weight: 700; color: var(--ink-soft); }
   .by-hand__client { display: inline-block; margin: 0 10px 3px 0; font-weight: 700; }
   .by-hand__client--to-come { padding: 1px 8px 2px; border-bottom: var(--line-thin) dashed var(--ink); background: var(--yolk-pale); font-size: .94em; font-weight: 600; }
-  .by-hand__see { font-weight: 700; text-decoration-color: var(--blue); text-decoration-thickness: 2px; }
+  .by-hand__cures { margin-top: 8px; font-size: var(--text-xs); }
+  .by-hand__cures q { margin-right: .4em; color: var(--red-deep); font-weight: 700; }
+  .by-hand__go { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .by-hand__go a { font-weight: 700; text-decoration-color: var(--blue); text-decoration-thickness: 2px; }
 
   @media (max-width: 720px) {
     .by-hand li { grid-template-columns: minmax(0, 1fr); padding: 18px 0 20px; }

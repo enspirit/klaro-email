@@ -26,3 +26,4 @@ export const naturalWidth = {
 } as const;
 
 export type ShotName = keyof typeof naturalWidth;
+export const shotNames = Object.keys(naturalWidth) as [ShotName, ...ShotName[]];

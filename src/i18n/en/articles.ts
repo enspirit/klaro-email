@@ -20,6 +20,7 @@ export const articles = {
     in: 'By hand in',
     stops: 'Where it stops',
     see: 'See it built into Klaro Inbox',
+    read: 'Read about this habit',
   },
   kinds: { habit: 'Habit', howTo: 'How-to', post: 'Article', draft: 'Draft' },
   minutes: (n: number) => `${n} min read`,
@@ -29,9 +30,16 @@ export const articles = {
   untested: '<strong>Draft, steps not tested yet.</strong> They come from the documentation of the mail client, and have to be tried in its current version.',
   crumbs: 'You are here',
   theHabit: 'The habit',
-  thisHabitIn: 'Set this habit up in',
   otherClients: 'The same habit in',
   related: 'Goes well with',
+  /** The page of a habit: where it stands among the nine, what it is in short, and how Klaro Inbox can be set up for it. */
+  nth: (n: number, of: number) => `Habit ${n} of ${of}`,
+  inShort: 'In short',
+  ways: {
+    title: 'In Klaro Inbox, your way.',
+    lead: 'Nothing here is imposed. Take what suits you, leave the rest, and change your mind later.',
+  },
+  between: 'The other habits',
   sources: 'The steps come from',
   builtIn: {
     title: 'Or have it built in.',
