@@ -1,0 +1,12 @@
+@layer components {
+  .icon { flex: none; width: 16px; height: 18px; overflow: visible; }
+  .icon path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .icon--left { transform: rotate(90deg); }
+  .icon--right { transform: rotate(-90deg); }
+
+  .icon--tick { width: 21px; height: 20px; }
+  .icon--tick path { stroke: var(--red); stroke-width: 5; }
+
+  .icon--hand { width: 19px; height: 24px; }
+  .icon--hand path { fill: var(--white); stroke: var(--ink); stroke-width: 1.8; }
+}

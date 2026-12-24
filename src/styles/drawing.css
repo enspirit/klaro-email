@@ -1,0 +1,14 @@
+/* The drawings: ink outlines and flat fills. A drawing takes its colours from these classes,
+   and an outline that is not 2.5 wide says so in --w. The names stand alone: inside a <use>, a drawing has
+   no ancestor to be found by. */
+@layer components {
+  .o { stroke: var(--ink); stroke-width: var(--w, 2.5); stroke-linejoin: round; stroke-linecap: round; }
+  .wh { fill: var(--white); }
+  .yl { fill: var(--yolk); }
+  .sk { fill: var(--sky-deep); }
+  .pale { fill: var(--sky-pale); }
+  .rd { fill: var(--red); }
+  .bl { fill: var(--blue); }
+  .ik { fill: var(--ink); }
+  .none { fill: none; }
+}

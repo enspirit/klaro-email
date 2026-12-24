@@ -1,0 +1,8 @@
+@layer components {
+  .meeting { position: relative; border-top: var(--line-thick) solid var(--ink); }
+
+  /* Between the shares that were ticked and the others. */
+  .meeting__rest { padding: 30px 0 32px; border-top: var(--line-thick) solid var(--ink); background: var(--paper); }
+  .meeting__rest[hidden] { display: none; }
+  .meeting__rest .scrawl + p { max-width: 56ch; margin-top: 6px; }
+}

@@ -1,0 +1,8 @@
+---
+/** What is guaranteed: a short list of titles and lines, on ink. */
+import './Pledges.css';
+interface Props { list: { title: string; text: string }[] }
+---
+<ul class="pledges">
+  {Astro.props.list.map(({ title, text }) => <li><h3>{title}</h3><p set:html={text} /></li>)}
+</ul>

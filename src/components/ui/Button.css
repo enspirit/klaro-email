@@ -1,0 +1,38 @@
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: var(--control);
+    padding: 8px 22px;
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--btn-back, var(--yolk));
+    color: var(--btn-text, var(--ink));
+    font-weight: 700;
+    font-size: var(--text-body);
+    line-height: 1.1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .18s var(--spring), background-color .2s;
+  }
+
+  .btn:hover { transform: translateY(-2px) rotate(-1deg); }
+  .btn:active { transform: translateY(1px); }
+
+  /* Its look. The plain one is yellow. */
+  .btn--white { --btn-back: var(--white); }
+  .btn--red { --btn-back: var(--red); --btn-text: var(--white); }
+  .btn--ink { --btn-back: var(--ink); --btn-text: var(--white); }
+  .btn--ink:hover { --btn-back: var(--red); }
+  .btn--ghost { --btn-back: transparent; --btn-text: var(--white); border-color: var(--white); }
+  .btn--ghost:hover { --btn-back: var(--white); --btn-text: var(--ink); }
+
+  /* Its size. */
+  .btn--small { min-height: var(--control-s); padding: 6px 16px; font-size: var(--text-sm); }
+  .btn--big { min-height: var(--control-l); padding: 10px 30px; font-size: var(--text-lg); }
+  .btn--wide { width: 100%; }
+
+  .btn .icon--down { animation: nudge-down 1.6s ease-in-out infinite; }
+}

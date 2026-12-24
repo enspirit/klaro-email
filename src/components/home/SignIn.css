@@ -1,0 +1,57 @@
+@layer components {
+  .sign-in { position: relative; padding-top: var(--section-l); overflow: hidden; }
+
+  .sign-in__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .sign-in .title { margin: 10px 0 18px; }
+  .sign-in__lead { max-width: 52ch; }
+  .sign-in__who { display: flex; flex-wrap: wrap; gap: 22px 26px; margin: 30px 0 0; padding: 0; border: 0; }
+
+  /* The clipboard. */
+  .sheet {
+    position: relative;
+    margin-top: 26px;
+    padding: 34px clamp(18px, 2.4vw, 30px) 22px;
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius-s);
+    background: var(--white);
+    transform: rotate(1.1deg);
+  }
+
+  /* Its clip, and the hole in the clip. */
+  .sheet::before,
+  .sheet::after { content: ""; position: absolute; left: 50%; translate: -50%; }
+  .sheet::before { top: -19px; width: 124px; height: 34px; border-radius: 9px 9px 5px 5px; background: var(--ink); }
+  .sheet::after { top: -11px; width: 44px; height: 12px; border-radius: var(--radius-s); background: var(--paper); }
+
+  .sheet__title { font-size: var(--text-xl); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+  .sheet__hint { margin-top: 2px; font-size: var(--text-xl); line-height: 1.1; color: var(--blue); }
+  .sheet .sheet__list { margin-top: 14px; }
+  .sheet__list li { border-top: var(--line-thin) dotted var(--ink-faint); }
+
+  .sheet__start {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin-top: 4px;
+    padding-top: 18px;
+    border-top: var(--line) solid var(--ink);
+  }
+
+  .sheet__go { font-size: var(--text-lg); }
+  .sheet__next { font-size: var(--text-sm); font-weight: 500; color: var(--ink-soft); }
+
+  @media (max-width: 899px) {
+    .sign-in__grid { grid-template-columns: minmax(0, 1fr); }
+    .sheet { max-width: 560px; }
+  }
+
+  @media (max-width: 620px) {
+    .sign-in__who { gap: 22px 16px; }
+  }
+}

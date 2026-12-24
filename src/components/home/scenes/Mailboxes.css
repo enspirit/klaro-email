@@ -1,0 +1,45 @@
+@layer components {
+  .jb text {
+    font-size: 14px;
+  }
+
+  .ju-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 2 7;
+  }
+
+  /* A sleeve, over its outline. */
+  .ju-arm {
+    fill: none;
+    stroke: var(--yolk);
+    stroke-width: 10;
+    stroke-linecap: round;
+  }
+
+  .is-pain .ju-sweat {
+    animation: sweat 1.1s ease-in infinite;
+    animation-delay: var(--d);
+  }
+
+  .ju-card {
+    transition-delay: calc(1.75s + var(--i) * 180ms);
+  }
+
+  .is-pain .ju-card {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .jb {
+    transform-origin: 50% 50%;
+  }
+
+  @keyframes sweat {
+    0% { opacity: 0; transform: translate(0, 0); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--sx), 16px); }
+  }
+}

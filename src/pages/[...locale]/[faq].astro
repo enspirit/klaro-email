@@ -1,0 +1,23 @@
+---
+/** Plain answers. */
+import Base from '../../layouts/Base.astro';
+import Questions from '../../components/faq/Questions.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import { priced } from '../../config';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+import { pathsOf } from '../../i18n/paths';
+
+export const getStaticPaths = pathsOf('faq');
+const { faq, questions } = wordsFor(Astro.currentLocale);
+const list = questions(linksFor(Astro.currentLocale), priced);
+---
+<Base title={faq.title} description={faq.description} at={(to) => to.faq} chair>
+  <JsonLd slot="head" data={{
+    '@type': 'FAQPage',
+    mainEntity: list.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer.replace(/<[^>]+>/g, '') } })),
+  }} />
+  <PageHead title={faq.heading} scrawl={faq.scrawl} lead={faq.lead} />
+  <div class="wrap block"><Questions list={list} /></div>
+</Base>

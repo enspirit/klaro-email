@@ -1,0 +1,36 @@
+@layer components {
+  .is-pain .drop {
+    animation: drop .55s var(--fall) backwards;
+    animation-delay: calc(.5s + var(--i) * .2s);
+  }
+
+  .no-rain {
+    opacity: 0;
+  }
+
+  .is-pain .no-rain {
+    animation: rain 2.3s linear infinite;
+    animation-delay: var(--d);
+  }
+
+  .no-letter text.hand {
+    font-size: 21px;
+  }
+
+  .scene-noise .slip text {
+    font-size: 13.5px;
+  }
+
+  @keyframes drop {
+    /* From the top edge of the scene, not from above it: nothing falls across the switch. */
+    from { transform: translateY(calc(var(--py) * -1px - 4px)) rotate(20deg); opacity: 0; }
+    20% { opacity: 1; }
+  }
+
+  @keyframes rain {
+    0% { opacity: 0; transform: translateY(-24px) rotate(-12deg); }
+    12% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(250px) rotate(14deg); }
+  }
+}

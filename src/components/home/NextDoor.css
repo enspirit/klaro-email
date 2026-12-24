@@ -1,0 +1,29 @@
+@layer components {
+  .next-door {
+    --room: clamp(44px, 6vw, 76px);
+    padding-top: var(--room);
+    border-top: var(--line-thick) solid var(--ink);
+    overflow: hidden;
+  }
+
+  .next-door__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 20px var(--columns);
+    align-items: end;
+  }
+
+  .next-door__grid > div { padding-bottom: var(--room); }
+  .next-door .title { margin: 10px 0 14px; }
+  .next-door p { max-width: 52ch; }
+  .next-door .next-door__go { margin-top: 24px; }
+
+  .next-door__door { display: block; width: min(100%, 300px); height: auto; margin: 0 auto; overflow: visible; }
+  .next-door__door text { font-size: 15px; font-weight: 700; fill: var(--ink); }
+
+  @media (max-width: 899px) {
+    .next-door__grid { grid-template-columns: minmax(0, 1fr); }
+    .next-door__grid > div { padding-bottom: 0; }
+    .next-door__door { width: min(60%, 240px); }
+  }
+}

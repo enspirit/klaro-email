@@ -1,0 +1,66 @@
+/** The nine habits. A slug is the address of the habit's article: changing one breaks the links to it. */
+export const habits = {
+  aside: {
+    name: 'Work or aside',
+    slug: 'work-or-aside',
+    move: 'What no person wrote leaves the inbox when it arrives.',
+    limit: 'Sorted by sender or by a guess. Receipts and notifications mix with newsletters, and the rules are kept by hand.',
+    screens: ['Where it lands', 'The rules'],
+  },
+  decide: {
+    name: 'Decide now, do later',
+    slug: 'decide-now-do-later',
+    move: 'Every new email gets one decision the first time it is read.',
+    limit: 'Archived means forgotten: the decision leaves no state behind.',
+    screens: ['The step New', 'The board'],
+  },
+  turn: {
+    name: 'Whose turn',
+    slug: 'whose-turn',
+    move: 'A conversation is either ours to answer, or theirs.',
+    limit: 'Nothing flips the state when they reply.',
+    screens: ['Our turn', 'The rule'],
+  },
+  chase: {
+    name: 'Chase the silence',
+    slug: 'chase-the-silence',
+    move: 'What we wait for comes back to us when nothing came.',
+    limit: 'One reminder per email, set by hand, and it fires even if they answered.',
+    screens: [],
+  },
+  important: {
+    name: 'Important first',
+    slug: 'important-first',
+    move: 'Who writes decides the order: clients first, high before low.',
+    limit: 'By sender, not by conversation.',
+    screens: [],
+  },
+  desk: {
+    name: 'One desk for every mailbox',
+    slug: 'one-desk-for-every-mailbox',
+    move: 'Every address lands on one desk; each card names its mailbox.',
+    limit: 'A desk shared by a team needs a shared mailbox, and a tool of its own.',
+    screens: ['One board', 'Only one mailbox', 'The mailboxes'],
+  },
+  split: {
+    name: 'Split the work',
+    slug: 'split-the-work',
+    move: 'The work is cut by what decides who acts: by person, by kind.',
+    limit: 'Nobody else sees who took what: the assignments live in one person’s mail.',
+    screens: ['By person', 'By category', 'The rules'],
+  },
+  once: {
+    name: 'Answer once',
+    slug: 'answer-once',
+    move: 'A question asked twice gets a written answer, kept and reused.',
+    limit: 'A fixed text, not fitted to the email, and no acknowledgement on a team address.',
+    screens: ['The ready replies', 'A draft'],
+  },
+  loop: {
+    name: 'Close the loop',
+    slug: 'close-the-loop',
+    move: 'One card per conversation, open until both sides agree it is done.',
+    limit: 'Each email is handled on its own: archiving one hides the conversation, even when the other side still expects something.',
+    screens: [],
+  },
+};

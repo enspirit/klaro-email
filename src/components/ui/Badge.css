@@ -1,0 +1,20 @@
+@layer components {
+  .badge {
+    display: inline-grid;
+    min-width: 148px;
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius-m);
+    background: var(--white);
+    color: var(--ink);
+    text-align: center;
+    overflow: hidden;
+    transform: rotate(-3deg);
+  }
+
+  .badge__name { padding: 8px 16px 11px; font-size: var(--hand-m); line-height: 1; white-space: nowrap; }
+
+  @media (max-width: 620px) {
+    .badge { --hello: var(--text-lg); min-width: 116px; border-width: var(--line-thin); }
+    .badge__name { padding: 6px 12px 8px; font-size: var(--hand-s); }
+  }
+}

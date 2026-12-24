@@ -1,0 +1,9 @@
+---
+/** An article that is not about one habit. */
+import ArticlePage from '../../../layouts/ArticlePage.astro';
+import { isPost, slugOf } from '../../../data/articles';
+import { articlePaths } from '../../../i18n/articles';
+
+export const getStaticPaths = () => articlePaths('blog', isPost, (article) => ({ post: slugOf(article) }));
+---
+<ArticlePage article={Astro.props.article} />

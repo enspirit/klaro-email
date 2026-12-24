@@ -1,0 +1,49 @@
+@layer components {
+  .shot { position: relative; min-width: 0; }
+
+  .shot__open { position: relative; display: inline-grid; max-width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+
+  .shot img {
+    display: block;
+    width: auto;
+    max-width: min(100%, var(--natural));
+    height: auto;
+    max-height: var(--room, none);
+    border: var(--line-thin) solid var(--ink);
+    border-radius: var(--radius-m);
+    background: var(--white);
+  }
+
+  .shot__glass {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 3px 12px 4px;
+    border: var(--line-thin) solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--yolk);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .2s, transform .2s;
+  }
+
+  .shot__open:is(:hover, :focus-visible) .shot__glass { opacity: 1; transform: none; }
+  .shot figcaption { margin-top: 10px; font-size: var(--text-xs); font-weight: 500; color: var(--ink-soft); }
+
+  html:not(.js) .shot__open { cursor: default; }
+  html:not(.js) .shot__glass { display: none; }
+
+  @media (hover: none) {
+    .shot__glass { opacity: 1; transform: none; }
+  }
+
+  /* A screen taken on a phone is read as it stands: nothing to enlarge. */
+  @media (max-width: 620px) {
+    .shot--phone .shot__open { display: grid; pointer-events: none; }
+    .shot--phone .shot__glass { display: none; }
+    .shot--phone img { width: 100%; max-width: 390px; max-height: none; }
+    .shot figcaption { margin-top: 8px; }
+  }
+}

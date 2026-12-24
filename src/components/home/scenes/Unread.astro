@@ -1,0 +1,56 @@
+---
+/** "I have hundreds of unread emails." */
+import './Unread.css';
+import Envelope from '../../drawings/Envelope.astro';
+import MiniCard from '../../drawings/MiniCard.astro';
+import { place } from '../../drawings/place';
+import { wordsFor } from '../../../i18n';
+import Scene from './Scene.astro';
+
+const { scenes } = wordsFor(Astro.currentLocale);
+const heap = [
+  [22, 292, -6], [82, 294, 5], [142, 292, -3], [202, 295, 7], [262, 292, -9],
+  [52, 262, 10], [112, 264, -5], [172, 262, 4], [232, 263, -11],
+  [82, 233, -13], [142, 234, 6], [202, 232, -4],
+  [112, 203, 8], [172, 202, -10],
+  [142, 172, 3],
+] as const;
+const columns = [
+  { x: 12, name: scenes.steps.toSort, cards: 2, look: {}, lit: false },
+  { x: 98, name: scenes.steps.ours, cards: 4, look: { dot: 'yl' }, lit: true },
+  { x: 184, name: scenes.steps.theirs, cards: 5, look: { dot: 'sk' }, lit: false },
+  { x: 270, name: scenes.steps.closed, cards: 4, look: { done: true }, lit: false },
+] as const;
+/* Each envelope of the heap has its card on the board. */
+const cards = columns
+  .flatMap(({ x, cards: count, look }) => Array.from({ length: count }, (_, row) => ({ rx: x + 6, ry: 68 + row * 49, look })))
+  .map(({ look, ...order }, i) => {
+    const [px, py, pr] = heap[(i * 4) % heap.length]!;
+    return { look, at: place({ px, py, pr, ...order, i }), i };
+  });
+---
+<Scene name="unread" label={scenes.unread.label}>
+  {columns.map(({ x, name, lit }, i) => (
+    <g class="only-relief rise" style={place({ i })}>
+      <rect class="panel" x={x} y="26" width="78" height="298" rx="12"></rect>
+      {lit && <rect class="yl" x={x + 14} y="35" width="50" height="23" rx="11.5"></rect>}
+      <text class="mid" x={x + 39} y="51.5">{name}</text>
+    </g>
+  ))}
+  <g transform="translate(92 196)"><g class="un-fall" style="--d:0s"><Envelope /></g></g>
+  <g transform="translate(214 190)"><g class="un-fall" style="--d:-.85s"><Envelope /></g></g>
+  {cards.map(({ look, at, i }) => (
+    <g class="mv" style={at}>
+      <g class="jit" style={place({ i })}>
+        <g class="as-env"><Envelope /></g>
+        <g class="as-card"><MiniCard width={66} height={42} {...look} /></g>
+      </g>
+    </g>
+  ))}
+  <g class="un-count">
+    <g>
+      <rect class="o yl" x="104" y="108" width="152" height="40" rx="20"></rect>
+      <text class="mid" x="180" y="134"><tspan data-count>847</tspan> {scenes.unread.unread}</text>
+    </g>
+  </g>
+</Scene>

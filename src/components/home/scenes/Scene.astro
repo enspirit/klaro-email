@@ -1,0 +1,8 @@
+---
+/** A drawing of the meeting, 360 by 340, drawn in its relieved state: the class is-pain on the share around it
+ *  turns it back into the mess. */
+import './Scene.css';
+interface Props { name: string; label: string }
+const { name, label } = Astro.props;
+---
+<svg class={`scene scene-${name}`} viewBox="0 0 360 340" role="img" aria-label={label}><slot /></svg>

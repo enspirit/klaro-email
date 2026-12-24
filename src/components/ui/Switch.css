@@ -1,0 +1,52 @@
+@layer components {
+  .switch {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    min-width: 0;
+    margin: 0;
+    padding: 4px;
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+  }
+
+  html:not(.js) .switch { display: none; }
+
+  .switch label { position: relative; display: block; cursor: pointer; }
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+  .switch span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 6px 20px;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-body);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    transition: background-color .25s, color .25s, transform .18s var(--spring);
+  }
+
+  .switch label:hover input:not(:checked) + span { background: var(--sky); }
+  .switch input:checked + span { background: var(--ink); color: var(--white); }
+  .switch label:last-child input:checked + span { background: var(--blue); }
+  .switch input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* Untouched, it says once that it is there. */
+  .switch.is-nudging label:last-child span { animation: switch-nudge 1.1s ease-in-out 2; }
+
+  @media (max-width: 620px) {
+    .switch { display: flex; align-self: stretch; }
+    .switch label { flex: 1 1 auto; }
+    .switch label:last-child { flex-grow: 2; }
+    .switch span { padding: 6px 12px; }
+  }
+
+  @keyframes switch-nudge {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; }
+    45% { transform: scale(1.05); box-shadow: 0 0 0 7px var(--yolk); }
+  }
+}

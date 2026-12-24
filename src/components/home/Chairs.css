@@ -1,0 +1,15 @@
+@layer components {
+  .chairs { display: block; width: 100%; height: clamp(168px, 17vw, 236px); margin-top: clamp(30px, 4vw, 54px); }
+  .chairs text { font-size: 30px; fill: var(--red); }
+
+  /* They come and sit down one after the other. */
+  .chairs__sit {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: sit-down .45s calc(var(--i) * 70ms) var(--spring) backwards;
+  }
+
+  @keyframes sit-down {
+    from { opacity: 0; transform: translateY(26px) scale(.7); }
+  }
+}

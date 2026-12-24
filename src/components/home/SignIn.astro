@@ -1,0 +1,47 @@
+---
+/** The sign-in sheet: who came, and what bothers them. */
+import './SignIn.css';
+import Chairs from './Chairs.astro';
+import NameSticker from './NameSticker.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Scrawl from '../ui/Scrawl.astro';
+import Tick from '../ui/Tick.astro';
+import Title from '../ui/Title.astro';
+import Voiced from '../ui/Voiced.astro';
+import { problems } from '../../data/problems';
+import { wordsFor } from '../../i18n';
+
+const { home, problems: words } = wordsFor(Astro.currentLocale);
+const { signIn, start } = home;
+const [first] = start as [string, string][];
+---
+<section class="sign-in" id="sign-in">
+  <div class="wrap sign-in__grid">
+    <div>
+      <Scrawl>{signIn.scrawl}</Scrawl>
+      <Title as="h2">{signIn.title}</Title>
+      <p class="sign-in__lead" set:html={signIn.lead} />
+      <fieldset class="sign-in__who needs-js">
+        <legend class="sr-only">{signIn.whoLabel}</legend>
+        <NameSticker value="alone" says={signIn.came} {...signIn.alone} unpeeled={signIn.unpeeled} tilt={2} checked />
+        <NameSticker value="team" says={signIn.came} {...signIn.team} unpeeled={signIn.unpeeled} tilt={-2} />
+      </fieldset>
+    </div>
+
+    <div class="sheet">
+      <p class="sheet__title"><Voiced {...signIn.sheet} /></p>
+      <p class="sheet__hint hand" set:html={signIn.hint} />
+      <ul class="sheet__list">
+        {problems.map(({ key, only }) => (
+          <li data-only={only}><Tick data-problem={key}><Voiced {...words[key]} /></Tick></li>
+        ))}
+      </ul>
+      <div class="sheet__start" data-start={JSON.stringify(start)}>
+        <Button class="sheet__go" look="red" href="#meeting"><span data-start-label>{first?.[0]}</span> <Icon name="down" /></Button>
+        <p class="sheet__next" data-start-note aria-live="polite">{first?.[1]}</p>
+      </div>
+    </div>
+  </div>
+  <Chairs />
+</section>

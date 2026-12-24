@@ -1,0 +1,42 @@
+---
+/** A carousel: its slides stand side by side in a scroller of their own, which snaps on each. Its tabs are a line
+ *  of names ("steps"), or a list in the margin where the window has one ("list"). Each child is a Slide. Without a
+ *  script it is that scroller; scripts/carousel.ts adds the arrows, the tabs and the keys. */
+import './Carousel.css';
+import Icon from './Icon.astro';
+import { wordsFor } from '../../i18n';
+interface Props {
+  title: string;
+  previous: string;
+  next: string;
+  tabs: { label: string; number?: string | number | undefined }[];
+  look: 'steps' | 'list';
+}
+const { title, previous, next, tabs, look } = Astro.props;
+const { site: { carousel } } = wordsFor(Astro.currentLocale);
+---
+<section class={`wrap carousel carousel--${look}`} aria-roledescription="carousel" aria-label={title} data-carousel>
+  <h2 class="sr-only">{title}</h2>
+  <div class="carousel__nav needs-js">
+    <ol class="carousel__tabs" data-tabs>
+      {tabs.map(({ label, number }, i) => (
+        <li>
+          <button type="button" class="carousel__tab" title={label} aria-current={i === 0 ? 'true' : undefined}>
+            {number !== undefined && <b>{number}</b>}<span>{label}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <div class="carousel__arrows">
+      <p class="sr-only" aria-live="polite"><b data-now>1</b> {carousel.of} {tabs.length}</p>
+      <button type="button" aria-label={previous} data-previous disabled><Icon name="left" /></button>
+      <button type="button" aria-label={next} data-next><Icon name="right" /></button>
+    </div>
+    <slot name="note" />
+  </div>
+  <ul class="carousel__track" tabindex="0" aria-label={`${title}: ${carousel.howTo}`} data-track><slot /></ul>
+</section>
+<script>
+  import { runCarousels } from '../../scripts/carousel';
+  runCarousels();
+</script>

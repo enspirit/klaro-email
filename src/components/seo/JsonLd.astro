@@ -1,0 +1,6 @@
+---
+/** Structured data, for search engines. */
+interface Props { data: Record<string, unknown> }
+const json = JSON.stringify({ '@context': 'https://schema.org', ...Astro.props.data }).replaceAll('<', '\\u003c');
+---
+<script type="application/ld+json" is:inline set:html={json} />

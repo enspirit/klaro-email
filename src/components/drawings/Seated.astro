@@ -1,0 +1,18 @@
+---
+/** Somebody sitting on that chair, holding a paper cup. */
+import type { Fill, Head } from './Bust.astro';
+import ChestBadge from './ChestBadge.astro';
+interface Props { head: Head; sweater: Fill }
+const { head, sweater } = Astro.props;
+---
+<rect class="o ik" x="31" y="120" width="15" height="66" rx="7"></rect>
+<rect class="o ik" x="64" y="120" width="15" height="66" rx="7"></rect>
+<rect class="o wh" x="25" y="183" width="24" height="12" rx="6"></rect>
+<rect class="o wh" x="61" y="183" width="24" height="12" rx="6"></rect>
+<rect class="o ik" x="27" y="105" width="56" height="21" rx="10"></rect>
+<path class:list={['o', sweater]} d="M27 113C24 82 34 62 55 62s31 20 28 51z"></path>
+<use href={`#head-${head}`} x="31" y="9" width="48" height="52"></use>
+<path class="o wh" d="M47 92h16l-2.5 17h-11z"></path>
+<circle class="o wh" cx="45" cy="104" r="5"></circle>
+<circle class="o wh" cx="65" cy="104" r="5"></circle>
+<ChestBadge x={63} y={72} />

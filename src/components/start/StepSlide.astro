@@ -1,0 +1,18 @@
+---
+/** A step of getting started: its number, its name and a line on one side, its screen on the other. */
+import './StepSlide.css';
+import Shot from '../ui/Shot.astro';
+import Slide from '../ui/Slide.astro';
+import type { ShotName } from '../../data/shots';
+interface Props { badge: string; title: string; text: string; shot: ShotName; nth: number; of: number }
+const { badge, title, text, shot, nth, of } = Astro.props;
+---
+<Slide class="step" nth={nth} of={of}>
+  <div class="step__text">
+    <p class="step__badge">{badge}</p>
+    <h3>{title}</h3>
+    <p class="step__say">{text}</p>
+    {Astro.slots.has('default') && <p class="step__go"><slot /></p>}
+  </div>
+  <div data-show><Shot name={shot} /></div>
+</Slide>

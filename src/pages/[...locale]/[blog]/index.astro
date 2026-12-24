@@ -1,0 +1,21 @@
+---
+/** The blog: every article that can be read, the latest first. */
+import Base from '../../../layouts/Base.astro';
+import ArticleList from '../../../components/articles/ArticleList.astro';
+import Note from '../../../components/ui/Note.astro';
+import PageHead from '../../../components/ui/PageHead.astro';
+import { articlesIn } from '../../../data/articles';
+import { wordsFor } from '../../../i18n';
+import { linksFor } from '../../../i18n/links';
+import { pathsOf } from '../../../i18n/paths';
+
+export const getStaticPaths = pathsOf('blog');
+const { articles: { blog } } = wordsFor(Astro.currentLocale);
+const list = await articlesIn(Astro.currentLocale);
+---
+<Base title={blog.title} description={blog.description} at={(to) => to.blog} indexable={list.length > 0}>
+  <PageHead title={blog.heading} scrawl={blog.scrawl} lead={blog.lead}>
+    {list.length ? <a href={linksFor(Astro.currentLocale).feed}>{blog.feed}</a> : <Note>{blog.empty}</Note>}
+  </PageHead>
+  <div class="wrap block"><ArticleList list={list} /></div>
+</Base>

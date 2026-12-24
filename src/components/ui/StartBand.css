@@ -1,0 +1,12 @@
+@layer components {
+  .start-band {
+    padding: var(--section) 0 var(--section-l);
+    border-top: var(--line-thick) solid var(--ink);
+    background: var(--yolk);
+  }
+
+  .start-band .title { font-stretch: var(--narrow); letter-spacing: -.035em; }
+  .start-band p { max-width: 52ch; margin-top: 16px; font-size: var(--text-lead); }
+  .start-band .start-band__go { margin-top: 26px; }
+  .start-band :is(.start-band__or, .start-band__missing) { font-size: var(--text-md); font-weight: 700; }
+}

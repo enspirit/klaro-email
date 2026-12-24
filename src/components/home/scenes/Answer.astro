@@ -1,0 +1,67 @@
+---
+/** "I forget to answer important emails." */
+import './Answer.css';
+import Chair from '../../drawings/Chair.astro';
+import Envelope from '../../drawings/Envelope.astro';
+import MiniCard from '../../drawings/MiniCard.astro';
+import { place } from '../../drawings/place';
+import { wordsFor } from '../../../i18n';
+import Scene from './Scene.astro';
+
+const { scenes: { answer, steps } } = wordsFor(Astro.currentLocale);
+---
+<Scene name="answer" label={answer.label}>
+  <g class="only-relief rise" style="--i:0">
+    <rect class="panel" x="24" y="26" width="146" height="146" rx="12"></rect>
+    <rect class="yl" x="36" y="35" width="50" height="23" rx="11.5"></rect>
+    <text class="mid" x="61" y="51.5">{steps.ours}</text>
+  </g>
+  <g class="only-relief rise" style="--i:1">
+    <rect class="panel" x="190" y="26" width="146" height="146" rx="12"></rect>
+    <text x="204" y="51.5">{steps.closed}</text>
+    <g transform="translate(198 70)"><MiniCard width={130} height={40} done /></g>
+  </g>
+  <g class="only-relief" style="--i:2">
+    <rect class="an-note o none" style="--w:2" x="199.25" y="119.25" width="127.5" height="37.5" rx="6" stroke-dasharray="5 6" opacity=".45"></rect>
+  </g>
+  <g class="only-pain">
+    <g class="an-spider">
+      <path class="an-thread" d="M58-14v100"></path>
+      <path class="o none" style="--w:2" d="M58 92l-11-7m11 7-12 1m12-1-10 9m10-9 11-7m-11 7 12 1m-12-1 10 9"></path>
+      <circle class="ik" cx="58" cy="92" r="6.5"></circle>
+    </g>
+    <rect class="o wh" x="246" y="22" width="92" height="98" rx="10"></rect>
+    <path class="ik" d="M247.25 50V32a8.75 8.75 0 0 1 8.75-8.75h72a8.75 8.75 0 0 1 8.75 8.75v18z"></path>
+    <text class="mid on-dark" x="292" y="42">{answer.day}</text>
+    <g class="an-flip" data-flip><text class="mid an-day" x="292" y="100" data-day>11</text></g>
+  </g>
+  <g class="mv" style={place({ px: 116, py: 120, ps: 1.3, rx: 262, ry: 214, rs: 0.72, i: 3 })}>
+    <g transform="translate(-13 -40)"><Chair /></g>
+  </g>
+  <g class="only-pain">
+    <path class="an-web" style="--d:.3s" d="M119 152 58 132M119 152 48 178M119 152 66 218M88 142c-6 8-7 15-5 23s5 14 9 20"></path>
+    <path class="an-web" style="--d:1.5s" d="M58 132c-10 15-13 30-10 46s9 28 18 40M224 228l36 12M224 228l24 40M247 236c2 9 0 15-6 21"></path>
+  </g>
+  <g class="mv" style={place({ px: 117.5, py: 145, ps: 1.9, rx: 32, ry: 70, i: 0 })}>
+    <g class="as-env">
+      <g class="o none" style="--w:1.7"><rect class="wh" x="1.5" y="1.5" width="53" height="35" rx="5"></rect><path d="M3.5 5 28 20.5 52.5 5"></path></g>
+      <g class="an-eyes ik"><circle cx="18.5" cy="24.5" r="1.8"></circle><circle cx="37.5" cy="24.5" r="1.8"></circle></g>
+      <path class="o none" style="--w:1.5" d="M24.5 31h7"></path>
+      <g transform="rotate(9 44 2)">
+        <rect class="o yl" style="--w:1.3" x="23" y="-7" width="44" height="11.5" rx="5.75"></rect>
+        <text class="mid an-important" x="45" y="1.4">{answer.important}</text>
+      </g>
+    </g>
+    <g class="as-card"><MiniCard width={130} height={40} dot="yl" /></g>
+  </g>
+  <g class="an-back only-relief" style="--i:0">
+    <g><g transform="translate(32 118)"><MiniCard width={130} height={40} dot="yl" /></g></g>
+  </g>
+  <g transform="translate(246 110)"><g class="an-reply"><Envelope width={44} /></g></g>
+  <g class="only-relief" style="--i:1">
+    <g class="an-note">
+      <path class="o none" d="M262 186c-30 30-128 30-160 2m13 9-13-9 15-3"></path>
+      {answer.back.map((line, i) => <text class="hand" x="24" y={262 + i * 24}>{line}</text>)}
+    </g>
+  </g>
+</Scene>

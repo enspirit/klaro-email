@@ -1,0 +1,24 @@
+@layer components {
+  .by-hand { border-top: var(--line-thin) solid var(--ink); }
+
+  .by-hand li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 10px clamp(20px, 4vw, 56px);
+    padding: 22px 0 24px;
+    border-bottom: var(--line-thin) solid var(--ink);
+  }
+
+  .by-hand h2 { font-size: var(--title-4); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+  .by-hand h2 a { text-decoration: none; }
+  .by-hand__move { max-width: 40ch; margin-top: 8px; }
+  .by-hand__how p + p { margin-top: 9px; }
+  .by-hand__say { margin-right: .5em; font-size: var(--text-2xs); font-weight: 700; color: var(--ink-soft); }
+  .by-hand__client { display: inline-block; margin: 0 10px 3px 0; font-weight: 700; }
+  .by-hand__client--to-come { padding: 1px 8px 2px; border-bottom: var(--line-thin) dashed var(--ink); background: var(--yolk-pale); font-size: .94em; font-weight: 600; }
+  .by-hand__see { font-weight: 700; text-decoration-color: var(--blue); text-decoration-thickness: 2px; }
+
+  @media (max-width: 720px) {
+    .by-hand li { grid-template-columns: minmax(0, 1fr); padding: 18px 0 20px; }
+  }
+}

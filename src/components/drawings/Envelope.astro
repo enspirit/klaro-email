@@ -1,0 +1,7 @@
+---
+/** An unread envelope, inside a drawing. */
+import { round } from './place';
+interface Props { width?: number }
+const { width = 56 } = Astro.props;
+---
+<use href="#envelope" width={width} height={round((width * 38) / 56)}></use>

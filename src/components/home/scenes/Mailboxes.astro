@@ -1,0 +1,54 @@
+---
+/** "I juggle several mailboxes." */
+import './Mailboxes.css';
+import Bust from '../../drawings/Bust.astro';
+import MiniCard from '../../drawings/MiniCard.astro';
+import { place } from '../../drawings/place';
+import { wordsFor } from '../../../i18n';
+import Scene from './Scene.astro';
+
+const { scenes: { mailboxes } } = wordsFor(Astro.currentLocale);
+const boxes = [{ fill: 'yl', x: 36 }, { fill: 'wh', x: 149 }, { fill: 'sk', x: 262 }] as const;
+/* The mailbox a card comes from, then its column and its row on the board. */
+const cards = ([[0, 0, 0], [1, 1, 0], [2, 2, 0], [0, 1, 1], [1, 2, 1], [2, 0, 1]] as const).map(([from, column, row], i) => ({
+  dot: boxes[from].fill,
+  at: place({ px: boxes[from].x + 18, py: 34, ps: 0.4, rx: 47 + column * 100, ry: 128 + row * 42, i }),
+}));
+const arms = ['M146 326C122 304 106 270 104 234', 'M214 326c24-22 40-56 42-92'];
+const drop = 'M0 0c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10z';
+---
+<Scene name="mailboxes" label={mailboxes.label}>
+  <defs><clipPath id="ju-clip"><rect x="-300" y="-300" width="960" height="640"></rect></clipPath></defs>
+  <g class="only-relief rise" style="--i:1">
+    <rect class="panel" x="30" y="92" width="300" height="130" rx="12"></rect>
+    <text x="46" y="116">{mailboxes.board}</text>
+  </g>
+  <g class="only-relief" style="--i:2">
+    <path class="ju-line" d="M67 58c0 20 12 22 12 34"></path>
+    <path class="ju-line" d="M180 58v34"></path>
+    <path class="ju-line" d="M293 58c0 20-12 22-12 34"></path>
+  </g>
+  {cards.map(({ dot, at }) => <g class="mv ju-card" style={at}><MiniCard width={66} height={34} dot={dot} /></g>)}
+  <g clip-path="url(#ju-clip)">
+    <g class="only-pain">
+      {arms.map((arm) => <Fragment><path class="o none" style="--w:15" d={arm}></path><path class="ju-arm" d={arm}></path></Fragment>)}
+      <circle class="o wh" cx="104" cy="229" r="9"></circle>
+      <circle class="o wh" cx="256" cy="229" r="9"></circle>
+      <g transform="translate(140 262)"><path class="ju-sweat wh" style="--d:0s;--sx:-12px" d={drop}></path></g>
+      <g transform="translate(222 256)"><path class="ju-sweat wh" style="--d:-.55s;--sx:12px" d={drop}></path></g>
+    </g>
+    <g transform="translate(120 228) scale(1.5)"><Bust head="b" sweater="yl" /></g>
+    <g class="only-relief" style="--i:21">
+      <path class="o wh" d="M222 298h26l-4 44h-18z"></path>
+      <path class="o none" d="M229 290c-3-5 3-7 0-12m11 12c-3-5 3-7 0-12"></path>
+      <circle class="o wh" cx="222" cy="322" r="8"></circle>
+    </g>
+  </g>
+  <path class="o none" d="M52 338.75h256"></path>
+  {boxes.map(({ fill, x }, i) => (
+    <g class="jb" data-slot={`${x},24`} transform={`translate(${x} 24)`}>
+      <rect class:list={['o', fill]} x="1.25" y="1.25" width="59.5" height="29.5" rx="9"></rect>
+      <text class="mid" x="31" y="21">{mailboxes.boxes[i]}</text>
+    </g>
+  ))}
+</Scene>

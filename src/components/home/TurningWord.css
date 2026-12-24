@@ -1,0 +1,37 @@
+@layer components {
+  /* The word that turns, as on the sign-in page of Klaro Inbox: its words share one cell,
+     the current one rolls up into place, the one before leaves upwards. */
+  .turning {
+    display: inline-grid;
+    overflow: clip;
+    overflow-clip-margin: .1em;
+    padding-block: .08em;
+    color: var(--yolk);
+  }
+
+  .turning__word,
+  .turning__sizer {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  .turning__word {
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform .7s var(--settle), opacity .5s ease;
+  }
+
+  .turning__word[data-state="current"] {
+    transform: none;
+    opacity: 1;
+  }
+
+  .turning__word[data-state="leaving"] {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  .turning__sizer {
+    visibility: hidden;
+  }
+}

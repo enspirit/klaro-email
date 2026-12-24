@@ -1,0 +1,38 @@
+---
+/** The empty chair, at the end of the pages that keep the tone of the meeting. After the meeting itself, it counts the hands raised. */
+import './Closing.css';
+import Chair from '../drawings/Chair.astro';
+import Button from '../ui/Button.astro';
+import Scrawl from '../ui/Scrawl.astro';
+import Title from '../ui/Title.astro';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+interface Props { counts: boolean }
+const { counts } = Astro.props;
+const { home: { chair, share }, site } = wordsFor(Astro.currentLocale);
+---
+<section class="closing" id="chair">
+  <div class="wrap closing__grid">
+    <div class="closing__text">
+      <Scrawl>{chair.scrawl}</Scrawl>
+      <Title as="h2">{chair.title}</Title>
+      <p set:html={chair.text} />
+      {counts && <p class="closing__count needs-js" data-hands={JSON.stringify(chair.count)}>{chair.count[0]}</p>}
+      <p class="closing__go"><Button look="ink" size="big" href={linksFor(Astro.currentLocale).getStarted}>{chair.go}</Button></p>
+    </div>
+    <svg class="closing__chair" viewBox="0 0 220 356" role="img" aria-label={chair.drawing}>
+      <g transform="translate(16 12) scale(1.71)"><Chair /></g>
+      <g transform="rotate(-4 110 135)">
+        <rect class="o wh" x="59" y="91" width="102" height="84" rx="8"></rect>
+        <path class="rd" d="M60.25 129v-29a7.75 7.75 0 0 1 7.75-7.75h84a7.75 7.75 0 0 1 7.75 7.75v29z"></path>
+        <text class="closing__hello" x="110" y="112">{site.hello}</text>
+        <text class="closing__says" x="110" y="124.5">{share.aloneBadge}</text>
+        <path class="o none" style="--w:2" d="M74 162h72" stroke-dasharray="1 5"></path>
+      </g>
+    </svg>
+  </div>
+</section>
+<script>
+  import { countHands } from '../../scripts/hands';
+  countHands();
+</script>

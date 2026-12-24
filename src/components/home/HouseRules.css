@@ -1,0 +1,84 @@
+@layer components {
+  .rules {
+    position: relative;
+    padding: var(--section-l) 0;
+    border-top: var(--line-thick) solid var(--ink);
+    background: var(--blue);
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  .rules__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px var(--columns); align-items: end; }
+  .rules__head .title { margin-top: 10px; }
+  .rules__lead { max-width: 46ch; font-weight: 500; }
+
+  .rules .rules__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(22px, 2.6vw, 34px);
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+
+  .rule {
+    position: relative;
+    padding: 30px 24px 24px;
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius-s);
+    background: var(--paper);
+    color: var(--ink);
+    transform: rotate(var(--tilt));
+    transform-origin: 50% 0;
+  }
+
+  /* The tape. */
+  .rule::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    width: 84px;
+    height: 26px;
+    margin-left: -42px;
+    border: var(--line-thin) solid var(--ink);
+    background: var(--yolk);
+    transform: rotate(var(--tape));
+  }
+
+  .rule svg { display: block; width: 74px; height: 74px; margin-bottom: 14px; overflow: visible; }
+  .rule__no { stroke: var(--red); stroke-width: 6; stroke-linecap: round; }
+  .rule h3 { font-size: var(--text-2xl); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+  .rule p { margin-top: 8px; font-size: var(--text-md); }
+
+  /* They are taped up when the visitor gets to the door. */
+  html.js .rule { transition: opacity .3s, transform .9s var(--spring); transition-delay: calc(var(--i) * 110ms); }
+  html.js .rules:not(.is-seen) .rule { opacity: 0; transform: translateY(-40px) rotate(calc(var(--tilt) - 9deg)); }
+
+  @media (max-width: 899px) {
+    .rules__head { grid-template-columns: minmax(0, 1fr); }
+    .rules .rules__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* On a phone they are a plain list. */
+  @media (max-width: 620px) {
+    .rules .rules__list { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 26px; }
+
+    .rule {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      column-gap: 14px;
+      padding: 15px 0 16px;
+      border: 0;
+      border-top: var(--line-thin) solid var(--white-wash);
+      border-radius: 0;
+      background: none;
+      color: inherit;
+      transform: none;
+    }
+
+    .rule::before { display: none; }
+    .rule svg { grid-row: 1 / span 2; width: 44px; height: 44px; margin: 2px 0 0; }
+    .rule h3 { font-size: var(--text-lg); }
+    .rule p { grid-column: 2; margin-top: 3px; font-size: var(--text-sm); }
+    html.js .rules:not(.is-seen) .rule { transform: translateY(14px); }
+  }
+}

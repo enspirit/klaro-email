@@ -1,0 +1,117 @@
+@layer components {
+  .stage .scene {
+    align-self: stretch;
+  }
+
+  .scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font);
+  }
+
+  .scene * {
+    transform-box: fill-box;
+  }
+
+  /* :where, so that what a drawing says of its own words always wins. */
+  :where(.scene) text {
+    font-size: 13.5px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  :where(.scene) text.hand {
+    font-family: var(--hand);
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .scene text.on-dark {
+    fill: var(--white);
+  }
+
+  .scene .mid {
+    text-anchor: middle;
+  }
+
+  .scene .panel {
+    fill: var(--white-veil);
+  }
+
+  .scene .soft {
+    fill: var(--ink);
+    opacity: .28;
+  }
+
+  .scene text.soft {
+    opacity: .6;
+  }
+
+  /* A thing that has one place in the mess and another in the order. */
+  .mv {
+    transform: translate(calc(var(--rx, 0) * 1px), calc(var(--ry, 0) * 1px)) rotate(calc(var(--rr, 0) * 1deg)) scale(var(--rs, 1));
+    transform-origin: 0 0;
+    transition: transform 1.15s var(--ease), opacity .4s;
+    transition-delay: calc(var(--go) + var(--i, 0) * var(--gap));
+  }
+
+  .is-pain .mv {
+    transform: translate(calc(var(--px, 0) * 1px), calc(var(--py, 0) * 1px)) rotate(calc(var(--pr, 0) * 1deg)) scale(var(--ps, 1));
+    transition-duration: .75s, .3s;
+    transition-delay: calc(var(--i, 0) * 25ms);
+  }
+
+  .only-pain {
+    opacity: 0;
+    transition: opacity .45s;
+  }
+
+  .is-pain .only-pain {
+    opacity: 1;
+    transition: opacity .4s .45s;
+  }
+
+  .only-relief {
+    transition: opacity .6s calc(.65s + var(--i, 0) * 130ms), transform .8s calc(.65s + var(--i, 0) * 130ms) var(--ease);
+  }
+
+  .is-pain .only-relief {
+    opacity: 0;
+    transition: opacity .25s, transform .3s;
+  }
+
+  .rise {
+    transform: none;
+  }
+
+  .is-pain .rise {
+    transform: translateY(22px);
+  }
+
+  /* An envelope becomes a card as it lands. */
+  .as-env {
+    opacity: 0;
+    transition: opacity .35s calc(var(--go) + var(--i, 0) * var(--gap) + .8s);
+  }
+
+  .as-card {
+    transition: opacity .35s calc(var(--go) + var(--i, 0) * var(--gap) + .8s);
+  }
+
+  .is-pain .as-env {
+    opacity: 1;
+    transition-delay: .15s;
+  }
+
+  .is-pain .as-card {
+    opacity: 0;
+    transition-delay: .15s;
+  }
+
+  /* Nothing moves in a scene nobody is looking at. */
+  .share:not(.is-live) .scene * {
+    animation-play-state: paused !important;
+  }
+}

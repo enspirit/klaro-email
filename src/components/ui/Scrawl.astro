@@ -1,0 +1,7 @@
+---
+/** A line written by hand above a title. */
+import './Scrawl.css';
+interface Props { tone?: 'red' | 'yolk'; big?: boolean }
+const { tone = 'red', big } = Astro.props;
+---
+<p class:list={['scrawl', tone === 'yolk' && 'scrawl--yolk', big && 'scrawl--big']}><slot /></p>

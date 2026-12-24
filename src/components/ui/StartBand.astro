@@ -1,0 +1,20 @@
+---
+/** The way in, said plainly at the end of a page. It leads to the page that says how one starts, or, at the end of
+ *  that one, to the sign-up of the product; while there is none (SIGNUP_URL), it says so. */
+import './StartBand.css';
+import Button from './Button.astro';
+import Title from './Title.astro';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+interface Props { href?: string | undefined; label?: string; id?: string; missing?: string }
+const { site } = wordsFor(Astro.currentLocale);
+const { href = linksFor(Astro.currentLocale).getStarted, label = site.startBand.go, id, missing } = Astro.props;
+---
+<section class="start-band" id={id}>
+  <div class="wrap">
+    <Title as="h2">{site.startBand.title}</Title>
+    <p set:html={site.startBand.text} />
+    {missing ? <p class="start-band__missing">{missing}</p> : <p class="start-band__go"><Button look="ink" size="big" href={href}>{label}</Button></p>}
+    {Astro.slots.has('default') && <p class="start-band__or"><slot /></p>}
+  </div>
+</section>

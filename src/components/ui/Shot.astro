@@ -1,0 +1,38 @@
+---
+/** A real screen of the product. It is never shown larger than it was taken, and opens at that size when pressed.
+ *  On a phone it gives way to the same screen taken on a phone, where there is one, which is read as it stands. The
+ *  pictures are those of the language of the page, or of the default one while that language has none. */
+import './Shot.css';
+import { getImage } from 'astro:assets';
+import { naturalWidth, type ShotName } from '../../data/shots';
+import { defaultLocale, localeOf, wordsFor } from '../../i18n';
+
+interface Props { name: ShotName; eager?: boolean }
+const { name, eager } = Astro.props;
+const { shots, site } = wordsFor(Astro.currentLocale);
+const { alt, caption } = shots[name];
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/shots/*/*.png', { eager: true });
+const find = (file: string) =>
+  [localeOf(Astro.currentLocale), defaultLocale].map((locale) => files[`/src/assets/shots/${locale}/${file}.png`]?.default).find(Boolean);
+const screen = find(name);
+if (!screen) throw new Error(`No picture for the screen "${name}": src/assets/shots/${defaultLocale}/${name}.png`);
+const phone = find(`${name}.phone`);
+
+const natural = naturalWidth[name];
+const wide = await getImage({ src: screen, format: 'webp', widths: [natural, screen.width], sizes: `(max-width: ${natural}px) 100vw, ${natural}px` });
+const narrow = phone && (await getImage({ src: phone, format: 'webp' }));
+/* The caption as the wide screen tells it, without its tags. */
+const plain = caption.replace(/<span class="less">.*?<\/span>/g, '').replace(/<[^>]+>/g, '');
+---
+<figure class:list={['shot', phone && 'shot--phone']}>
+  <button class="shot__open" type="button" data-shot={wide.src} data-caption={plain} aria-label={`${site.shot.enlargeThis} ${plain}`}>
+    <picture>
+      {narrow && phone && <source media="(max-width: 620px)" srcset={narrow.src} width={phone.width} height={phone.height} />}
+      <img src={wide.src} srcset={wide.srcSet.attribute} sizes={wide.attributes.sizes} width={screen.width} height={screen.height}
+        style={`--natural:${natural}px`} loading={eager ? 'eager' : 'lazy'} decoding="async" alt={alt} />
+    </picture>
+    <span class="shot__glass" aria-hidden="true">{site.shot.enlarge}</span>
+  </button>
+  <figcaption set:html={caption} />
+</figure>

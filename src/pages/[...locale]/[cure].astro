@@ -1,0 +1,37 @@
+---
+/** The cure: the nine habits, each with the screens where Klaro Inbox builds it in. */
+import Base from '../../layouts/Base.astro';
+import HabitSlide from '../../components/cure/HabitSlide.astro';
+import Carousel from '../../components/ui/Carousel.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import ShotDialog from '../../components/ui/ShotDialog.astro';
+import StartBand from '../../components/ui/StartBand.astro';
+import Strip from '../../components/ui/Strip.astro';
+import { habits } from '../../data/habits';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+import { pathsOf } from '../../i18n/paths';
+
+export const getStaticPaths = pathsOf('cure');
+const { cure, site, habits: words } = wordsFor(Astro.currentLocale);
+---
+<Base title={cure.title} description={cure.description} at={(to) => to.cure}>
+  <PageHead title={cure.heading} pill={cure.pill} lead={cure.lead} />
+  <div class="cure">
+    <Strip label={site.nav.cure} name={site.nav.cure} waits>
+      <a class="strip__link" href="#habits"><span class="more">{cure.part.long}</span><span class="less">{cure.part.short}</span></a>
+    </Strip>
+    <div id="habits">
+      <Carousel title={cure.carousel} previous={cure.previous} next={cure.next} look="list" tabs={habits.map(({ key }, i) => ({ label: words[key].name, number: i + 1 }))}>
+        {habits.map((habit, i) => <HabitSlide habit={habit} nth={i + 1} of={habits.length} />)}
+        <p slot="note" class="cure__mine" data-mine hidden><b aria-hidden="true">✓</b>{cure.mine}</p>
+      </Carousel>
+    </div>
+  </div>
+  <StartBand><a href={linksFor(Astro.currentLocale).habits}>{cure.keepMail}</a></StartBand>
+  <ShotDialog />
+</Base>
+<script>
+  import { markCures } from '../../scripts/marks';
+  markCures();
+</script>

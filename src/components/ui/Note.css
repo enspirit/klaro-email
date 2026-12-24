@@ -1,0 +1,11 @@
+@layer components {
+  .note {
+    width: fit-content;
+    max-width: 100%;
+    padding: 11px 18px 12px;
+    border: var(--line) dashed var(--ink);
+    border-radius: var(--radius-m);
+    background: var(--yolk);
+    font-size: var(--text-md);
+  }
+}

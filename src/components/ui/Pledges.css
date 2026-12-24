@@ -1,0 +1,18 @@
+@layer components {
+  .pledges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 30px clamp(24px, 3.5vw, 52px);
+  }
+
+  .pledges li { padding-top: 14px; border-top: var(--line-thick) solid var(--yolk); }
+  .pledges h3 { font-size: var(--text-xl); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; color: var(--yolk); }
+  .pledges p { margin-top: 7px; font-size: var(--text-md); }
+
+  @media (max-width: 620px) {
+    .pledges { gap: 16px; }
+    .pledges li { padding-top: 10px; border-top-width: var(--line-thin); }
+    .pledges h3 { font-size: var(--text-lg); }
+    .pledges p { margin-top: 3px; font-size: var(--text-sm); }
+  }
+}

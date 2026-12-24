@@ -1,0 +1,15 @@
+@layer components {
+  .hello {
+    display: block;
+    padding: .35em .6em .3em;
+    background: var(--red);
+    color: var(--white);
+    font-size: var(--hello, var(--text-xl));
+    line-height: 1;
+    text-align: center;
+    transition: background-color .25s;
+  }
+
+  .hello b { display: block; font-stretch: var(--condensed); letter-spacing: .03em; }
+  .hello span { display: block; font-size: max(.5em, 12px); font-weight: 600; }
+}

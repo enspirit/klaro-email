@@ -1,0 +1,18 @@
+---
+/** Where a screen of the product opens at its full size. Once per page that shows some; scripts/shots.ts fills it. */
+import './ShotDialog.css';
+import Button from './Button.astro';
+import { wordsFor } from '../../i18n';
+const { site: { shot } } = wordsFor(Astro.currentLocale);
+---
+<dialog class="shot-dialog on-ink" aria-label={shot.enlarged} data-shot-dialog>
+  <div class="shot-dialog__bar" data-bar>
+    <p data-shot-caption></p>
+    <Button size="small" data-close>{shot.close}</Button>
+  </div>
+  <div class="shot-dialog__stage"><img alt="" /></div>
+</dialog>
+<script>
+  import { openShots } from '../../scripts/shots';
+  openShots();
+</script>

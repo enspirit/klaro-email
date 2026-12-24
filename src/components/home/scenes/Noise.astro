@@ -1,0 +1,68 @@
+---
+/** "Newsletters and notifications bury what matters." */
+import './Noise.css';
+import { place, round } from '../../drawings/place';
+import { wordsFor } from '../../../i18n';
+import Scene from './Scene.astro';
+
+const { scenes: { noise } } = wordsFor(Astro.currentLocale);
+const kinds = [
+  { words: noise.newsletters, fill: 'yl', y: 70 },
+  { words: noise.receipts, fill: 'wh', y: 160 },
+  { words: noise.notifications, fill: 'sk', y: 250 },
+] as const;
+/* Where the slips fall in the mess, kind after kind: x, y, rotation. */
+const mess = [
+  [60, 134, -9], [186, 186, 11], [78, 172, -4],
+  [148, 142, 7], [62, 210, 6], [214, 252, -10],
+  [88, 248, 3], [164, 218, -8], [124, 278, -5],
+] as const;
+const slips = mess.map(([px, py, pr], i) => {
+  const { words, fill, y } = kinds[i % 3]!;
+  const row = Math.floor(i / 3);
+  const text = words[row]!;
+  return { text, fill, i, width: round(20 + text.length * 7.6), at: place({ px, py, pr, rx: 214 + [0, 8, 3][row]!, ry: y + 8 + row * 23, i }) };
+});
+const rain = [
+  [30, 30, 54, 'yl', '0s'], [282, 10, 46, 'sk', '-.8s'], [196, 50, 50, 'wh', '-1.5s'], [112, 0, 44, 'sk', '-.4s'], [300, 90, 40, 'yl', '-1.9s'],
+] as const;
+---
+<Scene name="noise" label={noise.label}>
+  <g class="only-relief rise" style="--i:0">
+    <rect class="panel" x="10" y="26" width="186" height="308" rx="12"></rect>
+    <text x="24" y="51.5">{noise.front}</text>
+  </g>
+  <g class="only-relief rise" style="--i:1">
+    <rect class="panel" x="204" y="26" width="146" height="308" rx="12"></rect>
+    <text x="216" y="51.5">{noise.aside}</text>
+    {kinds.map(({ y }, i) => <text class="soft" x="216" y={y + 3}>{noise.trays[i]}</text>)}
+  </g>
+  <g class="only-pain">
+    {rain.map(([x, y, width, fill, d]) => (
+      <g transform={`translate(${x} ${y})`}><g class="no-rain" style={place({ d })}><rect class:list={['o', fill]} width={width} height="18" rx="5"></rect></g></g>
+    ))}
+  </g>
+  <g class="mv no-letter" style={place({ px: 120, py: 232, pr: 5, ps: 1.1, rx: 20, ry: 178, rs: 1.1, i: 2 })}>
+    <rect class="o wh" x="1.25" y="1.25" width="147.5" height="63.5" rx="9"></rect>
+    <circle class="o sk" cx="21" cy="21" r="9"></circle>
+    <text x="37" y="26">Claire</text>
+    <text class="hand" x="14" y="53">{noise.lunch}</text>
+  </g>
+  <g class="mv no-letter" style={place({ px: 72, py: 146, ps: 1.3, rx: 20, ry: 66, rs: 1.1 })}>
+    <rect class="o wh" x="1.25" y="1.25" width="147.5" height="89.5" rx="9"></rect>
+    <circle class="o yl" cx="21" cy="21" r="9"></circle>
+    <text x="37" y="26">Sam</text>
+    {noise.talk.map((line, i) => <text class="hand" x="14" y={55 + i * 22}>{line}</text>)}
+  </g>
+  <g class="only-relief" style="--i:17">
+    {noise.people.map((line, i) => <text class="hand" x="24" y={286 + i * 24}>{line}</text>)}
+  </g>
+  {slips.map(({ text, fill, i, width, at }) => (
+    <g class="mv slip" style={at}>
+      <g class="drop" style={place({ i })}>
+        <rect class:list={['o', fill]} x="1.25" y="1.25" width={width} height="25" rx="6"></rect>
+        <text x="10" y="18.5">{text}</text>
+      </g>
+    </g>
+  ))}
+</Scene>

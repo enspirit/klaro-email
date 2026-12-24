@@ -1,0 +1,16 @@
+---
+/** The head of a page: a pill or a line by hand, the title, and what the page is about (lead, HTML). */
+import './PageHead.css';
+import Scrawl from './Scrawl.astro';
+import Tag from './Tag.astro';
+import Title from './Title.astro';
+interface Props { title: string; lead?: string; pill?: string; scrawl?: string }
+const { title, lead, pill, scrawl } = Astro.props;
+---
+<div class="wrap page-head">
+  {pill && <Tag as="p" tone="yolk" tilted>{pill}</Tag>}
+  {scrawl && <Scrawl big>{scrawl}</Scrawl>}
+  <Title as="h1">{title}</Title>
+  {lead && <p class="page-head__lead" set:html={lead} />}
+  {Astro.slots.has('default') && <div class="page-head__more"><slot /></div>}
+</div>

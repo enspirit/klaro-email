@@ -1,0 +1,8 @@
+---
+/** The red band of a name sticker: HELLO, and what it says under it. Its size is --hello. */
+import './Hello.css';
+import { wordsFor } from '../../i18n';
+interface Props { says: string }
+const { site } = wordsFor(Astro.currentLocale);
+---
+<span class="hello"><b>{site.hello}</b><span>{Astro.props.says}</span></span>

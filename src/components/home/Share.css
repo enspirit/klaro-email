@@ -1,0 +1,303 @@
+@layer components {
+  .share {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-top: var(--line-thick) solid var(--ink);
+    background: var(--red);
+    color: var(--ink);
+    scroll-margin-top: 54px;
+    /* When things start to travel towards their place, and the gap between two of them. */
+    --go: 1.25s;
+    --gap: 95ms;
+    --wx: 72%;
+    --wy: 50%;
+  }
+
+  .share--flip {
+    --wx: 28%;
+  }
+
+  /* Calm spreads from the stage when the visitor asks for the after. */
+  .share__calm {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sky);
+    clip-path: circle(150% at var(--wx) var(--wy));
+    transition: clip-path 1.8s var(--ease);
+  }
+
+  .share.is-pain .share__calm {
+    clip-path: circle(0% at var(--wx) var(--wy));
+    transition-duration: .9s;
+  }
+
+  .share__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: "say stage";
+    column-gap: clamp(28px, 5vw, 84px);
+    align-items: center;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: clamp(44px, 5.5vw, 80px) clamp(20px, 4vw, 56px) clamp(52px, 6vw, 88px);
+  }
+
+  .share--flip .share__inner {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-areas: "stage say";
+  }
+
+  .say {
+    grid-area: say;
+  }
+
+  .say__who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+  }
+
+  /* "On your sheet": this one was ticked. */
+  .say__mine {
+    transform: rotate(2deg);
+  }
+
+  .say__mine .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .share:not(.is-mine) .say__mine {
+    display: none;
+  }
+
+  /* Before and after are written in the same place, twice: the title above, the rest below
+     (on a phone the scene stands between the two). One leaves, the other comes. */
+  .say__head,
+  .say__more {
+    display: grid;
+  }
+
+  .say__head {
+    margin-top: 22px;
+  }
+
+  .say__before,
+  .say__after {
+    grid-area: 1 / 1;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .say__head > * {
+    align-self: end;
+  }
+
+  html.js .say__before {
+    color: var(--white);
+  }
+
+  .say__before {
+    transition: opacity .4s .5s, transform .5s .5s var(--ease), visibility 0s .5s;
+  }
+
+  .say__after {
+    transition: opacity .55s .85s, transform .7s .85s var(--ease), visibility 0s .85s;
+  }
+
+  html.js .share:not(.is-pain) .say__before {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-16px);
+    transition: opacity .3s, transform .35s var(--ease), visibility 0s .35s;
+  }
+
+  html.js .share.is-pain .say__after {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: opacity .25s, transform .3s var(--ease), visibility 0s .3s;
+  }
+
+  /* Without script there is no switch: the share is told first, then the answer. */
+  html:not(.js) .say {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html:not(.js) .say__head,
+  html:not(.js) .say__more {
+    display: contents;
+  }
+
+  html:not(.js) .say__who {
+    margin-bottom: 22px;
+  }
+
+  html:not(.js) .say__head .say__before {
+    order: 1;
+  }
+
+  html:not(.js) .say__more .say__before {
+    order: 2;
+  }
+
+  html:not(.js) .say__head .say__after {
+    order: 3;
+    margin-top: 28px;
+  }
+
+  html:not(.js) .say__more .say__after {
+    order: 4;
+  }
+
+  html:not(.js) .say__quote {
+    display: none;
+  }
+
+  .say .title {
+    margin-bottom: 10px;
+  }
+
+  .say__room {
+    font-size: var(--hand-m);
+    line-height: 1.05;
+  }
+
+  .say__more {
+    margin-top: 8px;
+  }
+
+  .say__aside {
+    max-width: 44ch;
+    font-size: var(--text-md);
+    font-weight: 500;
+  }
+
+  .say__go {
+    margin-top: 18px;
+  }
+
+  .say__tags {
+    margin-top: 16px;
+  }
+
+  /* A hand, raised or not. */
+  .raise .icon {
+    transition: transform .3s var(--spring);
+    transform-origin: 50% 100%;
+  }
+
+  .raise[aria-pressed="false"] .raise__on,
+  .raise[aria-pressed="true"] .raise__off {
+    display: none;
+  }
+
+  .raise[aria-pressed="true"] {
+    --btn-back: var(--yolk);
+  }
+
+  .raise[aria-pressed="true"] .icon {
+    transform: translateY(-3px) rotate(-14deg) scale(1.15);
+  }
+
+  /* After: the share is a quiet line, and the answer has the title. */
+  .say__quote {
+    max-width: 52ch;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .say__thanks {
+    margin-top: 8px;
+    font-size: var(--hand-m);
+    line-height: 1.05;
+    color: var(--blue);
+  }
+
+  .say__body {
+    max-width: 56ch;
+    margin-top: 4px;
+  }
+
+  .stage {
+    grid-area: stage;
+    display: flex;
+    gap: clamp(14px, 2vw, 24px);
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* The reply arrives, and the closed card walks back to Ours. */
+  .share[data-share="answer"] {
+    --go: .75s;
+  }
+
+  @media (max-width: 899px) {
+    /* A share on a narrow screen: who speaks, the title, the switch and the scene, then the rest. */
+    .share {
+      --wx: 50%;
+      --wy: 55%;
+    }
+
+    .share__inner,
+    .share--flip .share__inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "who" "head" "stage" "more";
+      row-gap: 0;
+      align-items: start;
+      max-width: 580px;
+      padding: 34px 20px 52px;
+    }
+
+    .say {
+      display: contents;
+    }
+
+    .say__who {
+      grid-area: who;
+    }
+
+    .say__head {
+      grid-area: head;
+      margin-top: 18px;
+    }
+
+    .say__more {
+      grid-area: more;
+      position: relative;
+      margin-top: 18px;
+    }
+
+    .stage {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    /* Below the scene, what is not shown takes no room. */
+    html.js .share:not(.is-pain) .say__more .say__before,
+    html.js .share.is-pain .say__more .say__after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .say__room,
+    .say__thanks {
+      font-size: var(--hand-s);
+    }
+
+    /* Smaller, the words under the answer say it all again. */
+    .say__tags {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,7 @@
+@layer components {
+  .title { font-weight: 800; text-wrap: balance; }
+  .title--1 { max-width: 17ch; font-size: var(--title-1); font-stretch: var(--narrow); line-height: .94; letter-spacing: -.035em; }
+  .title--2 { font-size: var(--title-2); line-height: .98; letter-spacing: -.03em; }
+  .title--3 { font-size: var(--title-3); line-height: 1; letter-spacing: -.03em; }
+  .title--4 { font-size: var(--title-4); line-height: 1.12; letter-spacing: -.025em; }
+}

@@ -1,0 +1,6 @@
+@layer components {
+  .ticked { max-width: var(--measure); margin-bottom: 26px; font-weight: 600; line-height: 1.7; }
+  .ticked a { margin-left: .5em; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .ticked a[hidden] { display: none; }
+  .ticked a:hover { color: var(--blue); }
+}

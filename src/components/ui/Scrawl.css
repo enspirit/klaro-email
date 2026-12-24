@@ -1,0 +1,13 @@
+@layer components {
+  .scrawl {
+    font-family: var(--hand);
+    font-size: var(--hand-m);
+    line-height: 1.05;
+    color: var(--red);
+    transform: rotate(-2deg);
+    transform-origin: left;
+  }
+
+  .scrawl--yolk { color: var(--yolk); }
+  .scrawl--big { font-size: var(--hand-l); }
+}

@@ -1,0 +1,47 @@
+---
+/** How one gets started, shown before the product asks for anything, and what Klaro Inbox guarantees. */
+import Base from '../../layouts/Base.astro';
+import StepSlide from '../../components/start/StepSlide.astro';
+import Ticked from '../../components/start/Ticked.astro';
+import Button from '../../components/ui/Button.astro';
+import Carousel from '../../components/ui/Carousel.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import Pledges from '../../components/ui/Pledges.astro';
+import ShotDialog from '../../components/ui/ShotDialog.astro';
+import StartBand from '../../components/ui/StartBand.astro';
+import Title from '../../components/ui/Title.astro';
+import { config } from '../../config';
+import type { ShotName } from '../../data/shots';
+import { wordsFor } from '../../i18n';
+import { pathsOf } from '../../i18n/paths';
+
+export const getStaticPaths = pathsOf('getStarted');
+const { start } = wordsFor(Astro.currentLocale);
+/* The screen of each step, in their order. */
+const shots: ShotName[] = ['start-organisation', 'start-question', 'start-proposal', 'start-mailbox', 'start-folder', 'start-boards'];
+const { steps } = start;
+const isNumber = (badge: string) => /^\d+$/.test(badge);
+---
+<Base title={start.title} description={start.description} at={(to) => to.getStarted}>
+  <PageHead title={start.heading} pill={start.pill} lead={start.lead}>
+    <Ticked />
+    <Button look="ink" size="big" href="#start-here">{start.create}</Button>
+  </PageHead>
+  <div class="steps">
+    <Carousel title={start.carousel} previous={start.previous} next={start.next} look="steps" tabs={steps.map(({ tab, badge }) => ({ label: tab, number: isNumber(badge) ? badge : undefined }))}>
+      {steps.map(({ badge, title, text }, i) => (
+        <StepSlide badge={badge} title={title} text={text} shot={shots[i]!} nth={i + 1} of={steps.length}>
+          {i === steps.length - 1 && <Button href="#start-here">{start.create}</Button>}
+        </StepSlide>
+      ))}
+    </Carousel>
+  </div>
+  <section class="band on-ink">
+    <div class="wrap">
+      <Title as="h2" size={3}>{start.guaranteesTitle}</Title>
+      <Pledges list={start.guarantees} />
+    </div>
+  </section>
+  <StartBand id="start-here" href={config.signupUrl} label={start.create} missing={config.signupUrl ? undefined : start.notYet} />
+  <ShotDialog />
+</Base>

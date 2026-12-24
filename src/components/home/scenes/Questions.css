@@ -1,0 +1,91 @@
+@layer components {
+  .qa-q {
+    transform-origin: 0 100%;
+  }
+
+  .is-pain .qa-q {
+    animation: qa-q 3.3s infinite;
+    animation-delay: calc(var(--i) * .45s);
+    opacity: 0;
+  }
+
+  .qa-q0 {
+    transition: opacity .3s;
+  }
+
+  .qa-tally line {
+    stroke: var(--white);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0;
+  }
+
+  .is-pain .qa-tally line {
+    animation: qa-tally .2s both;
+    animation-delay: calc(.3s + var(--i) * .42s);
+  }
+
+  .scene .qa-typed {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .qa-field {
+    fill: var(--sky);
+  }
+
+  .scene .qa-words {
+    font-family: var(--hand);
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  .qa-draft text {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .qa-line {
+    animation: pop-line .4s calc(2.35s + var(--i) * .28s) backwards;
+  }
+
+  .qa-send {
+    transform-origin: 50% 50%;
+    animation: nudge 1.6s 3.9s ease-in-out infinite;
+  }
+
+  .qa-wait {
+    animation: pop .5s 3.55s var(--spring) backwards;
+    transform-origin: 100% 50%;
+  }
+
+  .is-pain .qa-line,
+  .is-pain .qa-send,
+  .is-pain .qa-wait {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* What an animation would have brought in is simply there. */
+    .is-pain .qa-q,
+    .is-pain .qa-tally line {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes qa-q {
+    0% { opacity: 0; transform: scale(.5); }
+    7%, 88% { opacity: 1; transform: scale(1); }
+    96%, 100% { opacity: 0; transform: scale(1); }
+  }
+
+  @keyframes qa-tally {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pop-line {
+    from { opacity: 0; transform: translateX(-8px); }
+  }
+}

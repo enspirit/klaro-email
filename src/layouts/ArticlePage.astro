@@ -1,0 +1,97 @@
+---
+/** An article: of a habit, a how-to, or a post. Around its text stand the ways to its habit, to the same habit in the
+ *  other mail clients, to the habits that go with it, and to the cure. */
+import './ArticlePage.css';
+import { render } from 'astro:content';
+import Base from './Base.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import Button from '../components/ui/Button.astro';
+import Marker from '../components/ui/Marker.astro';
+import Note from '../components/ui/Note.astro';
+import Prose from '../components/ui/Prose.astro';
+import Shot from '../components/ui/Shot.astro';
+import ShotDialog from '../components/ui/ShotDialog.astro';
+import Title from '../components/ui/Title.astro';
+import { addressOf, articleOf, howTosOf, type Article } from '../data/articles';
+import { clientKeys, clients } from '../data/clients';
+import { habits } from '../data/habits';
+import { localeOf, wordsFor } from '../i18n';
+import { translationsOf } from '../i18n/articles';
+import { dateIn } from '../i18n/dates';
+import { linksFor } from '../i18n/links';
+
+interface Props { article: Article }
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { title, description, status, habit: key, client, publishedOn, updatedOn, testedOn, sources } = article.data;
+const { articles: words, habits: names, site } = wordsFor(Astro.currentLocale);
+const links = linksFor(Astro.currentLocale);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+
+const habit = habits.find((one) => one.key === key);
+const howTos = key ? await howTosOf(key, Astro.currentLocale) : {};
+const others = clientKeys.filter((one) => one !== client && howTos[one]);
+const related = (await Promise.all((habit?.related ?? []).map(async (one) => ((await articleOf(one, Astro.currentLocale)) ? [one] : [])))).flat();
+const parent = key && client ? await articleOf(key, Astro.currentLocale) : undefined;
+const minutes = Math.max(1, Math.round((article.body ?? '').split(/\s+/).length / 200));
+
+const crumbs = [
+  key ? { text: site.foot.habits, href: links.habits } : { text: site.nav.blog, href: links.blog },
+  ...(parent && key ? [{ text: names[key].name, href: links.habit(key) }] : []),
+];
+---
+<Base title={title} description={description} at={await translationsOf(article)} indexable={status === 'published'} article={{ publishedOn, updatedOn }}>
+  <Fragment slot="head">
+    <JsonLd data={{
+      '@type': 'Article',
+      headline: title,
+      description,
+      inLanguage: localeOf(Astro.currentLocale),
+      mainEntityOfPage: absolute(addressOf(article)),
+      ...(publishedOn && { datePublished: publishedOn.toISOString() }),
+      ...((updatedOn ?? publishedOn) && { dateModified: (updatedOn ?? publishedOn)!.toISOString() }),
+      publisher: { '@type': 'Organization', name: site.name, url: absolute(links.home) },
+    }} />
+    <JsonLd data={{
+      '@type': 'BreadcrumbList',
+      itemListElement: [...crumbs, { text: title, href: addressOf(article) }].map(({ text, href }, i) => ({ '@type': 'ListItem', position: i + 1, name: text, item: absolute(href) })),
+    }} />
+  </Fragment>
+
+  <article class="wrap article">
+    <header class="article__head">
+      <nav class="article__crumbs" aria-label={words.crumbs}>
+        {crumbs.map(({ text, href }) => <a href={href}>{text}</a>)}
+      </nav>
+      <Title as="h1" size={2}>{title}</Title>
+      <p class="article__lead">{description}</p>
+      <p class="article__facts">
+        {client ? words.kinds.howTo : key ? words.kinds.habit : words.kinds.post} · {words.minutes(minutes)}
+        {publishedOn && <Fragment> · <time datetime={publishedOn.toISOString()}>{dateIn(Astro.currentLocale, publishedOn)}</time></Fragment>}
+        {updatedOn && <Fragment> · {words.updated} {dateIn(Astro.currentLocale, updatedOn)}</Fragment>}
+        {testedOn && <Fragment> · {words.tested} {dateIn(Astro.currentLocale, testedOn)}</Fragment>}
+      </p>
+      {status === 'draft' && <Note><Fragment set:html={client && !testedOn ? words.untested : words.draft} /></Note>}
+    </header>
+
+    <Prose><Content /></Prose>
+
+    {key && habit && (
+      <section class="article__built-in">
+        <Title as="h2" size={3}>{words.builtIn.title}</Title>
+        <p set:html={words.builtIn.text(names[key].name)} />
+        <Shot name={habit.shots[0]!} />
+        <p class="article__go"><Button look="ink" href={links.getStarted}>{words.builtIn.go}</Button> <a href={links.cureOf(key)}>{words.builtIn.see}</a></p>
+      </section>
+    )}
+
+    <footer class="article__more">
+      {key && others.length > 0 && (
+        <p><strong>{client ? words.otherClients : words.thisHabitIn}</strong> {others.map((one) => <a href={links.howTo(key, one)}>{clients[one].name}</a>)}</p>
+      )}
+      {related.length > 0 && <p><strong>{words.related}</strong> {related.map((one) => <a href={links.habit(one)}><Marker>{names[one].name}</Marker></a>)}</p>}
+      {sources.length > 0 && <p><strong>{words.sources}</strong> {sources.map(({ title: source, url }) => <a href={url}>{source}</a>)}</p>}
+    </footer>
+  </article>
+  <ShotDialog />
+</Base>

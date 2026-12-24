@@ -1,0 +1,54 @@
+@layer components {
+  /* A window taller than a screen needs leaves some room over: a part of it goes between the lines. */
+  .cure { --air: clamp(0px, (100vh - 780px) * .2, 44px); padding-bottom: var(--section-l); }
+  .cure .carousel { padding-top: calc(clamp(18px, 2.2vw, 28px) + var(--air)); scroll-margin-top: 56px; }
+
+  .habit-slide__lead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; min-height: 38px; }
+  .habit-slide__lead h3 { font-size: var(--title-4); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; }
+  .habit-slide__lead p { font-size: clamp(16px, 1.35vw, 19px); font-weight: 600; line-height: 1.3; }
+
+  .habit-slide .screens__head { margin-top: calc(4px + var(--air) * .2); }
+  .habit-slide .screens__show { margin-top: calc(8px + var(--air) * .45); }
+
+  .habit-slide__cures { flex: 1 1 380px; min-width: 0; font-size: var(--text-sm); font-weight: 600; line-height: 1.35; color: var(--ink-soft); }
+  .habit-slide__cures q { margin-left: .35em; quotes: "\201C" "\201D"; color: var(--red-deep); font-size: var(--text-md); font-weight: 800; letter-spacing: -.015em; }
+
+  /* What the visitor ticked on the first page: a tick on the habits that cure it, and before its own words. */
+  .habit-slide__cures q.is-mine::before { content: "\2713\00a0" open-quote; }
+  .cure__mine { display: none; }
+
+  @media (min-width: 1100px) {
+    .cure .carousel__tab.is-mine { color: var(--ink); }
+    .cure .carousel__tab.is-mine::after { content: "\2713"; margin-left: auto; padding-left: 8px; color: var(--red-deep); font-weight: 800; }
+    .cure .carousel__tab.is-mine[aria-current="true"]::after { color: var(--ink); }
+
+    .cure__mine:not([hidden]) { display: block; margin: 14px 0 0 10px; font-size: var(--text-2xs); font-weight: 600; color: var(--ink-soft); }
+    .cure__mine b { margin-right: .3em; color: var(--red-deep); }
+  }
+
+  /* Where the habits are numbers, the number of a ticked one is red, with a dot under it. */
+  @media (max-width: 1099px) {
+    .habit-slide__lead { min-height: 0; }
+    .cure .carousel__tab.is-mine { position: relative; color: var(--red-deep); }
+    .cure .carousel__tab.is-mine[aria-current="true"] { color: var(--white); }
+
+    .cure .carousel__tab.is-mine::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -9px;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      border-radius: var(--radius-pill);
+      background: var(--red-deep);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .cure { --air: 0px; }
+    .cure .carousel { padding-top: 16px; scroll-margin-top: 48px; }
+    .habit-slide .screens { margin-top: 12px; }
+    .habit-slide__cures { flex-basis: 100%; }
+  }
+}

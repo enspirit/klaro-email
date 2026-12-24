@@ -1,0 +1,66 @@
+---
+/** "My to-dos are lost among my emails." */
+import './Todos.css';
+import Envelope from '../../drawings/Envelope.astro';
+import Pill from '../../drawings/Pill.astro';
+import { wordsFor } from '../../../i18n';
+import Scene from './Scene.astro';
+
+const { scenes: { todos, steps } } = wordsFor(Astro.currentLocale);
+const widths = [150, 110, 180, 90, 160, 130, 170, 100, 140];
+/* The list twice over, so that it scrolls without an end; its sixth line is the to-do. */
+const rows = [...widths, ...widths].map((width, i) => ({ width, y: 20 + i * 38, todo: i % 9 === 5 }));
+const stops = [[steps.toSort, 50], [steps.ours, 137], [steps.theirs, 224], [steps.closed, 310]] as const;
+const [priority, category, relationship] = todos.chips;
+---
+<Scene name="todos" label={todos.label}>
+  <defs>
+    <clipPath id="td-clip"><rect x="28" y="0" width="304" height="340"></rect></clipPath>
+    <linearGradient id="td-top" class="td-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient>
+    <linearGradient id="td-bottom" class="td-fade" x1="0" y1="1" x2="0" y2="0"><stop offset="0"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient>
+  </defs>
+  <g class="only-relief rise" style="--i:13">
+    <path class="o none" d="M137 178v42" stroke-dasharray="1 7"></path>
+    <path class="o none" d="M50 236h260"></path>
+    {stops.map(([name, x], i) => (
+      <Fragment>
+        <circle class:list={['o', i === 0 ? 'ik' : 'wh']} cx={x} cy="236" r="6"></circle>
+        <text class="mid" x={x} y="270" opacity={i === 1 ? undefined : '.62'}>{name}</text>
+      </Fragment>
+    ))}
+    <g class="td-mark"><circle class="o yl" cx="137" cy="236" r="12.5"></circle><circle class="ik" cx="137" cy="236" r="4"></circle></g>
+    <text class="hand mid" x="180" y="312">{todos.steps}</text>
+  </g>
+  <g class="only-pain">
+    <g clip-path="url(#td-clip)">
+      <g class="td-scroll">
+        {rows.map(({ width, y, todo }) => (
+          <Fragment>
+            <rect class:list={['o', todo ? 'yl' : 'wh']} x="40" y={y} width="280" height="30" rx="8"></rect>
+            {todo
+              ? <text x="54" y={y + 20}>{todos.todo}</text>
+              : <Fragment><circle class="ik" cx="57" cy={y + 15} r="5"></circle><rect class="soft" x="70" y={y + 12} width={width} height="6" rx="3"></rect></Fragment>}
+          </Fragment>
+        ))}
+      </g>
+    </g>
+    <rect x="24" y="-2" width="312" height="62" fill="url(#td-top)"></rect>
+    <rect x="24" y="280" width="312" height="62" fill="url(#td-bottom)"></rect>
+    <g transform="translate(262 150)">
+      <g class="td-glass">
+        <path class="o none" style="--w:9" d="M19 19 42 42"></path>
+        <circle class="o wh" style="--w:5" fill-opacity=".3" r="25"></circle>
+        <text class="mid" x="0" y="9">?</text>
+      </g>
+    </g>
+  </g>
+  <g class="td-card">
+    <rect class="o wh" x="40" y="22" width="280" height="150" rx="14"></rect>
+    <g transform="translate(56 38)"><Envelope width={30} /></g>
+    <text x="94" y="54" opacity=".7">{todos.wrote}</text>
+    <text class="td-title" x="56" y="98">{todos.title}</text>
+    <g class="td-chip" style="--i:0"><Pill x={56} y={122} width={108} height={28} fill="yl">{priority}</Pill></g>
+    <g class="td-chip" style="--i:1"><Pill x={170} y={122} width={72} height={28} fill="sk">{category}</Pill></g>
+    <g class="td-chip" style="--i:2"><Pill x={248} y={122} width={60} height={28}>{relationship}</Pill></g>
+  </g>
+</Scene>

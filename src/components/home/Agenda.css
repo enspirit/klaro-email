@@ -1,0 +1,75 @@
+@layer components {
+  .agenda { display: flex; flex: 1; gap: 2px clamp(2px, .8vw, 10px); counter-reset: share; }
+  .agenda li { counter-increment: share; }
+
+  .agenda a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: var(--control-s);
+    min-height: var(--control-s);
+    padding: 0 7px;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .agenda a:focus-visible { border-radius: var(--radius-pill); }
+
+  .agenda b {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: var(--line-thin) solid var(--white);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    line-height: 1;
+  }
+
+  .agenda b::before { content: counter(share); }
+  .agenda a:hover b { background: var(--white-wash); }
+
+  /* The ones that were ticked, then the one on screen. */
+  .agenda .is-mine b { border-color: var(--yolk); background: var(--yolk); color: var(--ink); }
+  .agenda .is-mine a:hover b { border-color: var(--white); background: var(--white); }
+  .agenda .is-current a { padding-right: 13px; background: var(--white); color: var(--ink); }
+  .agenda .is-current b { border-color: var(--ink); }
+
+  /* The names of the shares where there is room for six, and always for the one on screen. */
+  .agenda li:not(.is-current) span { display: none; }
+
+  .agenda__who { display: inline-flex; flex: none; border: var(--line-thin) solid var(--white); border-radius: var(--radius-pill); overflow: hidden; }
+
+  .agenda__who button {
+    min-width: 62px;
+    min-height: var(--control-s);
+    padding: 2px 14px;
+    border: 0;
+    background: transparent;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .agenda__who [aria-pressed="true"] { background: var(--white); color: var(--ink); }
+  .agenda__who [aria-pressed="false"]:hover { background: var(--white-wash); }
+  .agenda__who button:focus-visible { outline-offset: -4px; }
+
+  @media (min-width: 1180px) {
+    .agenda a, .agenda .is-current a { padding: 0 11px 0 7px; }
+    .agenda li:not(.is-current) span { display: inline; }
+  }
+
+  /* On a phone: the numbers, the one on screen lit, and the way in. */
+  @media (max-width: 620px) {
+    .agenda { justify-content: space-between; gap: 0; }
+    .agenda a, .agenda .is-current a { min-width: 36px; padding: 0 4px; }
+    .agenda .is-current span { display: none; }
+    .agenda__who { display: none; }
+  }
+}

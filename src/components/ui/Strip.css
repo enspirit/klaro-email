@@ -1,0 +1,29 @@
+@layer components {
+  .page-head + * > .strip { margin-top: clamp(30px, 5vw, 64px); }
+  .strip { position: sticky; top: 0; z-index: 30; background: var(--ink); color: var(--white); }
+
+  .strip__in {
+    display: flex;
+    align-items: center;
+    gap: 4px 18px;
+    max-width: var(--page);
+    min-height: 56px;
+    margin: 0 auto;
+    padding: 4px clamp(12px, 4vw, 56px);
+  }
+
+  .strip__label { font-size: var(--hand-s); line-height: 1; color: var(--yolk); transform: rotate(-3deg); }
+  .strip__link { min-height: 48px; padding-top: 12px; box-shadow: inset 0 -4px 0 var(--yolk); font-size: var(--text-sm); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .strip__cta { flex: none; margin-left: auto; min-height: 40px; }
+
+  /* It offers the way in once the bar of the page has left the window: before, that one is in sight. */
+  html.js .strip--waits .strip__cta { visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+  html.js .strip--waits.is-alone .strip__cta { visibility: visible; opacity: 1; }
+
+  @media (max-width: 620px) {
+    .strip__in { gap: 4px 8px; padding-inline: 8px; }
+    .strip__label { display: none; }
+    .strip--waits .strip__in { padding-inline: var(--gutter); }
+    .strip__cta { min-height: 36px; padding: 4px 12px; font-size: var(--text-xs); }
+  }
+}

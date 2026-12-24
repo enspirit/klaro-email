@@ -1,0 +1,49 @@
+---
+/** "We answer the same questions over and over." */
+import './Questions.css';
+import Pill from '../../drawings/Pill.astro';
+import { place } from '../../drawings/place';
+import { wordsFor } from '../../../i18n';
+import Scene from './Scene.astro';
+
+const { scenes: { questions } } = wordsFor(Astro.currentLocale);
+/* The same question three times: the first one stays when the mess is over. */
+const asked = [[16, 14], [36, 54], [56, 94]] as const;
+const bubble = (x: number, y: number) => `M${x + 16} ${y}h200a16 16 0 0 1 0 32H${x + 40}l-12 11 2-11h-14a16 16 0 0 1 0-32z`;
+const pills = [[28, 82], [116, 74], [196, 74], [276, 58]] as const;
+/* Three groups of five strokes, the fifth across the others. */
+const tally = Array.from({ length: 15 }, (_, i) => {
+  const x = 176 + Math.floor(i / 5) * 52;
+  const nth = i % 5;
+  return nth < 4 ? { x1: x + nth * 9, y1: 258, x2: x + nth * 9, y2: 284 } : { x1: x - 6, y1: 280, x2: x + 33, y2: 262 };
+});
+---
+<Scene name="questions" label={questions.label}>
+  <g class="only-relief rise" style="--i:0">
+    <rect class="o wh" x="16" y="58" width="328" height="274" rx="14"></rect>
+    {pills.map(([x, width], i) => <Pill x={x} y={70} width={width} height={27} fill={i === 0 ? 'yl' : 'wh'}>{questions.categories[i]}</Pill>)}
+    <rect class="o qa-field" x="28" y="108" width="304" height="40" rx="10"></rect>
+    <text class="qa-words" x="42" y="135" data-words>{questions.few}</text>
+    <text x="320" y="133" text-anchor="end" opacity=".55">{questions.fewSays}</text>
+    <rect class="ik" x="28" y="160" width="74" height="23" rx="11.5"></rect>
+    <text class="mid on-dark" x="65" y="176.5">{questions.draftSays}</text>
+    <g class="qa-draft">{questions.draft.map((line, i) => <text class="qa-line" style={place({ i })} x="30" y={200 + i * 21}>{line}</text>)}</g>
+    <g class="qa-wait"><text class="hand" x="236" y="313" text-anchor="end">{questions.waits}</text></g>
+    <g class="qa-send"><Pill x={248} y={288} width={84} height={34} fill="yl">{questions.send}</Pill></g>
+  </g>
+  <g class="only-pain">
+    <text class="on-dark" x="72" y="160">{questions.typedSays}</text>
+    <rect class="o wh" x="70" y="168" width="274" height="66" rx="12"></rect>
+    {questions.typed.map((line, i) => <text class="qa-typed" x="84" y={195 + i * 22} data-type>{line}</text>)}
+    <text class="hand on-dark" x="16" y="279">{questions.times}</text>
+    <g class="qa-tally">{tally.map((line, i) => <line style={place({ i })} {...line}></line>)}</g>
+  </g>
+  {asked.map(([x, y], i) => (
+    <g class:list={[i > 0 && 'only-pain']}>
+      <g class:list={['qa-q', i === 0 && 'qa-q0']} style={place({ i })}>
+        <path class="o wh" d={bubble(x, y)}></path>
+        <text x={x + 16} y={y + 21}>{questions.question}</text>
+      </g>
+    </g>
+  ))}
+</Scene>

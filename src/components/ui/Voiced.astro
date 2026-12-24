@@ -1,0 +1,8 @@
+---
+/** A sentence in the voice of who came: said once where the two voices say the same, or where only one says it. */
+interface Props { alone: string | null; team: string | null }
+const { alone, team } = Astro.props;
+---
+{alone && team && alone !== team
+  ? <Fragment><span data-for="alone">{alone}</span><span data-for="team">{team}</span></Fragment>
+  : <Fragment>{alone ?? team}</Fragment>}

@@ -1,0 +1,52 @@
+/* What an element looks like before any component: the page, its text, its focus. */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, p, figure { margin: 0; }
+  ul[class], ol[class] { margin: 0; padding: 0; list-style: none; }
+  a { color: inherit; text-underline-offset: 3px; }
+  button { font: inherit; color: inherit; }
+  strong, b { font-weight: 800; }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: var(--radius-s);
+    box-shadow: 0 0 0 6px var(--white);
+  }
+
+  main:focus { outline: none; box-shadow: none; }
+
+  /* The first stop of a keyboard. */
+  .skip { position: absolute; left: 12px; top: -80px; z-index: 40; padding: 10px 16px; background: var(--white); font-weight: 700; }
+  .skip:focus { top: 12px; }
+
+  /* On ink, the focus is yellow. */
+  .on-ink :focus-visible { outline-color: var(--yolk); box-shadow: none; }
+}
+
+/* Less motion: the end states, standing still. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

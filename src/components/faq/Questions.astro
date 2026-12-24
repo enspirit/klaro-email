@@ -1,0 +1,13 @@
+---
+/** Questions that open on their answers. An answer is HTML: it may lead to a page. */
+import './Questions.css';
+interface Props { list: { question: string; answer: string }[] }
+---
+<div class="questions">
+  {Astro.props.list.map(({ question, answer }) => (
+    <details>
+      <summary><span>{question}</span></summary>
+      <p set:html={answer} />
+    </details>
+  ))}
+</div>

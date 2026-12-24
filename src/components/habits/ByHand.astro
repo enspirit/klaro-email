@@ -1,0 +1,39 @@
+---
+/** The nine habits, each with the mail clients it can be set up in, and where doing it by hand stops. A mail client
+ *  without a link is an article to come. */
+import './ByHand.css';
+import Marker from '../ui/Marker.astro';
+import { articleOf, howTosOf } from '../../data/articles';
+import { clientKeys, clients } from '../../data/clients';
+import { habits } from '../../data/habits';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+const { habits: words, articles: { byHand } } = wordsFor(Astro.currentLocale);
+const links = linksFor(Astro.currentLocale);
+const list = await Promise.all(habits.map(async ({ key }) => ({
+  key,
+  ...words[key],
+  article: await articleOf(key, Astro.currentLocale),
+  howTos: await howTosOf(key, Astro.currentLocale),
+})));
+---
+<ol class="by-hand">
+  {list.map(({ key, name, move, limit, article, howTos }) => (
+    <li>
+      <div>
+        <h2>{article ? <a href={links.habit(key)}><Marker>{name}</Marker></a> : <Marker>{name}</Marker>}</h2>
+        <p class="by-hand__move">{move}</p>
+      </div>
+      <div class="by-hand__how">
+        <p>
+          <span class="by-hand__say">{byHand.in}</span>
+          {clientKeys.map((client) => howTos[client]
+            ? <a class="by-hand__client" href={links.howTo(key, client)}>{clients[client].name}</a>
+            : <span class="by-hand__client by-hand__client--to-come">{clients[client].name}</span>)}
+        </p>
+        <p><span class="by-hand__say">{byHand.stops}</span> {limit}</p>
+        <p><a class="by-hand__see" href={links.cureOf(key)}>{byHand.see}</a></p>
+      </div>
+    </li>
+  ))}
+</ol>

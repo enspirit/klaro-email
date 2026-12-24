@@ -1,0 +1,28 @@
+@layer components {
+  .prose { max-width: 72ch; }
+  .prose > * + * { margin-top: 14px; }
+  .prose :is(ul, ol) { margin-bottom: 0; padding-left: 22px; }
+  .prose li + li { margin-top: 6px; }
+  .prose a { font-weight: 700; }
+
+  .prose h2 {
+    margin-top: 38px;
+    padding-top: 16px;
+    border-top: var(--line-thin) solid var(--ink);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.015em;
+  }
+
+  .prose h3 { margin-top: 26px; font-size: var(--text-lg); font-weight: 800; line-height: 1.2; }
+  .prose :is(h2, h3) + * { margin-top: 10px; }
+  .prose blockquote { margin-inline: 0; padding-left: 18px; border-left: var(--line-thick) solid var(--yolk); font-weight: 600; }
+  .prose img { max-width: 100%; height: auto; border: var(--line-thin) solid var(--ink); border-radius: var(--radius-m); }
+
+  /* The name of a button or of a menu, to be found on the screen. */
+  .prose code { padding: 1px 7px 2px; border-radius: var(--radius-s); background: var(--sky); font-family: inherit; font-size: .94em; font-weight: 700; }
+
+  /* What is still to be written or confirmed, in a draft. */
+  mark { padding: 1px 6px 2px; border-bottom: var(--line-thin) dashed var(--ink); background: var(--yolk-pale); color: inherit; font-size: .94em; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+}

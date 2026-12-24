@@ -1,0 +1,16 @@
+---
+/** A button, or a link that looks like one: it is a link when it is given an address. */
+import './Button.css';
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+  look?: 'yolk' | 'white' | 'red' | 'ink' | 'ghost';
+  size?: 'small' | 'medium' | 'big';
+  wide?: boolean;
+  type?: 'button' | 'submit';
+}
+const { look = 'yolk', size = 'medium', wide, href, type = 'button', class: extra, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const classes = ['btn', look !== 'yolk' && `btn--${look}`, size !== 'medium' && `btn--${size}`, wide && 'btn--wide', extra];
+---
+<Tag class:list={classes} {...(href ? { href } : { type })} {...rest}><slot /></Tag>

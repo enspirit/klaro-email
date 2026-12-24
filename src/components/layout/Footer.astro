@@ -1,0 +1,41 @@
+---
+/** The foot of every page: who makes it, the other pages, and the other languages once there are any. */
+import './Footer.css';
+import { config } from '../../config';
+import { languageNames, wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+import type { Alternate } from '../../i18n/alternates';
+interface Props { alternates: Alternate[] }
+const { alternates } = Astro.props;
+const { site } = wordsFor(Astro.currentLocale);
+const links = linksFor(Astro.currentLocale);
+const pages = [
+  { href: links.blog, text: site.nav.blog },
+  { href: links.habits, text: site.foot.habits },
+  { href: links.legalNotice, text: site.foot.legalNotice },
+  { href: links.privacy, text: site.foot.privacy },
+  { href: links.cookies, text: site.foot.cookies },
+  { href: links.terms, text: site.foot.terms },
+];
+---
+<footer class="footer on-ink">
+  <div class="wrap footer__grid">
+    <div>
+      <p><b>{site.name}.</b> {site.tagline}</p>
+      <p class="footer__credit">
+        {site.name} {site.foot.by} <a href={config.klaroCardsUrl}>Klaro Cards</a> · {site.foot.engineered} <a href={config.enspiritUrl}>Enspirit</a>
+      </p>
+    </div>
+    <nav class="footer__pages" aria-label={site.foot.label}>
+      {pages.map(({ href, text }) => <a href={href}>{text}</a>)}
+    </nav>
+    {alternates.length > 1 && (
+      <nav class="footer__pages" aria-label={site.foot.languages}>
+        {alternates.map(({ locale, path }) => (
+          <a href={path} lang={locale} hreflang={locale} aria-current={path === Astro.url.pathname ? 'true' : undefined}>{languageNames[locale]}</a>
+        ))}
+      </nav>
+    )}
+    <p class="footer__joke">{site.foot.joke}</p>
+  </div>
+</footer>

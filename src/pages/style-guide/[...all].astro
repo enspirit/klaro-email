@@ -1,0 +1,85 @@
+---
+/** The design system on one page: its tokens, as tokens.css has them, then each component with its variants. For who
+ *  works on the site: it is built only where drafts are shown, and speaks English only. */
+import '../../layouts/StyleGuide.css';
+import tokens from '../../styles/tokens.css?raw';
+import Base from '../../layouts/Base.astro';
+import Bust, { type Fill, type Head } from '../../components/drawings/Bust.astro';
+import Chair from '../../components/drawings/Chair.astro';
+import Envelope from '../../components/drawings/Envelope.astro';
+import Seated from '../../components/drawings/Seated.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Marker from '../../components/ui/Marker.astro';
+import Note from '../../components/ui/Note.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import Pledges from '../../components/ui/Pledges.astro';
+import Scrawl from '../../components/ui/Scrawl.astro';
+import Shot from '../../components/ui/Shot.astro';
+import ShotDialog from '../../components/ui/ShotDialog.astro';
+import Switch from '../../components/ui/Switch.astro';
+import Tag from '../../components/ui/Tag.astro';
+import Tick from '../../components/ui/Tick.astro';
+import Title from '../../components/ui/Title.astro';
+import { config } from '../../config';
+
+export const getStaticPaths = () => (config.showDrafts ? [{ params: { all: undefined } }] : []);
+
+/* The first value of each token: a phone overrides a few. */
+const all = [...new Map([...tokens.matchAll(/^ {4}(--[\w-]+): (.+);$/gm)].map(([, name, value]) => [name!, value!] as const))];
+const colours = all.filter(([, value]) => /^(#|rgba)/.test(value));
+const sizes = all.filter(([name]) => /^--(text|title|hand)-/.test(name));
+const looks = ['yolk', 'white', 'red', 'ink'] as const;
+const heads: [Head, Fill][] = [['a', 'yl'], ['b', 'sk'], ['c', 'rd'], ['d', 'bl'], ['e', 'pale']];
+---
+<Base title="Style guide" description="The design system of the Klaro Inbox website." at={[]} indexable={false}>
+  <PageHead title="Style guide." scrawl="For who works here." lead="A page is made of these. What is not here is a component of one page, in the folder of that page." />
+  <div class="wrap guide">
+    <section>
+      <Title as="h2">Colours</Title>
+      <ul class="guide__colours">{colours.map(([name, value]) => <li style={`--swatch:var(${name})`}><code>{name}<br />{value}</code></li>)}</ul>
+    </section>
+    <section>
+      <Title as="h2">Sizes of text</Title>
+      <ul class="guide__sizes">{sizes.map(([name]) => <li style={`--size:var(${name})`}><code>{name}</code><span class:list={[name.startsWith('--hand') && 'hand']}>Your company runs on email?</span></li>)}</ul>
+    </section>
+    <section>
+      <Title as="h2">Titles</Title>
+      {([1, 2, 3, 4] as const).map((size) => <div class="guide__row"><Title as="h3" size={size}>Title {size}</Title></div>)}
+      <div class="guide__row"><Scrawl>Scrawl</Scrawl><Scrawl big>Scrawl, big</Scrawl><Marker>Marker</Marker></div>
+    </section>
+    <section>
+      <Title as="h2">Buttons</Title>
+      {(['small', 'medium', 'big'] as const).map((size) => <div class="guide__row">{looks.map((look) => <Button look={look} size={size}>{look}, {size}</Button>)}</div>)}
+      <div class="guide__row guide__row--ink"><Button look="ghost">ghost, medium</Button><Button look="ghost" size="small">ghost, small</Button></div>
+      <div class="guide__row"><Button>With an icon <Icon name="down" /></Button><Button look="ink" wide>wide</Button></div>
+    </section>
+    <section>
+      <Title as="h2">Choices</Title>
+      <div class="guide__row"><Switch name="guide" label="Before or after" options={[{ value: 'before', text: 'Before' }, { value: 'after', text: 'After' }]} /></div>
+      <div class="guide__row"><Tick>A line to tick</Tick></div>
+    </section>
+    <section>
+      <Title as="h2">Labels and notes</Title>
+      <div class="guide__row"><Tag>white</Tag><Tag tone="yolk">yolk</Tag><Tag tone="sky">sky</Tag><Tag tone="yolk" tilted>tilted</Tag></div>
+      <div class="guide__row"><Badge says="my name is" name="Claire" /></div>
+      <Note><strong>A note.</strong> What the reader has to know about the page itself.</Note>
+    </section>
+    <section>
+      <Title as="h2">Drawings</Title>
+      <div class="guide__row guide__row--drawings">
+        <svg viewBox="-3 -3 62 44" aria-hidden="true"><Envelope /></svg>
+        <svg viewBox="0 0 110 200" aria-hidden="true"><Chair /></svg>
+        <svg viewBox="0 0 110 200" aria-hidden="true"><Chair /><Seated head="b" sweater="yl" /></svg>
+        {heads.map(([head, sweater]) => <svg viewBox="0 0 80 98" aria-hidden="true"><Bust head={head} sweater={sweater} /></svg>)}
+      </div>
+    </section>
+    <section>
+      <Title as="h2">A screen of the product</Title>
+      <Shot name="aside" />
+    </section>
+  </div>
+  <section class="band on-ink"><div class="wrap"><Title as="h2">Pledges</Title><Pledges list={[{ title: 'Servers in Europe', text: 'What is guaranteed.' }, { title: 'Zero data retention', text: 'One line for each.' }]} /></div></section>
+  <ShotDialog />
+</Base>

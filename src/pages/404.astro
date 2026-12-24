@@ -1,0 +1,15 @@
+---
+/** A page that does not exist. */
+import Base from '../layouts/Base.astro';
+import Button from '../components/ui/Button.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import { wordsFor } from '../i18n';
+import { linksFor } from '../i18n/links';
+const { site: { notFound } } = wordsFor(Astro.currentLocale);
+---
+<Base title={notFound.title} description={notFound.description} at={[]} indexable={false}>
+  <PageHead title={notFound.title} lead={notFound.text}>
+    <Button look="ink" href={linksFor(Astro.currentLocale).home}>{notFound.back}</Button>
+  </PageHead>
+  <div class="block"></div>
+</Base>

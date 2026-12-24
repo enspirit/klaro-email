@@ -1,0 +1,28 @@
+---
+/** The articles, one under the other. */
+import './ArticleList.css';
+import Tag from '../ui/Tag.astro';
+import { addressOf, type Article } from '../../data/articles';
+import { clients } from '../../data/clients';
+import { wordsFor } from '../../i18n';
+import { dateIn } from '../../i18n/dates';
+interface Props { list: Article[] }
+const { articles: { kinds }, habits } = wordsFor(Astro.currentLocale);
+---
+<ul class="article-list">
+  {Astro.props.list.map((article) => {
+    const { title, description, habit, client, publishedOn, status } = article.data;
+    return (
+      <li>
+        <div class="tags">
+          {client ? <Tag tone="sky">{clients[client].name}</Tag> : <Tag tone="yolk">{habit ? kinds.habit : kinds.post}</Tag>}
+          {client && habit && <Tag>{habits[habit].name}</Tag>}
+          {status === 'draft' && <Tag>{kinds.draft}</Tag>}
+        </div>
+        <h2><a href={addressOf(article)}>{title}</a></h2>
+        <p>{description}</p>
+        {publishedOn && <p class="article-list__date"><time datetime={publishedOn.toISOString()}>{dateIn(Astro.currentLocale, publishedOn)}</time></p>}
+      </li>
+    );
+  })}
+</ul>

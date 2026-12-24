@@ -1,0 +1,12 @@
+---
+/** The legal pages, one beside the other. */
+import './LegalNav.css';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+const { legal, site: { foot } } = wordsFor(Astro.currentLocale);
+const links = linksFor(Astro.currentLocale);
+const pages = ['legalNotice', 'privacy', 'cookies', 'terms'] as const;
+---
+<nav class="legal-nav" aria-label={legal.nav}>
+  {pages.map((key) => <a href={links[key]} aria-current={links[key] === Astro.url.pathname ? 'page' : undefined}>{foot[key]}</a>)}
+</nav>

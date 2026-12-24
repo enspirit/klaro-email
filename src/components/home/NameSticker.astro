@@ -1,0 +1,15 @@
+---
+/** A name sticker that is chosen by peeling it: who came to the meeting. */
+import './NameSticker.css';
+import Hello from '../ui/Hello.astro';
+interface Props { value: string; says: string; name: string; chosen: string; unpeeled: string; checked?: boolean; tilt: number }
+const { value, says, name, chosen, unpeeled, checked, tilt } = Astro.props;
+---
+<label class="name-sticker" style={`--tilt:${tilt}deg;--tilt-on:${-1.5 * tilt}deg`}>
+  <input type="radio" name="who" value={value} checked={checked} />
+  <span class="name-sticker__paper">
+    <Hello says={says} />
+    <span class="name-sticker__name hand">{name}</span>
+    <span class="name-sticker__state"><span class="on">{chosen}</span><span class="off">{unpeeled}</span></span>
+  </span>
+</label>

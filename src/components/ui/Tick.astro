@@ -1,0 +1,12 @@
+---
+/** A line that can be ticked, with a red pen. */
+import './Tick.css';
+import Icon from './Icon.astro';
+import type { HTMLAttributes } from 'astro/types';
+type Props = Omit<HTMLAttributes<'input'>, 'type'>;
+---
+<label class="tick">
+  <input type="checkbox" {...Astro.props} />
+  <span class="tick__box" aria-hidden="true"><Icon name="tick" /></span>
+  <span><slot /></span>
+</label>

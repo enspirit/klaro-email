@@ -1,0 +1,24 @@
+@layer components {
+  .guide section { margin-top: var(--section); }
+  .guide h2 { margin-bottom: 18px; }
+
+  .guide__colours, .guide__sizes { display: grid; gap: 14px; }
+  .guide__colours { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+  .guide__colours li::before {
+    content: "";
+    display: block;
+    height: 72px;
+    border: var(--line-thin) solid var(--ink);
+    border-radius: var(--radius-m);
+    background: var(--swatch);
+  }
+
+  .guide code { font-family: inherit; font-size: var(--text-xs); font-weight: 600; }
+  .guide__sizes li { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: baseline; }
+  .guide__sizes span { overflow: hidden; font-size: var(--size); line-height: 1.15; white-space: nowrap; }
+
+  .guide__row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 0; }
+  .guide__row--ink { padding: 16px; border-radius: var(--radius-m); background: var(--ink); color: var(--white); }
+  .guide__row--drawings svg { width: 110px; height: auto; }
+}

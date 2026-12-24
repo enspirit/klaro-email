@@ -1,0 +1,9 @@
+---
+/** The little sticker everyone wears. */
+interface Props { x: number; y: number }
+const { x, y } = Astro.props;
+---
+<g transform={`translate(${x} ${y})`}>
+  <rect class="o wh" style="--w:1.5" width="15" height="11" rx="2"></rect>
+  <path class="rd" d="M.8 4.4V2A1.2 1.2 0 0 1 2 .8h11A1.2 1.2 0 0 1 14.2 2v2.4z"></path>
+</g>

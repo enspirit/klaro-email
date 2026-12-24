@@ -1,0 +1,8 @@
+---
+/** A title: its rank in the page (as), and its size, which need not be the same. */
+import './Title.css';
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'h2'> { as: 'h1' | 'h2' | 'h3'; size?: 1 | 2 | 3 | 4 }
+const { as: Tag, size = Number(Astro.props.as[1]) as 1 | 2 | 3, class: extra, ...rest } = Astro.props;
+---
+<Tag class:list={['title', `title--${size}`, extra]} {...rest}><slot /></Tag>

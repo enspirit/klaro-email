@@ -1,0 +1,36 @@
+---
+/** What a chair costs. The amounts, and whether there is a third plan, are set where the site is built. */
+import Base from '../../layouts/Base.astro';
+import Plan from '../../components/pricing/Plan.astro';
+import Note from '../../components/ui/Note.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import { config, priced } from '../../config';
+import { localeOf, wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+import { pathsOf } from '../../i18n/paths';
+
+export const getStaticPaths = pathsOf('pricing');
+const { pricing } = wordsFor(Astro.currentLocale);
+const { getStarted } = linksFor(Astro.currentLocale);
+const { alone, team, currency } = config.prices;
+
+/* An amount as the language writes it; a dash in its place while there is none. */
+const money = new Intl.NumberFormat(localeOf(Astro.currentLocale), { style: 'currency', currency, trailingZeroDisplay: 'stripIfInteger' });
+const amount = (value: number | undefined) =>
+  value === undefined
+    ? money.formatToParts(0).filter(({ type }) => type !== 'fraction' && type !== 'decimal').map(({ type, value: part }) => (type === 'integer' ? ' —' : part)).join('')
+    : money.format(value);
+---
+<Base title={pricing.title} description={pricing.description} at={(to) => to.pricing} chair>
+  <PageHead title={pricing.heading} scrawl={pricing.scrawl} lead={pricing.lead}>
+    {!priced && <Note><Fragment set:html={pricing.unset} /></Note>}
+  </PageHead>
+  <div class="wrap block">
+    <ul class="plans">
+      <Plan {...pricing.alone} amount={amount(alone)} href={getStarted} label={pricing.go} tilt={-1.2} />
+      <Plan {...pricing.team} amount={amount(team)} href={getStarted} label={pricing.go} tilt={1} />
+      {config.offersOwnServer && <Plan {...pricing.ownServer} amount={pricing.ask} href={`mailto:${config.contactEmail}`} label={pricing.ask} tilt={-0.8} />}
+    </ul>
+    <p class="plans__foot">{pricing.foot}</p>
+  </div>
+</Base>

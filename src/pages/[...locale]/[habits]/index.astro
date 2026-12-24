@@ -1,0 +1,23 @@
+---
+/** The nine habits, by hand: where the how-tos stand. */
+import Base from '../../../layouts/Base.astro';
+import ByHand from '../../../components/habits/ByHand.astro';
+import Note from '../../../components/ui/Note.astro';
+import PageHead from '../../../components/ui/PageHead.astro';
+import { articlesIn, isHowTo } from '../../../data/articles';
+import { clientKeys } from '../../../data/clients';
+import { habits } from '../../../data/habits';
+import { wordsFor } from '../../../i18n';
+import { pathsOf } from '../../../i18n/paths';
+
+export const getStaticPaths = pathsOf('habits');
+const { articles: { byHand } } = wordsFor(Astro.currentLocale);
+const written = (await articlesIn(Astro.currentLocale)).filter(isHowTo).length;
+const note = written === 0 ? byHand.noneWritten : written < habits.length * clientKeys.length ? byHand.someMissing : null;
+---
+<Base title={byHand.title} description={byHand.description} at={(to) => to.habits} chair>
+  <PageHead title={byHand.heading} scrawl={byHand.scrawl} lead={byHand.lead}>
+    {note && <Note><Fragment set:html={note} /></Note>}
+  </PageHead>
+  <div class="wrap block"><ByHand /></div>
+</Base>

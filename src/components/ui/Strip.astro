@@ -1,0 +1,22 @@
+---
+/** The dark bar that stays in sight while a page is read: what this is, and the way in. With "waits", the way in
+ *  comes once the bar of the page has left the window (scripts/strip.ts). */
+import './Strip.css';
+import Button from './Button.astro';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+interface Props { label: string; name: string; waits?: boolean }
+const { label, name, waits } = Astro.props;
+const { site } = wordsFor(Astro.currentLocale);
+---
+<nav class:list={['strip', 'on-ink', waits && 'strip--waits']} aria-label={name} data-strip>
+  <div class="strip__in">
+    <span class="strip__label hand" aria-hidden="true">{label}</span>
+    <slot />
+    <Button class="strip__cta" size="small" href={linksFor(Astro.currentLocale).getStarted}>{site.nav.getStarted}</Button>
+  </div>
+</nav>
+<script>
+  import { watchStrips } from '../../scripts/strip';
+  watchStrips();
+</script>

@@ -1,0 +1,22 @@
+---
+/** The meeting: its agenda, and its shares. The script puts the ones that were ticked first. */
+import './Meeting.css';
+import Agenda from './Agenda.astro';
+import Share from './Share.astro';
+import Scrawl from '../ui/Scrawl.astro';
+import { problems } from '../../data/problems';
+import { wordsFor } from '../../i18n';
+const { home: { rest } } = wordsFor(Astro.currentLocale);
+---
+<div class="meeting" id="meeting">
+  <Agenda />
+  <div data-shares>
+    {problems.map(({ key, only, cure }, i) => <Share problem={key} only={only} cure={cure} flip={i % 2 === 1} />)}
+    <div class="meeting__rest" data-rest hidden>
+      <div class="wrap">
+        <Scrawl>{rest.scrawl}</Scrawl>
+        <p>{rest.text}</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+---
+/** The house rules, taped to the door: what Klaro Inbox promises about privacy. */
+import './HouseRules.css';
+import Scrawl from '../ui/Scrawl.astro';
+import Title from '../ui/Title.astro';
+import { place } from '../drawings/place';
+import { wordsFor } from '../../i18n';
+
+const { home: { rules } } = wordsFor(Astro.currentLocale);
+/* Each is taped a little askew: the paper, and its tape. */
+const list = [
+  { ...rules.europe, tilt: -1.5, tape: -4 },
+  { ...rules.notes, tilt: 1.2, tape: 3 },
+  { ...rules.little, tilt: -1, tape: -5 },
+  { ...rules.sealed, tilt: 1.4, tape: 5 },
+  { ...rules.wall, tilt: -1.3, tape: -3 },
+  { ...rules.speaks, tilt: 1.2, tape: 4 },
+];
+---
+<section class="rules" id="house-rules" data-taped>
+  <div class="wrap">
+    <div class="rules__head">
+      <div>
+        <Scrawl tone="yolk">{rules.scrawl}</Scrawl>
+        <Title as="h2">{rules.title}</Title>
+      </div>
+      <p class="rules__lead">{rules.lead}</p>
+    </div>
+    <ul class="rules__list">
+      {list.map(({ title, text, tilt, tape }, i) => (
+        <li class="rule" style={place({ tilt: `${tilt}deg`, tape: `${tape}deg`, i })}>
+          <svg viewBox="0 0 64 64" aria-hidden="true" style="--w:3">
+            {i === 0 && <Fragment><path class="o yl" d="M32 59C19 43 13 34 13 25a19 19 0 0 1 38 0c0 9-6 18-19 34z"></path><circle class="o wh" cx="32" cy="25" r="7.5"></circle></Fragment>}
+            {i === 1 && <Fragment><rect class="o wh" x="15" y="9" width="34" height="46" rx="4"></rect><path class="o none" d="M23 23h18M23 32h18M23 41h10"></path><path class="rule__no" d="M8 56 56 8"></path></Fragment>}
+            {i === 2 && <Fragment><path class="o wh" d="M7 12h50v30H31L19 54V42H7z"></path><path class="o none" d="M17 27h13"></path><circle class="ik" cx="44" cy="27" r="3"></circle></Fragment>}
+            {i === 3 && <Fragment><rect class="o wh" x="6" y="14" width="52" height="38" rx="5"></rect><path class="o none" d="M8 18 32 35l24-17"></path><circle class="o yl" cx="32" cy="38" r="10"></circle><path class="o none" d="M32 35v6"></path></Fragment>}
+            {i === 4 && <Fragment><rect class="o wh" x="5" y="14" width="21" height="38" rx="4"></rect><rect class="o yl" x="38" y="14" width="21" height="38" rx="4"></rect><path class="o none" style="--w:7" d="M32 5v54"></path><circle class="ik" cx="15.5" cy="29" r="4"></circle><circle class="ik" cx="48.5" cy="29" r="4"></circle><path class="o none" d="M10 42c2-5 9-5 11 0M43 42c2-5 9-5 11 0"></path></Fragment>}
+            {i === 5 && <Fragment><rect class="o yl" x="5" y="17" width="54" height="30" rx="15"></rect><path class="o none" d="M22 32l7 7 13-14"></path></Fragment>}
+          </svg>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<script>
+  import { tapeRules } from '../../scripts/opening';
+  tapeRules();
+</script>

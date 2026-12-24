@@ -1,0 +1,49 @@
+---
+/** The room next door: the other half of the visitors, behind a door left ajar. */
+import './NextDoor.css';
+import Button from '../ui/Button.astro';
+import Scrawl from '../ui/Scrawl.astro';
+import Title from '../ui/Title.astro';
+import { wordsFor } from '../../i18n';
+
+const { home: { nextDoor } } = wordsFor(Astro.currentLocale);
+/* Who came is told of the others. The bubble takes the width of its words. */
+const rooms = [
+  { voice: 'alone', other: 'team', bubble: 96 },
+  { voice: 'team', other: 'alone', bubble: 100 },
+] as const;
+const bubble = (width: number) => {
+  const tail = Math.round(width * 0.3);
+  return `M${196 - width} 22h${width - 30}a15 15 0 0 1 0 30h-${tail}l-14 13 3-13h-${width - 41 - tail}a15 15 0 0 1 0-30z`;
+};
+---
+<section class="next-door needs-js" id="next-door">
+  <div class="wrap next-door__grid">
+    <div>
+      <Scrawl>{nextDoor.scrawl}</Scrawl>
+      {rooms.map(({ voice, other }) => (
+        <div data-for={voice}>
+          <Title as="h2" size={3}>{nextDoor[voice].title}</Title>
+          <p>{nextDoor[voice].text}</p>
+          <p class="next-door__go"><Button data-set-who={other}>{nextDoor[voice].go}</Button></p>
+        </div>
+      ))}
+    </div>
+    <svg class="next-door__door" viewBox="0 0 220 236" role="img" aria-label={nextDoor.door}>
+      <rect class="o yl" x="70" y="24" width="118" height="200"></rect>
+      <path class="o bl" d="M70 24l84 13v197l-84-10z"></path>
+      <circle class="o yl" cx="140" cy="134" r="5.5"></circle>
+      <g transform="rotate(7 105 80)">
+        <rect class="o wh" x="84" y="64" width="44" height="30" rx="4"></rect>
+        <path class="rd" d="M85.25 76v-6.75a4 4 0 0 1 4-4h33.5a4 4 0 0 1 4 4V76z"></path>
+      </g>
+      <path class="o none" d="M20 224h196"></path>
+      {rooms.map(({ voice, bubble: width }) => (
+        <g data-for={voice}>
+          <path class="o wh" d={bubble(width)}></path>
+          <text x={181 - width / 2} y="42" text-anchor="middle">{nextDoor[voice].hi}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+/** A pill with a word in it. */
+import type { Fill } from './Bust.astro';
+import { round } from './place';
+interface Props { x: number; y: number; width: number; height: number; fill?: Fill }
+const { x, y, width, height, fill = 'wh' } = Astro.props;
+---
+<rect class:list={['o', fill]} x={x} y={y} width={width} height={height} rx={height / 2}></rect>
+<text class="mid" x={round(x + width / 2)} y={round(y + height / 2 + 4.8)}><slot /></text>

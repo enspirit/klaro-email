@@ -1,0 +1,31 @@
+@layer components {
+  .closing { position: relative; padding-top: var(--section); border-top: var(--line-thick) solid var(--ink); background: var(--yolk); overflow: hidden; }
+
+  .closing__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 28px var(--columns);
+    align-items: center;
+  }
+
+  .closing__text { padding-bottom: var(--section); }
+  .closing .title { margin: 10px 0 18px; }
+  .closing p { max-width: 50ch; }
+  .closing__count { margin-top: 14px; font-weight: 700; }
+  .closing__go { margin-top: 30px; }
+
+  .closing__chair { display: block; align-self: end; width: min(100%, 380px); height: auto; margin: 0 auto; overflow: visible; }
+  .closing__chair text { fill: var(--white); text-anchor: middle; }
+  .closing__hello { font-size: 22px; font-weight: 800; font-stretch: var(--condensed); letter-spacing: .03em; }
+  .closing__says { font-size: 12.5px; font-weight: 600; }
+
+  @media (max-width: 899px) {
+    .closing__grid { grid-template-columns: minmax(0, 1fr); }
+    .closing__text { padding-bottom: 8px; }
+    .closing__chair { width: min(78%, 300px); }
+  }
+
+  @media (max-width: 620px) {
+    .closing__chair { width: min(44%, 170px); }
+  }
+}

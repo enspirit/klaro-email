@@ -1,0 +1,7 @@
+@layer components {
+  .marker {
+    background: linear-gradient(transparent 56%, var(--yolk) 56%, var(--yolk) 94%, transparent 94%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}

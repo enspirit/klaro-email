@@ -1,0 +1,38 @@
+---
+/** The legal pages. Their texts are in src/content/legal/, one file per page and language. */
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LegalNav from '../../components/layout/LegalNav.astro';
+import Note from '../../components/ui/Note.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import Prose from '../../components/ui/Prose.astro';
+import { localeOf, locales, wordsFor } from '../../i18n';
+import { dateIn } from '../../i18n/dates';
+import { localeParam } from '../../i18n/paths';
+
+export function getStaticPaths() {
+  const files = { legalNotice: 'legal-notice', privacy: 'privacy', cookies: 'cookies', terms: 'terms' } as const;
+  return locales.flatMap((locale) =>
+    (Object.keys(files) as (keyof typeof files)[]).map((page) => ({
+      params: { locale: localeParam(locale), legal: wordsFor(locale).slugs[page] },
+      props: { page, file: files[page] },
+    })),
+  );
+}
+
+const { page, file } = Astro.props;
+const { legal } = wordsFor(Astro.currentLocale);
+const id = `${localeOf(Astro.currentLocale)}/${file}`;
+const text = await getEntry('legal', id);
+if (!text) throw new Error(`There is no src/content/legal/${id}.md`);
+const { Content } = await render(text);
+const { title, description, status, updatedOn } = text.data;
+---
+<Base title={title} description={description} at={(to) => to[page]} indexable={status === 'published'}>
+  <PageHead title={title} lead={description}>
+    {status === 'draft' && <Note><Fragment set:html={legal.draft} /></Note>}
+    <LegalNav />
+    {updatedOn && <p>{legal.updated} {dateIn(Astro.currentLocale, updatedOn)}</p>}
+  </PageHead>
+  <div class="wrap block"><Prose><Content /></Prose></div>
+</Base>

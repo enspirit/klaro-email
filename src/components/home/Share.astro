@@ -1,0 +1,74 @@
+---
+/** One share of the meeting. Before: who speaks, the problem word for word, what the room says. After: what Klaro
+ *  Inbox does about it, the problem kept as a quiet line. The visitor chooses which, on the switch above the scene. */
+import './Share.css';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Switch from '../ui/Switch.astro';
+import Tag from '../ui/Tag.astro';
+import Title from '../ui/Title.astro';
+import Voiced from '../ui/Voiced.astro';
+import { scenes } from './scenes';
+import { voices, type ProblemKey, type Voice } from '../../data/problems';
+import type { HabitKey } from '../../data/habits';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+
+interface Props { problem: ProblemKey; only: Voice | null; cure: HabitKey; flip: boolean }
+const { problem, only, cure, flip } = Astro.props;
+const { home: { share }, shares, problems } = wordsFor(Astro.currentLocale);
+const words = shares[problem];
+const said = problems[problem];
+const speakers = voices.flatMap((voice) => {
+  const speaker = words[voice];
+  return speaker ? [{ ...speaker, voice, when: only ? undefined : voice, words: said[voice] }] : [];
+});
+const tones = scenes[problem].tones;
+const Drawing = scenes[problem].drawing;
+---
+<section class:list={['share', flip && 'share--flip']} id={`share-${problem}`} data-share={problem} data-only={only}>
+  <div class="share__calm" aria-hidden="true"></div>
+  <div class="share__inner">
+    <div class="say">
+      <div class="say__who">
+        {speakers.map(({ voice, name, when }) => <Badge says={voice === 'alone' ? share.aloneBadge : share.teamBadge} name={name} data-for={when} />)}
+        <span class="say__mine"><Tag tone="yolk"><Icon name="tick" /> {share.onSheet}</Tag></span>
+      </div>
+      <div class="say__head">
+        <div class="say__before">
+          <Title as="h2"><Voiced {...said} /></Title>
+          {speakers.map(({ hi, when }) => <p class="say__room hand" data-for={when}>“{hi}”</p>)}
+        </div>
+        <div class="say__after">
+          {speakers.map((speaker) => (
+            <Fragment>
+              <p class="say__quote" data-for={speaker.when}>{speaker.said} {share.said} “{speaker.words}”</p>
+              <p class="say__thanks hand" data-for={speaker.when}>{speaker.thanks}</p>
+            </Fragment>
+          ))}
+          <Title as="h3">{words.title}</Title>
+        </div>
+      </div>
+      <div class="say__more">
+        <div class="say__before">
+          {speakers.map(({ aside, when }) => <p class="say__aside" data-for={when}>{aside}</p>)}
+          <p class="say__go needs-js">
+            <Button class="raise" look="white" size="small" data-raise={problem} aria-pressed="false">
+              <Icon name="hand" /><span class="raise__off">{share.me}</span><span class="raise__on">{share.raised}</span>
+            </Button>
+          </p>
+        </div>
+        <div class="say__after">
+          <p class="say__body" set:html={words.body} />
+          <ul class="tags say__tags">{words.chips.map((chip, i) => <Tag as="li" tone={tones[i]}>{chip}</Tag>)}</ul>
+          <p class="say__go"><Button look="ink" size="small" href={linksFor(Astro.currentLocale).cureOf(cure)}>{share.see} <Icon name="right" /></Button></p>
+        </div>
+      </div>
+    </div>
+    <div class="stage" data-stage>
+      <Switch name={`before-after-${problem}`} label={share.switch.label} options={[{ value: 'before', text: share.switch.before }, { value: 'after', text: share.switch.after }]} />
+      <Drawing />
+    </div>
+  </div>
+</section>

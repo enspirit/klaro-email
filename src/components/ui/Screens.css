@@ -1,0 +1,27 @@
+@layer components {
+  .screens__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 28px; min-height: 34px; }
+  .screens__names { display: flex; flex: none; flex-wrap: wrap; gap: 0 22px; }
+
+  .screens__names button {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .screens__names button:hover { color: var(--ink); }
+  .screens__names button[aria-pressed="true"] { color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue); }
+
+  .screens__show { margin-top: 8px; }
+  .screens__one.is-off { display: none; }
+  html:not(.js) .screens__one + .screens__one { margin-top: 22px; }
+
+  @media (max-width: 620px) {
+    .screens__names { gap: 0 20px; }
+    .screens__names button { min-height: 40px; font-size: var(--text-xs); }
+  }
+}

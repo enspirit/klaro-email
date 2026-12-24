@@ -1,0 +1,51 @@
+@layer components {
+  .wh-fly {
+    transform-origin: 50% 50%;
+  }
+
+  .wh-say {
+    opacity: 0;
+    transform: scale(.6);
+    transform-origin: 50% 100%;
+    transition: opacity .12s, transform .2s var(--spring);
+  }
+
+  .wh-say.is-on {
+    opacity: 1;
+    transform: none;
+  }
+
+  .scene .wh-unknown {
+    font-size: 20px;
+  }
+
+  .scene .wh-fwd {
+    font-size: 23px;
+    fill: var(--white);
+  }
+
+  .wh-free rect {
+    stroke-dasharray: 5 5;
+  }
+
+  .wh-free {
+    animation: pulse-soft 1.8s 3.2s ease-in-out infinite;
+  }
+
+  .is-pain .wh-free {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* What an animation would have brought in is simply there. */
+    .is-pain .wh-say[data-say="0"] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+  }
+}

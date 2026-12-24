@@ -1,0 +1,112 @@
+@layer components {
+  .an-eyes {
+    transform-origin: 50% 50%;
+  }
+
+  .is-pain .an-eyes {
+    animation: blink 3.2s infinite;
+  }
+
+  .an-web {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 260;
+    stroke-dashoffset: 0;
+  }
+
+  .is-pain .an-web {
+    animation: spin-web 4s ease-out backwards;
+    animation-delay: var(--d, .4s);
+  }
+
+  .an-thread {
+    stroke: var(--white);
+    stroke-width: 1.6;
+  }
+
+  .scene .an-important {
+    font-size: 7.2px;
+  }
+
+  .an-spider {
+    transform-origin: 50% 0;
+  }
+
+  .is-pain .an-spider {
+    animation: dangle 3s ease-in-out infinite;
+  }
+
+  .scene .an-day {
+    font-size: 34px;
+    font-weight: 800;
+  }
+
+  .an-flip {
+    transform-origin: 50% 0;
+  }
+
+  .an-flip.tick {
+    animation: flip .28s ease-out;
+  }
+
+  .an-back {
+    animation: an-back .85s 2.9s var(--ease) backwards;
+  }
+
+  .an-back > g {
+    animation: hop .85s 2.9s ease-in-out backwards;
+  }
+
+  .an-reply {
+    animation: an-reply 1.5s 1.85s var(--ease) backwards;
+    opacity: 0;
+  }
+
+  .an-note {
+    animation: pop .5s 3.55s var(--spring) backwards;
+    transform-origin: 50% 50%;
+  }
+
+  .is-pain .an-back,
+  .is-pain .an-back > g,
+  .is-pain .an-reply,
+  .is-pain .an-note {
+    animation: none;
+  }
+
+  .is-pain .an-note {
+    opacity: 0;
+  }
+
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(.1); }
+  }
+
+  @keyframes spin-web {
+    from { stroke-dashoffset: 260; }
+  }
+
+  @keyframes dangle {
+    0%, 100% { transform: translateY(-14px); }
+    50% { transform: translateY(10px); }
+  }
+
+  @keyframes flip {
+    from { transform: scaleY(.2); opacity: .2; }
+  }
+
+  @keyframes an-back {
+    from { transform: translate(166px, 0); }
+  }
+
+  @keyframes an-reply {
+    0% { opacity: 0; transform: translate(46px, -128px) rotate(20deg); }
+    25% { opacity: 1; }
+    62% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+    78% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+    100% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  }
+}

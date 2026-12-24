@@ -1,0 +1,19 @@
+@layer components {
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 13px 5px;
+    border: var(--line-thin) solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--ink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .tag--yolk { background: var(--yolk); }
+  .tag--sky { background: var(--sky-deep); }
+  .tag--tilted { transform: rotate(-1.5deg); }
+}

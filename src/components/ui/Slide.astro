@@ -1,0 +1,9 @@
+---
+/** One slide of a carousel. */
+import { wordsFor } from '../../i18n';
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'li'> { nth: number; of: number }
+const { nth, of, class: extra, ...rest } = Astro.props;
+const { site: { carousel } } = wordsFor(Astro.currentLocale);
+---
+<li class:list={['slide', extra]} aria-roledescription={carousel.slide} aria-label={`${nth} ${carousel.of} ${of}`} {...rest}><slot /></li>

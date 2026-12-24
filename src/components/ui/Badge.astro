@@ -1,0 +1,9 @@
+---
+/** The name sticker of whoever speaks. */
+import './Badge.css';
+import Hello from './Hello.astro';
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'div'> { says: string; name: string }
+const { says, name, ...rest } = Astro.props;
+---
+<div class="badge" {...rest}><Hello says={says} /><div class="badge__name hand">{name}</div></div>

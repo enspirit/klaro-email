@@ -1,0 +1,15 @@
+---
+/** How to set a habit up in a mail client. */
+import ArticlePage from '../../../../layouts/ArticlePage.astro';
+import { isHowTo, localeOfEntry } from '../../../../data/articles';
+import { clients } from '../../../../data/clients';
+import { wordsFor } from '../../../../i18n';
+import { articlePaths } from '../../../../i18n/articles';
+
+export const getStaticPaths = () =>
+  articlePaths('habits', isHowTo, (article) => ({
+    habit: wordsFor(localeOfEntry(article)).habits[article.data.habit!].slug,
+    client: clients[article.data.client!].slug,
+  }));
+---
+<ArticlePage article={Astro.props.article} />

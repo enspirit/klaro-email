@@ -1,0 +1,19 @@
+---
+/** The agenda that follows the visitor through the shares: where they are, what is next, which ones they ticked. */
+import './Agenda.css';
+import Strip from '../ui/Strip.astro';
+import { problems, voices } from '../../data/problems';
+import { wordsFor } from '../../i18n';
+
+const { home: { agenda }, problems: words } = wordsFor(Astro.currentLocale);
+---
+<Strip label={agenda.tonight} name={agenda.label}>
+  <ol class="agenda" data-agenda>
+    {problems.map(({ key, only }) => (
+      <li data-item={key} data-only={only}><a href={`#share-${key}`}><b aria-hidden="true"></b><span>{words[key].short}</span></a></li>
+    ))}
+  </ol>
+  <div class="agenda__who needs-js" role="group" aria-label={agenda.who}>
+    {voices.map((voice, i) => <button type="button" data-set-who={voice} aria-pressed={i === 0 ? 'true' : 'false'}>{agenda[voice]}</button>)}
+  </div>
+</Strip>

@@ -1,0 +1,8 @@
+---
+/** A word that turns, as on the sign-in page of Klaro Inbox: read aloud once, as its first word. */
+import './TurningWord.css';
+interface Props { words: string[] }
+const { words } = Astro.props;
+const longest = words.reduce((a, b) => (b.length > a.length ? b : a), '');
+---
+<span class="turning" aria-hidden="true" data-turning>{words.map((word, i) => <span class="turning__word" data-state={i === 0 ? 'current' : undefined}>{word}</span>)}<span class="turning__sizer">{longest}</span></span><span class="sr-only">{words[0]}</span>

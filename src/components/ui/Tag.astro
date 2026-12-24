@@ -1,0 +1,7 @@
+---
+/** A word in a pill. */
+import './Tag.css';
+interface Props { tone?: 'white' | 'yolk' | 'sky'; tilted?: boolean; as?: 'span' | 'p' | 'li' }
+const { tone = 'white', tilted, as: As = 'span' } = Astro.props;
+---
+<As class:list={['tag', tone !== 'white' && `tag--${tone}`, tilted && 'tag--tilted']}><slot /></As>

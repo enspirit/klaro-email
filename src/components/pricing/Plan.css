@@ -1,0 +1,93 @@
+@layer components {
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px clamp(18px, 2.4vw, 34px); align-items: start; }
+  .plans__foot { max-width: 78ch; margin-top: 34px; font-size: var(--text-sm); color: var(--ink-soft); }
+
+  .plan {
+    --hello: 29px;
+    display: flex;
+    flex-direction: column;
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius-l);
+    background: var(--white);
+    overflow: hidden;
+    transform: rotate(var(--tilt));
+  }
+
+  .plan__name { padding: 16px 20px 0; font-size: clamp(34px, 3.2vw, 44px); line-height: 1; text-align: center; }
+
+  .plan__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px 10px;
+    margin: 16px 20px 0;
+    padding: 14px 0 16px;
+    border-block: var(--line-thin) dashed var(--ink);
+  }
+
+  .plan__amount { font-size: clamp(38px, 3.6vw, 50px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  .plan__unit { font-size: var(--text-sm); font-weight: 600; }
+  .plan__lead { padding: 16px 22px 0; font-weight: 600; }
+  .plan__note { padding: 8px 22px 0; font-size: var(--text-md); }
+
+  .plan .plan__list { padding: 12px 22px 0; font-size: var(--text-md); }
+  .plan__list li { position: relative; padding-left: 28px; }
+  .plan__list li + li { margin-top: 8px; }
+
+  .plan__list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .45em;
+    width: 13px;
+    height: 7px;
+    border: solid var(--red);
+    border-width: 0 0 var(--line-thick) var(--line-thick);
+    transform: rotate(-45deg);
+  }
+
+  .plan__go { padding: 22px 22px 24px; }
+
+  @media (min-width: 621px) {
+    .plan__more > summary { display: none; }
+  }
+
+  /* On a phone a plan is a name, a price and a line; what is in it opens on demand. */
+  @media (max-width: 620px) {
+    .plans { gap: 0; }
+
+    .plan {
+      padding: 18px 0 24px;
+      border: 0;
+      border-top: var(--line-thick) solid var(--ink);
+      border-radius: 0;
+      background: none;
+      transform: none;
+    }
+
+    .plan .hello { display: none; }
+    .plan__name { padding: 0; text-align: left; }
+    .plan__price { justify-content: flex-start; margin: 8px 0 0; padding: 0; border: 0; }
+    .plan :is(.plan__lead, .plan__note) { padding: 8px 0 0; }
+
+    .plan__more summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: var(--control-s);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .plan__more summary::-webkit-details-marker { display: none; }
+    .plan__more summary::after { content: "+"; font-weight: 800; }
+    .plan__more[open] summary::after { content: "\2013"; }
+    .plan .plan__list { padding: 2px 0 6px; font-size: var(--text-sm); }
+    .plan__go { padding: 12px 0 0; }
+    .plans__foot { margin-top: 4px; padding-top: 18px; border-top: var(--line-thick) solid var(--ink); }
+  }
+}

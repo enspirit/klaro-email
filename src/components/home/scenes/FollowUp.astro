@@ -1,0 +1,75 @@
+---
+/** "I forget to follow up when nobody answers." */
+import './FollowUp.css';
+import MiniCard from '../../drawings/MiniCard.astro';
+import { place } from '../../drawings/place';
+import { wordsFor } from '../../../i18n';
+import Scene from './Scene.astro';
+
+const { scenes: { followup, steps } } = wordsFor(Astro.currentLocale);
+const days = [1, 2, 3, 4, 5, 6, 7];
+const cactus = 'M310 296v-62M310 278h-16v-18M310 266h15v-14';
+const { cricket } = followup;
+---
+<Scene name="followup" label={followup.label}>
+  <g class="only-relief rise" style="--i:0">
+    <text x="20" y="30">{followup.days}</text>
+    {days.map((day, i) => (
+      <g class="fu-day" style={place({ i })}>
+        <rect class="o" x={20 + i * 46} y="42" width="40" height="42" rx="9"></rect>
+        <text class="mid" x={40 + i * 46} y="69">{day}</text>
+      </g>
+    ))}
+  </g>
+  <g class="only-relief rise" style="--i:1">
+    <rect class="panel" x="190" y="104" width="146" height="146" rx="12"></rect>
+    <text x="204" y="129.5">{steps.theirs}</text>
+    <g transform="translate(198 194)"><MiniCard width={130} height={40} dot="sk" /></g>
+    <rect class="fu-ghost o none" style="--w:2" x="199.25" y="147.25" width="127.5" height="37.5" rx="6" stroke-dasharray="5 6" opacity=".45"></rect>
+  </g>
+  <g class="only-relief rise" style="--i:2">
+    <rect class="panel" x="24" y="104" width="146" height="146" rx="12"></rect>
+    <rect class="yl" x="36" y="113" width="50" height="23" rx="11.5"></rect>
+    <text class="mid" x="61" y="129.5">{steps.ours}</text>
+    <g transform="translate(32 194)"><MiniCard width={130} height={40} dot="yl" /></g>
+    <g class="fu-bell">
+      <path class="o yl" d="M140 132c0-9 3-15 10-15s10 6 10 15l3 4h-26z"></path>
+      <circle class="ik" cx="150" cy="139" r="3"></circle>
+    </g>
+  </g>
+  <g class="fu-card only-relief" style="--i:1">
+    <g><g transform="translate(32 146)"><MiniCard width={130} height={40} dot="yl" /></g></g>
+  </g>
+  <g class="only-relief" style="--i:2">
+    <g class="fu-note">{followup.back.map((line, i) => <text class="hand" x="32" y={286 + i * 24}>{line}</text>)}</g>
+  </g>
+  <g class="only-pain">
+    <circle class="o yl" cx="282" cy="82" r="40"></circle>
+    <path class="fu-chalk" d="M-30 296h420M196 296l-5-11m5 11v-14m0 14 5-11M252 296l-5-11m5 11v-14m0 14 5-11"></path>
+    <path class="o none" style="--w:15" d={cactus}></path>
+    <path class="fu-chalk" style="--w:10" d={cactus}></path>
+    <g transform="translate(24 150) scale(1.45)">
+      <rect class="ik" x="34" y="38" width="11" height="62.5"></rect>
+      <path class="o wh" style="--w:2" d="M0 40V18a18 18 0 0 1 18-18h44a18 18 0 0 1 18 18v22z"></path>
+      <path class="ik" d="M1 39V18a17 17 0 0 1 34 0v21z"></path>
+      <path class="o yl" style="--w:2" d="M64 27V8h14v9h-9"></path>
+    </g>
+    {[52, 72, 92].map((x, i) => <circle class="fu-dot wh" style={place({ i })} cx={x} cy="126" r="5"></circle>)}
+    <g transform="translate(150 164)"><path class="fu-plane o wh" d="M0 15 40 0 25 36 18 21zM18 21 40 0"></path></g>
+    <text class="hand fu-cri on-dark" style="--d:0s" x="186" y="246">{cricket} {cricket}</text>
+    <text class="hand fu-cri on-dark" style="--d:-1s" x="136" y="92">{cricket}</text>
+    <g class="fu-roll">
+      <g>
+        <g transform="translate(0 273)">
+          <g class="fu-weed fu-chalk" style="--w:2.2">
+            <circle r="22"></circle>
+            <ellipse rx="22" ry="10" transform="rotate(28)"></ellipse>
+            <ellipse rx="21" ry="11" transform="rotate(-42)"></ellipse>
+            <ellipse rx="11" ry="21" transform="rotate(8)"></ellipse>
+            <path d="M-15-8c7 10 17 12 27 5M-10 12c7-10 15-12 22-7"></path>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</Scene>

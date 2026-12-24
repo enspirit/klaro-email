@@ -1,0 +1,25 @@
+---
+/** The chaos: the Email Support Group. */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/home/Hero.astro';
+import HouseRules from '../../components/home/HouseRules.astro';
+import Meeting from '../../components/home/Meeting.astro';
+import NextDoor from '../../components/home/NextDoor.astro';
+import SignIn from '../../components/home/SignIn.astro';
+import { locales, wordsFor } from '../../i18n';
+import { localeParam } from '../../i18n/paths';
+
+export const getStaticPaths = () => locales.map((locale) => ({ params: { locale: localeParam(locale) } }));
+const { home } = wordsFor(Astro.currentLocale);
+---
+<Base title={home.title} description={home.description} at={(to) => to.home} onRed chair="counted">
+  <Hero />
+  <SignIn />
+  <Meeting />
+  <NextDoor />
+  <HouseRules />
+</Base>
+<script>
+  import { openMeeting } from '../../scripts/meeting';
+  openMeeting();
+</script>

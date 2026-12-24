@@ -1,0 +1,12 @@
+---
+/** Two states of one thing, side by side. The visitor chooses; nothing plays by itself. */
+import './Switch.css';
+interface Props { name: string; label: string; options: { value: string; text: string }[] }
+const { name, label, options } = Astro.props;
+---
+<fieldset class="switch" data-switch>
+  <legend class="sr-only">{label}</legend>
+  {options.map(({ value, text }, i) => (
+    <label><input type="radio" name={name} value={value} checked={i === 0} /><span>{text}</span></label>
+  ))}
+</fieldset>

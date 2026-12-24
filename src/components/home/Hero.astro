@@ -1,0 +1,50 @@
+---
+/** The opening: the question, a name sticker the size of the page, and the two ways in. */
+import './Hero.css';
+import TurningWord from './TurningWord.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+
+const { home: { hero } } = wordsFor(Astro.currentLocale);
+/* The envelopes that peek over the edge of the sticker. */
+const peeking = [
+  { style: 'left:4%;--r:-9deg;--d:0s', count: 847 },
+  { style: 'left:15%;--r:6deg;--d:.12s', wide: true },
+  { style: 'right:15%;--r:-5deg;--d:.24s', wide: true },
+  { style: 'right:4%;--r:10deg;--d:.36s' },
+];
+---
+<section class="hero">
+  <h1 class="hero__title">
+    <span class="hero__ask" set:html={hero.ask} />
+    <span class="hero__field">
+      <span class="hero__email">
+        <span>{hero.email}</span>
+        <svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C60 2 120 18 190 9s150-6 206 3"></path></svg>
+      </span>
+      {peeking.map(({ style, count, wide }) => (
+        <span class:list={['hero__peek', wide && 'hero__peek--wide']} style={style} aria-hidden="true">
+          <svg viewBox="0 0 56 38"><use href="#envelope"></use></svg>
+          {count && <b data-hero-count>{count}</b>}
+        </span>
+      ))}
+    </span>
+  </h1>
+  <div class="hero__foot">
+    <p class="hero__line">{hero.fine}<br />{hero.makeIt} <TurningWord words={hero.turning} /></p>
+    <div class="hero__welcome">
+      <p>{hero.welcome} <span class="more">{hero.scroll}</span></p>
+      <div class="hero__go">
+        <Button look="white" size="small" href="#sign-in">{hero.door} <Icon name="down" /></Button>
+        <Button look="ghost" size="small" href={linksFor(Astro.currentLocale).cure}>{hero.skip}</Button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { countUnread, turnWords } from '../../scripts/opening';
+  turnWords();
+  countUnread();
+</script>

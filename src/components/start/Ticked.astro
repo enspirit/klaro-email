@@ -1,0 +1,19 @@
+---
+/** The habits that cure what the visitor ticked on the first page, each leading to its cure. It is empty in the
+ *  page; scripts/ticked.ts shows the ones that are theirs. */
+import './Ticked.css';
+import Marker from '../ui/Marker.astro';
+import { habits } from '../../data/habits';
+import { wordsFor } from '../../i18n';
+import { linksFor } from '../../i18n/links';
+const { start, habits: words } = wordsFor(Astro.currentLocale);
+const links = linksFor(Astro.currentLocale);
+---
+<p class="ticked" data-ticked={JSON.stringify(start.ticked)} hidden>
+  <span data-ticked-say></span>
+  {habits.map(({ key, cures }) => <a href={links.cureOf(key)} data-cures={cures.join(' ')} hidden><Marker>{words[key].name}</Marker></a>)}
+</p>
+<script>
+  import { nameTicked } from '../../scripts/marks';
+  nameTicked();
+</script>

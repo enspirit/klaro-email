@@ -1,0 +1,56 @@
+---
+/** "Emails don't reach the right person." */
+import './Who.css';
+import Bust from '../../drawings/Bust.astro';
+import Envelope from '../../drawings/Envelope.astro';
+import MiniCard from '../../drawings/MiniCard.astro';
+import Pill from '../../drawings/Pill.astro';
+import { place } from '../../drawings/place';
+import { wordsFor } from '../../../i18n';
+import Scene from './Scene.astro';
+
+const { scenes: { who } } = wordsFor(Astro.currentLocale);
+const [claire, sam, nobody] = [38, 134, 230] as const;
+const card = { width: 66, height: 34 };
+---
+<Scene name="who" label={who.label}>
+  <g class="only-relief" style="--i:0">
+    <Pill x={16} y={4} width={52} height={24} fill="yl">{who.who}</Pill>
+    <text class="hand" x="78" y="23">{who.says}</text>
+  </g>
+  <g class="only-relief rise" style="--i:0">
+    <rect class="panel" x="16" y={claire} width="328" height="84" rx="14"></rect>
+    <text x="88" y={claire + 47}>Claire</text>
+    {[150, 226].map((x) => <g transform={`translate(${x} ${claire + 25})`}><MiniCard {...card} dot="yl" /></g>)}
+  </g>
+  <g class="only-relief rise" style="--i:1">
+    <rect class="panel" x="16" y={sam} width="328" height="84" rx="14"></rect>
+    <text x="88" y={sam + 47}>Sam</text>
+    <g transform={`translate(150 ${sam + 25})`}><MiniCard {...card} dot="sk" /></g>
+  </g>
+  <g class="only-relief rise" style="--i:2">
+    <rect class="panel" x="16" y={nobody} width="328" height="84" rx="14"></rect>
+    <circle class="o none" cx="51" cy={nobody + 42} r="22" stroke-dasharray="5 6"></circle>
+    <text class="mid wh-unknown" x="51" y={nobody + 48}>?</text>
+    {who.nobody.map((line, i) => <text x="88" y={nobody + 39 + i * 17}>{line}</text>)}
+    <g class="wh-free"><g transform={`translate(150 ${nobody + 25})`}><MiniCard {...card} dashed /></g></g>
+    <text class="hand" x="228" y={nobody + 49}>{who.free}</text>
+  </g>
+  <g class="mv" style={place({ px: 30, py: 214, ps: 1.22, rx: 26, ry: claire + 12, rs: 0.62 })}><Bust head="a" sweater="wh" /></g>
+  <g class="mv" style={place({ px: 232, py: 214, ps: 1.22, rx: 26, ry: sam + 12, rs: 0.62, i: 2 })}><Bust head="b" sweater="yl" /></g>
+  <g class="only-pain">
+    <text class="hand mid wh-fwd" x="180" y="60" data-fwd={who.forward}>{who.forward}</text>
+    <g class="wh-say" data-say="0">
+      <path class="o wh" d="M32 150h68a15 15 0 0 1 0 30H70l-10 12 1-12H32a15 15 0 0 1 0-30z"></path>
+      <text class="mid" x="66" y="170">{who.notMine[0]}</text>
+    </g>
+    <g class="wh-say" data-say="1">
+      <path class="o wh" d="M212 150h114a15 15 0 0 1 0 30h-27l1 12-10-12h-78a15 15 0 0 1 0-30z"></path>
+      <text class="mid" x="269" y="170">{who.notMine[1]}</text>
+    </g>
+  </g>
+  <g class="wh-fly" data-slot={`226,${sam + 25}`} transform={`translate(226 ${sam + 25})`}>
+    <g class="as-env"><Envelope /></g>
+    <g class="as-card"><MiniCard {...card} dot="sk" /></g>
+  </g>
+</Scene>

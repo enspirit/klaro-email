@@ -1,0 +1,32 @@
+---
+/** A text written in Markdown. Its links to the site name what they lead to, so that a slug can change and a text be
+ *  translated: page:privacy, habit:turn, how-to:aside/gmail. A link to an article nobody can read yet is its words alone. */
+import './Prose.css';
+import { articleOf, howTosOf } from '../../data/articles';
+import type { ClientKey } from '../../data/clients';
+import type { HabitKey } from '../../data/habits';
+import { linksFor, type Links } from '../../i18n/links';
+
+const links = linksFor(Astro.currentLocale);
+const html = await Astro.slots.render('default');
+
+async function addressOf(kind: string, name: string): Promise<string | null> {
+  if (kind === 'page') {
+    const address = links[name as keyof Links];
+    if (typeof address !== 'string') throw new Error(`A text links to page:${name}, which is no page (src/i18n/links.ts).`);
+    return address;
+  }
+  const [habit, client] = name.split('/') as [HabitKey, ClientKey | undefined];
+  const written = client ? (await howTosOf(habit, Astro.currentLocale))[client] : await articleOf(habit, Astro.currentLocale);
+  if (!written) return null;
+  return client ? links.howTo(habit, client) : links.habit(habit);
+}
+
+const LINK = /<a href="(page|habit|how-to):([^"]+)"([^>]*)>(.*?)<\/a>/gs;
+const found = await Promise.all([...html.matchAll(LINK)].map(([, kind, name]) => addressOf(kind!, name!)));
+const resolved = html.replace(LINK, (_, _kind, _name, rest, words) => {
+  const address = found.shift();
+  return address ? `<a href="${address}"${rest}>${words}</a>` : words;
+});
+---
+<div class="prose" set:html={resolved} />

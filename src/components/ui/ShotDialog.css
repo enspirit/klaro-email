@@ -1,0 +1,27 @@
+@layer components {
+  .shot-dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .shot-dialog::backdrop { background: var(--ink); }
+  .shot-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+
+  .shot-dialog__bar { display: flex; align-items: center; gap: 16px; padding: 10px clamp(12px, 3vw, 28px); }
+  .shot-dialog__bar p { flex: 1; font-size: var(--text-sm); font-weight: 500; }
+
+  /* On a narrow screen it is slid about. */
+  .shot-dialog__stage { overflow: auto; padding: 4px clamp(12px, 3vw, 28px) 28px; cursor: zoom-out; }
+  .shot-dialog img { display: block; width: var(--natural); max-width: none; height: auto; margin: 0 auto; border-radius: var(--radius-s); background: var(--white); }
+
+  @media (min-width: 900px) {
+    .shot-dialog img { max-width: 100%; }
+  }
+}

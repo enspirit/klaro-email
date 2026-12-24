@@ -1,0 +1,11 @@
+---
+/** The article of a habit. */
+import ArticlePage from '../../../../layouts/ArticlePage.astro';
+import { isHabit, localeOfEntry } from '../../../../data/articles';
+import { articlePaths } from '../../../../i18n/articles';
+import { wordsFor } from '../../../../i18n';
+
+export const getStaticPaths = () =>
+  articlePaths('habits', isHabit, (article) => ({ habit: wordsFor(localeOfEntry(article)).habits[article.data.habit!].slug }));
+---
+<ArticlePage article={Astro.props.article} />

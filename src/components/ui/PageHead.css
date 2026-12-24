@@ -1,0 +1,12 @@
+@layer components {
+  .page-head { padding-top: clamp(34px, 6.5vw, 92px); }
+  .page-head .title { margin-top: 14px; }
+  .page-head__lead { max-width: var(--measure); margin-top: 22px; font-size: var(--text-lead); line-height: 1.45; }
+  .page-head__more { max-width: var(--measure); margin-top: 24px; }
+  .page-head__more:empty { display: none; }
+
+  @media (max-width: 620px) {
+    .page-head__lead { margin-top: 16px; }
+    .page-head__more { margin-top: 18px; }
+  }
+}
