@@ -1,0 +1,10 @@
+---
+/** Rings drawn by hand with a red pen over a picture, to say where to look. They stand in the box of the picture. */
+import './Rings.css';
+import type { Ring } from '../../data/rings';
+interface Props { rings: Ring[]; picture: { width: number; height: number } }
+const { rings, picture } = Astro.props;
+const down = picture.width / picture.height;
+const style = ([x, y, w, h]: Ring) => `left:${x}%;top:${(y * down).toFixed(2)}%;width:${w}%;height:${(h * down).toFixed(2)}%`;
+---
+{rings.map((ring) => <span class="ring" aria-hidden="true" style={style(ring)}></span>)}

@@ -1,11 +1,12 @@
 ---
 /** Several screens for one thing: their names on a line, one screen at a time. A line of text may stand before the
- *  names (the slot). */
+ *  names (the slot), and rings over the screens. */
 import './Screens.css';
 import Shot from './Shot.astro';
+import type { Ring } from '../../data/rings';
 import type { ShotName } from '../../data/shots';
 import { wordsFor } from '../../i18n';
-interface Props { shots: { name: ShotName; label?: string | undefined }[] }
+interface Props { shots: { name: ShotName; label?: string | undefined; rings?: Ring[] | undefined }[] }
 const { shots } = Astro.props;
 const { site: { carousel } } = wordsFor(Astro.currentLocale);
 const choice = shots.length > 1;
@@ -20,7 +21,7 @@ const choice = shots.length > 1;
     )}
   </div>
   <div class="screens__show" data-show>
-    {shots.map(({ name }) => <div class="screens__one" data-screen><Shot name={name} /></div>)}
+    {shots.map(({ name, rings }) => <div class="screens__one" data-screen><Shot name={name} rings={rings} /></div>)}
   </div>
 </div>
 <script>

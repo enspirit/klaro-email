@@ -6,7 +6,6 @@
 
     /* Where there is less room, the detail is cut at the bottom: what it proves stands higher. */
     .close-up__frame {
-      position: relative;
       flex: 0 1 auto;
       aspect-ratio: var(--ratio);
       width: 100%;
@@ -15,22 +14,10 @@
       border-radius: var(--radius-m);
       background: var(--white);
       overflow: hidden;
-      container-type: inline-size;
     }
 
+    .close-up__picture { position: relative; }
     .close-up img { display: block; width: 100%; height: auto; }
-
-    /* A ring drawn with the red pen, not quite round. */
-    .close-up__ring {
-      position: absolute;
-      left: calc(var(--x) * 1cqw);
-      top: calc(var(--y) * 1cqw);
-      width: calc(var(--w) * 1cqw);
-      height: calc(var(--h) * 1cqw);
-      border: var(--line) solid var(--red);
-      border-radius: 48% 52% 46% 54% / 58% 46% 54% 42%;
-      transform: rotate(-1.5deg);
-    }
 
     .close-up figcaption { flex: none; margin-top: 7px; font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
   }

@@ -3,12 +3,14 @@
  *  On a phone it gives way to the same screen taken on a phone, where there is one, which is read as it stands. The
  *  pictures are those of the language of the page, or of the default one while that language has none. */
 import './Shot.css';
+import Rings from './Rings.astro';
 import { getImage } from 'astro:assets';
+import type { Ring } from '../../data/rings';
 import { naturalWidth, type ShotName } from '../../data/shots';
 import { defaultLocale, localeOf, wordsFor } from '../../i18n';
 
-interface Props { name: ShotName; eager?: boolean }
-const { name, eager } = Astro.props;
+interface Props { name: ShotName; eager?: boolean; rings?: Ring[] | undefined }
+const { name, eager, rings } = Astro.props;
 const { shots, site } = wordsFor(Astro.currentLocale);
 const { alt, caption } = shots[name];
 
@@ -32,6 +34,7 @@ const plain = caption.replace(/<span class="less">.*?<\/span>/g, '').replace(/<[
       <img src={wide.src} srcset={wide.srcSet.attribute} sizes={wide.attributes.sizes} width={screen.width} height={screen.height}
         style={`--natural:${natural}px`} loading={eager ? 'eager' : 'lazy'} decoding="async" alt={alt} />
     </picture>
+    {rings && <Rings rings={rings} picture={screen} />}
     <span class="shot__glass" aria-hidden="true">{site.shot.enlarge}</span>
   </button>
   <figcaption set:html={caption} />

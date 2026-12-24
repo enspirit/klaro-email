@@ -1,0 +1,10 @@
+@layer components {
+  /* Not quite round, not quite straight. */
+  .ring {
+    position: absolute;
+    border: var(--line) solid var(--red);
+    border-radius: 36% 42% 34% 44% / 46% 40% 48% 38%;
+    transform: rotate(-1.5deg);
+    pointer-events: none;
+  }
+}

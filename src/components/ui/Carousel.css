@@ -3,7 +3,10 @@
 
   .carousel__nav { display: flex; align-items: flex-end; gap: 16px; }
   .carousel__tabs { display: flex; min-width: 0; }
-  .carousel__tabs li { flex: none; }
+  .carousel__set { display: flex; }
+  .carousel__set li { flex: none; }
+  .carousel__name { color: var(--ink-soft); font-size: var(--text-2xs); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+  .carousel__group:has([aria-current="true"]) .carousel__name { color: var(--ink); }
 
   .carousel__tab {
     display: inline-flex;
@@ -63,7 +66,8 @@
   /* Steps: their names on a line, which slides where it is too long. */
   .carousel--steps .carousel__nav { border-bottom: var(--line-thin) solid var(--ink); }
   .carousel--steps .carousel__arrows { margin-bottom: 5px; }
-  .carousel--steps .carousel__tabs { flex: 1 1 auto; gap: 0 clamp(16px, 2.1vw, 30px); overflow-x: auto; scrollbar-width: none; }
+  .carousel--steps .carousel__set { gap: 0 clamp(16px, 2.1vw, 30px); }
+  .carousel--steps .carousel__tabs { flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
   .carousel--steps .carousel__tab { min-height: 46px; }
   .carousel--steps .carousel__tab b::after { content: "."; }
   .carousel--steps .carousel__tab[aria-current="true"] { box-shadow: inset 0 -4px 0 var(--red); }
@@ -79,7 +83,9 @@
       --page: 1520px;
     }
 
-    .carousel--list :is(.carousel__nav, .carousel__tabs) { display: block; }
+    .carousel--list :is(.carousel__nav, .carousel__tabs, .carousel__set) { display: block; }
+    .carousel--list .carousel__name { padding: 0 10px 3px; }
+    .carousel--list .carousel__group + .carousel__group { margin-top: 14px; }
 
     .carousel--list .carousel__tab {
       align-items: baseline;
@@ -105,7 +111,9 @@
   @media (max-width: 1099px) {
     /* Narrower, the list is numbers on a line of their own. */
     .carousel--list .carousel__nav { align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .carousel--list .carousel__tabs { gap: 6px; }
+    .carousel--list .carousel__tabs { gap: 26px; }
+    .carousel--list .carousel__set { gap: 6px; }
+    .carousel--list .carousel__name { margin-bottom: 4px; padding-bottom: 2px; border-bottom: var(--line-thin) solid var(--ink-soft); text-align: center; }
 
     .carousel--list .carousel__tab {
       justify-content: center;
@@ -125,11 +133,14 @@
     .carousel__arrows { order: 3; justify-content: space-between; margin: 14px 0 0; }
     .slide { padding: 0 1px; }
 
-    .carousel--steps .carousel__tabs { gap: 0 18px; border-bottom: var(--line-thin) solid var(--ink); }
+    .carousel--steps .carousel__set { gap: 0 18px; }
+    .carousel--steps .carousel__tabs { border-bottom: var(--line-thin) solid var(--ink); }
     .carousel--steps .carousel__tab { min-height: 44px; font-size: var(--text-xs); }
     .carousel--steps .carousel__track { margin-top: 16px; }
 
-    .carousel--list .carousel__tabs { justify-content: space-between; gap: 0; margin-bottom: 10px; }
-    .carousel--list .carousel__tab { width: 34px; height: 34px; }
+    .carousel--list .carousel__tabs { justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .carousel--list .carousel__group { flex: 1 1 0; }
+    .carousel--list .carousel__set { justify-content: space-between; gap: 0; }
+    .carousel--list .carousel__tab { width: 32px; height: 32px; }
   }
 }

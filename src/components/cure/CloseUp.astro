@@ -1,6 +1,7 @@
 ---
 /** On a phone, one detail of the product instead of its screens: the one that proves the habit, ringed by hand. */
 import './CloseUp.css';
+import Rings from '../ui/Rings.astro';
 import { getImage } from 'astro:assets';
 import { closeUps } from '../../data/closeUps';
 import type { HabitKey } from '../../data/habits';
@@ -17,8 +18,10 @@ const { src } = await getImage({ src: picture, format: 'webp' });
 ---
 <figure class="close-up">
   <div class="close-up__frame" style={`--ratio:${picture.width}/${picture.height}`}>
-    <img src={src} width={picture.width} height={picture.height} loading="lazy" decoding="async" alt={alt} />
-    {rings.map(([x, y, w, h]) => <span class="close-up__ring" aria-hidden="true" style={`--x:${x};--y:${y};--w:${w};--h:${h}`}></span>)}
+    <div class="close-up__picture">
+      <img src={src} width={picture.width} height={picture.height} loading="lazy" decoding="async" alt={alt} />
+      <Rings rings={rings} picture={picture} />
+    </div>
   </div>
   <figcaption>{caption}</figcaption>
 </figure>

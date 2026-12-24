@@ -1,12 +1,13 @@
 import type { HabitKey } from './habits';
+import type { Ring } from './rings';
 
 /** On a phone a habit is shown by one detail of the product, close up: what proves it, and nothing beside it.
  *  Each is cut from a screen of src/assets/shots/, by `npm run close-ups`: x, y, width and height, in its pixels.
- *  The rings are drawn over what to look at, in hundredths of the width of the detail. */
+ *  The rings are drawn over what to look at. */
 export interface CloseUp {
   from: string;
   cut: [x: number, y: number, width: number, height: number];
-  rings: [x: number, y: number, width: number, height: number][];
+  rings: Ring[];
 }
 
 export const closeUps: Record<HabitKey, CloseUp> = {

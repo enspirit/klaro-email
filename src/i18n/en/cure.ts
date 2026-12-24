@@ -7,6 +7,7 @@ export const cure = {
   lead: 'Nine moves get a company out of inbox chaos. Take the ones that suit you and leave the rest: Klaro Inbox is configured around your choice.<span class="more"> Every picture on this page is a screen of the product.</span>',
   part: 'Nine habits, take your pick',
   carousel: 'Nine habits, and where Klaro Inbox builds each in',
+  groups: ['Nothing lost', 'What’s next', 'As a team'],
   previous: 'Previous habit',
   next: 'Next habit',
   mine: 'cures what you ticked',

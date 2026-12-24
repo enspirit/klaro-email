@@ -22,7 +22,7 @@ const { cure, site, habits: words } = wordsFor(Astro.currentLocale);
       <a class="strip__link" href="#habits">{cure.part}</a>
     </Strip>
     <div id="habits">
-      <Carousel title={cure.carousel} previous={cure.previous} next={cure.next} look="list" tabs={habits.map(({ key }, i) => ({ label: words[key].name, number: i + 1 }))}>
+      <Carousel title={cure.carousel} previous={cure.previous} next={cure.next} look="list" groups={cure.groups} tabs={habits.map(({ key }, i) => ({ label: words[key].name, number: i + 1 }))}>
         {habits.map((habit, i) => <HabitSlide habit={habit} nth={i + 1} of={habits.length} />)}
         <p slot="note" class="cure__mine" data-mine hidden><b aria-hidden="true">✓</b>{cure.mine}</p>
       </Carousel>

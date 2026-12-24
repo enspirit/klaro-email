@@ -32,7 +32,7 @@
 
   /* Where the habits are numbers, the number of a ticked one is red, with a dot under it. */
   @media (max-width: 1099px) {
-    .cure .carousel { --tabs: 46px; }
+    .cure .carousel { --tabs: 70px; }
     .habit-slide__lead { min-height: 0; }
     .cure .carousel__tab.is-mine { position: relative; color: var(--red-deep); }
     .cure .carousel__tab.is-mine[aria-current="true"] { color: var(--white); }
@@ -52,10 +52,10 @@
 
   @media (max-width: 620px) {
     .cure { --air: 0px; }
-    .cure .carousel { --over: 6px; --tabs: 44px; padding-top: 16px; scroll-margin-top: 46px; }
+    .cure .carousel { --over: 6px; --tabs: 62px; padding-top: 16px; scroll-margin-top: 46px; }
 
     /* A habit is one screen: its words take the room they need, and one detail of the product has the rest. */
-    html.js .habit-slide { display: flex; flex-direction: column; height: clamp(440px, 100svh - var(--bar) - var(--over) - var(--tabs) - 12px, 720px); }
+    html.js .habit-slide { display: flex; flex-direction: column; height: clamp(424px, 100svh - var(--bar) - var(--over) - var(--tabs) - 12px, 720px); }
     .habit-slide > :not(.close-up) { flex-shrink: 0; }
     .habit-slide__lead p { font-size: var(--text-sm); line-height: 1.25; }
     .habit-slide .screens { margin-top: 4px; }

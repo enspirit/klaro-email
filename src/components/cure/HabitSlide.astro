@@ -9,6 +9,7 @@ import Screens from '../ui/Screens.astro';
 import Slide from '../ui/Slide.astro';
 import Voiced from '../ui/Voiced.astro';
 import type { Habit } from '../../data/habits';
+import { rings } from '../../data/rings';
 import { wordsFor } from '../../i18n';
 interface Props { habit: Habit; nth: number; of: number }
 const { habit, nth, of } = Astro.props;
@@ -20,7 +21,7 @@ const words = habits[habit.key];
     <h3><Marker>{words.name}</Marker></h3>
     <p>{words.move}</p>
   </div>
-  <Screens shots={habit.shots.map((name, i) => ({ name, label: words.screens[i] }))}>
+  <Screens shots={habit.shots.map((name, i) => ({ name, label: words.screens[i], rings: rings[name] }))}>
     <p class="habit-slide__cures">{cure.cures} {habit.cures.map((key) => <Fragment><q data-problem={key}><Voiced {...problems[key]} /></q>{' '}</Fragment>)}</p>
   </Screens>
   <CloseUp habit={habit.key} />
