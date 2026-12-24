@@ -19,7 +19,7 @@ const { cure, site, habits: words } = wordsFor(Astro.currentLocale);
   <PageHead title={cure.heading} pill={cure.pill} lead={cure.lead} />
   <div class="cure">
     <Strip label={site.nav.cure} name={site.nav.cure} waits>
-      <a class="strip__link" href="#habits"><span class="more">{cure.part.long}</span><span class="less">{cure.part.short}</span></a>
+      <a class="strip__link" href="#habits">{cure.part}</a>
     </Strip>
     <div id="habits">
       <Carousel title={cure.carousel} previous={cure.previous} next={cure.next} look="list" tabs={habits.map(({ key }, i) => ({ label: words[key].name, number: i + 1 }))}>

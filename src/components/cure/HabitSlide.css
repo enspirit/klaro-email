@@ -53,7 +53,31 @@
   @media (max-width: 620px) {
     .cure { --air: 0px; }
     .cure .carousel { --over: 6px; --tabs: 44px; padding-top: 16px; scroll-margin-top: 46px; }
-    .habit-slide .screens { margin-top: 12px; }
-    .habit-slide__cures { flex-basis: 100%; }
+
+    /* A habit is one screen: its words take the room they need, and the picture has the rest. */
+    html.js .habit-slide { display: flex; flex-direction: column; height: clamp(440px, 100svh - var(--bar) - var(--over) - var(--tabs) - 12px, 720px); }
+    .habit-slide__lead p { font-size: var(--text-sm); line-height: 1.25; }
+    .habit-slide .screens { margin-top: 4px; }
+    .habit-slide .screens__head { min-height: 0; }
+    .habit-slide .screens__show { margin-top: 6px; }
+    .habit-slide .screens__names button { min-height: 36px; }
+    html.js .habit-slide :is(.screens, .screens__show) { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; }
+    html.js .habit-slide .screens__one:not(.is-off) { height: 100%; }
+    html.js .habit-slide .shot { display: flex; flex-direction: column; height: 100%; }
+    html.js .habit-slide .shot__open { flex: 0 1 auto; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+    html.js .habit-slide picture { min-height: 0; }
+
+    /* Cut at the bottom, as a screen that goes on. */
+    html.js .habit-slide .shot img { height: 100%; object-fit: cover; object-position: 50% 0; }
+    .habit-slide .shot figcaption { flex: none; margin-top: 6px; font-size: var(--text-2xs); line-height: 1.35; }
+
+    /* One of the problems it cures is enough here: the one that was ticked, or else the first. */
+    .habit-slide__cures { flex-basis: 100%; font-size: var(--text-xs); line-height: 1.3; }
+    .habit-slide__cures q { font-size: var(--text-xs); }
+    .habit-slide__cures:has(q.is-mine) q:not(.is-mine),
+    .habit-slide__cures:not(:has(q.is-mine)) q:not(:first-of-type) { display: none; }
+
+    /* The numbers, and a finger, do what the arrows do. */
+    .cure .carousel__arrows { display: none; }
   }
 }

@@ -34,10 +34,12 @@
   /* An article still to come. */
   .ways-out .ways-out__to-come { border-color: var(--ink-faint); border-style: dashed; color: var(--ink-soft); }
 
+  /* On a phone the bar above has the way in already. */
   @media (max-width: 620px) {
-    .ways-out { --out: 40px; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 12px; }
-    .ways-out :is(a, .ways-out__to-come) { justify-content: center; }
-    .ways-out__hand { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .ways-out__hand span:first-child { grid-column: 1 / -1; margin: 2px 0 -2px; }
+    .ways-out { --out: 38px; display: block; margin-top: 8px; }
+    .ways-out .ways-out__built { display: none; }
+    .ways-out__hand { gap: 5px; }
+    .ways-out__hand span:first-child { flex-basis: 100%; margin: 0; font-size: var(--text-2xs); }
+    .ways-out :is(a, .ways-out__to-come) { flex: 1 1 auto; justify-content: center; padding: 0 6px; font-size: var(--text-2xs); }
   }
 }
