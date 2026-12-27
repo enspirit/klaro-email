@@ -7,7 +7,7 @@ export const cure = {
   lead: 'Take the ones that suit you and leave the rest: Klaro Inbox adapts to your choice.<span class="more"> Every picture on this page comes from the product.</span>',
   part: '9 habits, take your pick',
   carousel: '9 habits, and where to find them in Klaro Inbox',
-  groups: ['Nothing lost', 'Know what to do', 'As a team'],
+  groups: ['As a team', 'Nothing lost', 'Know what to do'],
   previous: 'Previous habit',
   next: 'Next habit',
   mine: 'solves what you ticked',

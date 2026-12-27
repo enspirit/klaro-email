@@ -9,7 +9,7 @@ export const cure: typeof english = {
   lead: 'Prenez celles qui vous vont et laissez les autres : Klaro Inbox s’adapte à votre choix.<span class="more"> Toutes les images de cette page viennent du produit.</span>',
   part: '9 habitudes, à vous de choisir',
   carousel: '9 habitudes, et où les trouver dans Klaro Inbox',
-  groups: ['Ne rien perdre', 'Savoir quoi faire', 'En équipe'],
+  groups: ['En équipe', 'Ne rien perdre', 'Savoir quoi faire'],
   previous: 'Habitude précédente',
   next: 'Habitude suivante',
   mine: 'règle ce que vous avez coché',
