@@ -96,7 +96,6 @@ export const home: typeof english = {
     title: 'Il y a sûrement un client qui attend votre réponse.',
     text: 'Connectez votre boîte mail, vous verrez tout de suite lequel.',
     go: 'Voir qui attend',
-    price: (from: string) => `Dès ${from} par mois, 14 jours gratuits, sans carte bancaire.`,
     drawing: 'Une chaise bleue vide avec un badge, qui vous attend.',
     count: [
       'Vous n’avez pas levé la main une seule fois. On vous croit. La chaise est libre quand même.',

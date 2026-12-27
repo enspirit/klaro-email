@@ -6,9 +6,16 @@ export const pricing = {
   heading: 'How much is a chair?',
   lead: 'You pay per person who answers email, every month.',
   unset: '<strong>Prices are coming soon.</strong>',
+  free: 'No commitment, stop whenever you like.',
+  /** On the plan that stands out. */
+  pick: 'For your shared mailboxes',
+  /** Above the questions one asks before paying. */
+  doubts: 'Before you decide.',
+  all: 'All the questions',
   came: 'I came',
   whatIsIn: 'What is in it',
   go: 'Get started',
+  onQuote: 'Custom quote',
   ask: 'Let’s talk',
   book: 'Book a call',
   alone: {
@@ -37,9 +44,9 @@ export const pricing = {
     ],
   },
   ownServer: {
-    name: 'On your own server',
+    name: 'With my own server',
     lead: 'For companies that must keep everything in-house.',
     note: 'Tell us what you need, and we look at it together.',
   },
-  foot: '14 days free, no bank card. No commitment, stop whenever you like. The AI keeps nothing, and you are always the one who clicks “Send”. If we host your data, it stays on servers in Europe.',
+  foot: 'The AI keeps nothing, and you are always the one who clicks “Send”. If we host your data, it stays on servers in Europe.',
 };

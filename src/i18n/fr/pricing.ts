@@ -8,9 +8,14 @@ export const pricing: typeof english = {
   heading: 'Combien coûte une chaise ?',
   lead: 'Vous payez par personne qui répond aux emails, chaque mois.',
   unset: '<strong>Les prix arrivent bientôt.</strong>',
+  free: 'Sans engagement, vous arrêtez quand vous voulez.',
+  pick: 'Pour vos boîtes partagées',
+  doubts: 'Avant de vous décider.',
+  all: 'Toutes les questions',
   came: 'Je viens',
   whatIsIn: 'Ce qu’il y a dedans',
   go: 'Commencer',
+  onQuote: 'Sur devis',
   ask: 'On en parle',
   book: 'Prendre rendez-vous',
   alone: {
@@ -39,9 +44,9 @@ export const pricing: typeof english = {
     ],
   },
   ownServer: {
-    name: 'Sur votre serveur',
+    name: 'Avec mon serveur',
     lead: 'Pour les entreprises qui doivent tout garder chez elles.',
     note: 'Dites-nous ce qu’il vous faut, on regarde ça ensemble.',
   },
-  foot: '14 jours gratuits, sans carte bancaire. Sans engagement, vous arrêtez quand vous voulez. L’IA ne conserve rien et c’est toujours vous qui cliquez sur « Envoyer ». Si nous hébergeons vos données, elles restent sur des serveurs en Europe.',
+  foot: 'L’IA ne conserve rien et c’est toujours vous qui cliquez sur « Envoyer ». Si nous hébergeons vos données, elles restent sur des serveurs en Europe.',
 };
