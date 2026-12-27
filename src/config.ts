@@ -10,6 +10,7 @@ export const config = {
   klaroCardsUrl: env.KLARO_CARDS_URL,
   enspiritUrl: env.ENSPIRIT_URL,
   contactEmail: env.CONTACT_EMAIL,
+  bookingUrl: env.BOOKING_URL,
   prices: { alone: env.PRICE_ALONE, team: env.PRICE_TEAM, currency: env.PRICE_CURRENCY },
   offersOwnServer: env.OFFER_OWN_SERVER,
 };

@@ -21,6 +21,7 @@ export const envSchema = {
   KLARO_CARDS_URL: url(),
   ENSPIRIT_URL: url(),
   CONTACT_EMAIL: text(),
+  BOOKING_URL: url(),
 
   /* What it costs. */
   PRICE_ALONE: number(),

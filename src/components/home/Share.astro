@@ -38,12 +38,12 @@ const Drawing = scenes[problem].drawing;
       <div class="say__head">
         <div class="say__before">
           <Title as="h2"><Voiced {...said} /></Title>
-          {speakers.map(({ hi, when }) => <p class="say__room hand" data-for={when}>“{hi}”</p>)}
+          {speakers.map(({ hi, when }) => <p class="say__room hand" data-for={when}>{share.quotes[0]}{hi}{share.quotes[1]}</p>)}
         </div>
         <div class="say__after">
           {speakers.map((speaker) => (
             <Fragment>
-              <p class="say__quote" data-for={speaker.when}>{speaker.said} {share.said} “{speaker.words}”</p>
+              <p class="say__quote" data-for={speaker.when}>{speaker.said} {share.said} {share.quotes[0]}{speaker.words}{share.quotes[1]}</p>
               <p class="say__thanks hand" data-for={speaker.when}>{speaker.thanks}</p>
             </Fragment>
           ))}
