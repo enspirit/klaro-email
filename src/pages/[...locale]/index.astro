@@ -5,6 +5,7 @@ import Hero from '../../components/home/Hero.astro';
 import HouseRules from '../../components/home/HouseRules.astro';
 import Meeting from '../../components/home/Meeting.astro';
 import NextDoor from '../../components/home/NextDoor.astro';
+import Quote from '../../components/home/Quote.astro';
 import SignIn from '../../components/home/SignIn.astro';
 import { locales, wordsFor } from '../../i18n';
 import { localeParam } from '../../i18n/paths';
@@ -16,6 +17,7 @@ const { home } = wordsFor(Astro.currentLocale);
   <Hero />
   <SignIn />
   <Meeting />
+  <Quote />
   <NextDoor />
   <HouseRules />
 </Base>
