@@ -1,0 +1,19 @@
+---
+/** What a customer says, after the meeting. Without a quote among the words, nothing is shown. */
+import './Quote.css';
+import Badge from '../ui/Badge.astro';
+import { wordsFor } from '../../i18n';
+
+const { home: { quote, share } } = wordsFor(Astro.currentLocale);
+---
+{quote && (
+  <section class="quote" id="quote">
+    <figure class="wrap quote__grid">
+      <figcaption><Badge says={share.teamBadge} name={quote.who} /></figcaption>
+      <blockquote>
+        <p class="quote__says">{share.quotes[0]}{quote.says}{share.quotes[1]}</p>
+        <p class="quote__then">{quote.then}</p>
+      </blockquote>
+    </figure>
+  </section>
+)}

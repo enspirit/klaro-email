@@ -356,6 +356,8 @@
       position: absolute;
       top: 9px;
       right: 0;
+      max-width: 38%;
+      text-align: right;
     }
 
     .say__room {

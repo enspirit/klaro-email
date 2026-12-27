@@ -14,6 +14,8 @@ const cards = ([[0, 0, 0], [1, 1, 0], [2, 2, 0], [0, 1, 1], [1, 2, 1], [2, 0, 1]
   dot: boxes[from].fill,
   at: place({ px: boxes[from].x + 18, py: 34, ps: 0.4, rx: 47 + column * 100, ry: 128 + row * 42, i }),
 }));
+/* What a label over six letters adds to its box, on both sides. */
+const grown = (name = '') => Math.max(0, name.length - 6) * 7;
 const arms = ['M146 326C122 304 106 270 104 234', 'M214 326c24-22 40-56 42-92'];
 const drop = 'M0 0c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10z';
 ---
@@ -47,7 +49,7 @@ const drop = 'M0 0c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10z';
   <path class="o none" d="M52 338.75h256"></path>
   {boxes.map(({ fill, x }, i) => (
     <g class="jb" data-slot={`${x},24`} transform={`translate(${x} 24)`}>
-      <rect class:list={['o', fill]} x="1.25" y="1.25" width="59.5" height="29.5" rx="9"></rect>
+      <rect class:list={['o', fill]} x={1.25 - grown(mailboxes.boxes[i])} y="1.25" width={59.5 + 2 * grown(mailboxes.boxes[i])} height="29.5" rx="9"></rect>
       <text class="mid" x="31" y="21">{mailboxes.boxes[i]}</text>
     </g>
   ))}

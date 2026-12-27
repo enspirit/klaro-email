@@ -15,7 +15,7 @@ export const site = {
   foot: {
     label: 'All pages',
     product: 'Klaro Inbox',
-    nine: 'The nine habits',
+    nine: 'The 9 habits',
     read: 'To read',
     legal: 'Small print',
     feed: 'RSS feed',
@@ -31,8 +31,8 @@ export const site = {
   },
   hello: 'HELLO',
   startBand: {
-    title: 'Do this to your own email.',
-    text: 'It begins with creating your organisation. <span class="more">Come alone, or invite your colleagues afterwards.</span>',
+    title: 'Your turn.',
+    text: 'Create your account. <span class="more">Come alone, or invite your colleagues afterwards.</span>',
     go: 'Get started',
   },
   shot: { enlarge: 'Enlarge', enlargeThis: 'Enlarge this screen:', enlarged: 'A screen of the product, enlarged', close: 'Close' },
