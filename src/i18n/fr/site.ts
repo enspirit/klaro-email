@@ -30,6 +30,11 @@ export const site = {
     joke: 'Aucun email n’a été maltraité pendant cette réunion.',
   },
   hello: 'BONJOUR',
+  offer: {
+    tryIt: 'Essayer<span class="more"> gratuitement</span>',
+    trial: '14 jours gratuits, sans carte bancaire.',
+    from: (price: string) => `Dès ${price} par mois, 14 jours gratuits, sans carte bancaire.`,
+  },
   startBand: {
     title: 'À votre tour.',
     text: 'Créez votre compte. <span class="more">Venez tout seul, ou invitez vos collègues ensuite.</span>',

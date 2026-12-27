@@ -13,6 +13,7 @@
   .closing p { max-width: 50ch; }
   .closing__count { margin-top: 14px; font-weight: 700; }
   .closing__go { margin-top: 30px; }
+  .closing__price { margin-top: 14px; font-size: var(--text-sm); font-weight: 600; }
 
   .closing__chair { display: block; align-self: end; width: min(100%, 380px); height: auto; margin: 0 auto; overflow: visible; }
   .closing__chair text { fill: var(--white); text-anchor: middle; }

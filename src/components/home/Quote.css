@@ -1,13 +1,16 @@
 @layer components {
-  .quote { padding: var(--section) 0; border-top: var(--line-thick) solid var(--ink); background: var(--sky); }
+  .quote { padding: var(--section) 0; border-block: var(--line-thick) solid var(--ink); background: var(--sky); }
 
-  .quote__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px var(--columns); align-items: center; }
-  .quote__grid, .quote blockquote { margin-block: 0; }
-  .quote blockquote { margin-inline: 0; }
-  .quote__says { max-width: 24ch; font-size: var(--title-3); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
-  .quote__then { max-width: 46ch; margin-top: 16px; font-size: var(--text-lead); font-weight: 500; }
+  .quote__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px var(--columns); align-items: center; margin-block: 0; }
+  .quote__figure { max-width: 22ch; font-size: var(--title-3); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; }
+  .quote blockquote { max-width: 46ch; margin: 18px 0 0; font-size: var(--text-lead); font-weight: 500; }
+  .quote figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; font-size: var(--text-sm); font-weight: 600; }
+
+  .quote__replies { display: block; width: min(100%, 420px); height: auto; margin-inline: auto; overflow: visible; }
+  .quote__tick { fill: none; stroke: var(--white); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
   @media (max-width: 899px) {
     .quote__grid { grid-template-columns: minmax(0, 1fr); }
+    .quote__replies { width: min(100%, 300px); margin-inline: 0; }
   }
 }

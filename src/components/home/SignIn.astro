@@ -24,8 +24,8 @@ const [first] = start as [string, string][];
       <p class="sign-in__lead" set:html={signIn.lead} />
       <fieldset class="sign-in__who needs-js">
         <legend class="sr-only">{signIn.whoLabel}</legend>
-        <NameSticker value="alone" says={signIn.came} {...signIn.alone} unpeeled={signIn.unpeeled} tilt={2} checked />
-        <NameSticker value="team" says={signIn.came} {...signIn.team} unpeeled={signIn.unpeeled} tilt={-2} />
+        <NameSticker value="team" says={signIn.came} {...signIn.team} unpeeled={signIn.unpeeled} tilt={-2} checked />
+        <NameSticker value="alone" says={signIn.came} {...signIn.alone} unpeeled={signIn.unpeeled} tilt={2} />
       </fieldset>
     </div>
 

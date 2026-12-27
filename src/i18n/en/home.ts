@@ -10,8 +10,15 @@ export const home = {
     turning: ['sort', 'answer', 'follow up'],
     welcome: 'Klaro Inbox automatically sorts your contact@ mailbox and assigns each email to the right person.',
     promises: 'You keep your mailbox, and you are always the one who clicks Send.',
-    door: "What's the problem?",
-    skip: 'How does it work?',
+    door: 'Where does it hurt?',
+    skip: 'See the cure',
+  },
+  /** The product itself, and the names of its three screens. */
+  product: {
+    scrawl: 'And in real life?',
+    title: 'This is what it looks like.',
+    text: 'The whole team sees the same board. Every email has an owner, and you always know where it stands.',
+    names: ['The board', 'By person', 'The reply'],
   },
   signIn: {
     scrawl: 'Welcome to Emails Anonymous.',
@@ -33,12 +40,12 @@ export const home = {
   /** What changes with the number of problems ticked, from none to all six: the button, and the line under it. */
   start: [
     ['Start the meeting', 'Nothing ticked? Then we go round the circle, from the top.'],
-    ['Start with my 1', 'Yours goes first. The other 5 after.'],
-    ['Start with my 2', 'Your 2 go first. The other 4 after.'],
-    ['Start with my 3', 'Your 3 go first. The other 3 after.'],
-    ['Start with my 4', 'Your 4 go first. The other 2 after.'],
-    ['Start with my 5', 'Your 5 go first. The last one after.'],
-    ['Start with all 6', 'All 6. You are in the right room.'],
+    ['Start with my problem', 'We talk about yours first, then the other 5.'],
+    ['Start with my 2 problems', 'We talk about yours first, then the other 4.'],
+    ['Start with my 3 problems', 'We talk about yours first, then the other 3.'],
+    ['Start with my 4 problems', 'We talk about yours first, then the other 2.'],
+    ['Start with my 5 problems', 'We talk about yours first, then the last one.'],
+    ['Start with my 6 problems', 'All 6? You are in the right room.'],
   ],
   agenda: {
     label: "Tonight's shares",
@@ -65,9 +72,12 @@ export const home = {
   /** What a customer says. Without one, null: the section is not shown. */
   quote: {
     who: 'SAM-Drive',
-    says: 'Out of 20 replies prepared by Klaro Inbox, 19 go out untouched.',
-    then: 'Whoever answers, the client gets a quality reply.',
-  } as { who: string; says: string; then: string } | null,
+    what: 'Passenger transport, Belgium',
+    figure: '19 replies out of 20',
+    counts: 'go out untouched.',
+    says: 'There are 4 of us on the shared mailbox. Today nothing gets forgotten and, whoever answers, the client gets a quality reply.',
+    drawing: '20 replies prepared by Klaro Inbox: 19 went out as they were, 1 was retouched.',
+  } as { who: string; what: string; figure: string; counts: string; says: string; drawing: string } | null,
   nextDoor: {
     scrawl: 'Meanwhile, in the room next door…',
     door: 'A door left ajar. Somebody behind it is being greeted.',
@@ -100,6 +110,8 @@ export const home = {
     title: 'There is probably a client waiting for your answer.',
     text: 'Connect your mailbox, and you will see right away who it is.',
     go: "See who's waiting",
+    /** Under the last button, once the prices are known. */
+    price: (from: string) => `From ${from} per month, 14 days free, no bank card.`,
     drawing: 'An empty blue chair with a name sticker on it, waiting for you.',
     /** By the number of hands raised, from none to all six. */
     count: [

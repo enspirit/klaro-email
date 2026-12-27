@@ -20,9 +20,12 @@
   html.js .strip--waits .strip__cta { visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
   html.js .strip--waits.is-alone .strip__cta { visibility: visible; opacity: 1; }
 
+  @media (max-width: 760px) {
+    .strip__label { display: none; }
+  }
+
   @media (max-width: 620px) {
     .strip__in { gap: 4px 8px; padding-inline: 8px; }
-    .strip__label { display: none; }
     .strip--waits .strip__in { padding-inline: var(--gutter); }
     .strip__cta { min-height: 36px; padding: 4px 12px; font-size: var(--text-xs); }
   }

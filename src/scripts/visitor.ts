@@ -15,7 +15,7 @@ function kept(): { who?: unknown; ticks?: unknown } {
 }
 
 const before = kept();
-let voice: Voice = before.who === 'team' ? 'team' : 'alone';
+let voice: Voice = before.who === 'alone' ? 'alone' : 'team';
 const ticked = new Set<ProblemKey>(
   problems.map(({ key }) => key).filter((key) => Array.isArray(before.ticks) && before.ticks.includes(key)),
 );

@@ -30,6 +30,13 @@ export const site = {
     joke: 'No emails were harmed during this meeting. A few were finally answered.',
   },
   hello: 'HELLO',
+  /** The trial, and the lowest price with it, once the prices are known. */
+  offer: {
+    /** The button of the bar (HTML). */
+    tryIt: 'Try it<span class="more"> for free</span>',
+    trial: '14 days free, no bank card.',
+    from: (price: string) => `From ${price} per month, 14 days free, no bank card.`,
+  },
   startBand: {
     title: 'Your turn.',
     text: 'Create your account. <span class="more">Come alone, or invite your colleagues afterwards.</span>',

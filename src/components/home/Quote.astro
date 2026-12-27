@@ -1,19 +1,34 @@
 ---
-/** What a customer says, after the meeting. Without a quote among the words, nothing is shown. */
+/** What a customer says, before the meeting: a figure, one envelope for each reply it counts, and their words.
+ *  Without a quote among the words, nothing is shown. */
 import './Quote.css';
 import Badge from '../ui/Badge.astro';
+import Marker from '../ui/Marker.astro';
 import { wordsFor } from '../../i18n';
 
 const { home: { quote, share } } = wordsFor(Astro.currentLocale);
+/* Twenty replies, five on a line; the last one was retouched. */
+const replies = Array.from({ length: 20 }, (_, i) => ({ x: (i % 5) * 66 + 4, y: Math.floor(i / 5) * 52 + 6, last: i === 19 }));
 ---
 {quote && (
   <section class="quote" id="quote">
     <figure class="wrap quote__grid">
-      <figcaption><Badge says={share.teamBadge} name={quote.who} /></figcaption>
-      <blockquote>
-        <p class="quote__says">{share.quotes[0]}{quote.says}{share.quotes[1]}</p>
-        <p class="quote__then">{quote.then}</p>
-      </blockquote>
+      <div>
+        <p class="quote__figure"><Marker>{quote.figure}</Marker> {quote.counts}</p>
+        <blockquote>{share.quotes[0]}{quote.says}{share.quotes[1]}</blockquote>
+        <figcaption><Badge says={share.teamBadge} name={quote.who} /> <span>{quote.what}</span></figcaption>
+      </div>
+      <svg class="quote__replies" viewBox="0 0 336 214" role="img" aria-label={quote.drawing}>
+        {replies.map(({ x, y, last }) => (
+          <g transform={`translate(${x} ${y})`}>
+            <use href="#envelope" width="56" height="38"></use>
+            <circle class:list={['o', last ? 'yl' : 'bl']} style="--w:2" cx="54" cy="35" r="9"></circle>
+            {last
+              ? <path class="o none" style="--w:2.2" d="M50.5 38.5l1-3.2 5-5 2.2 2.2-5 5z"></path>
+              : <path class="quote__tick" d="M50 35.2l2.8 2.8 5-5.6"></path>}
+          </g>
+        ))}
+      </svg>
     </figure>
   </section>
 )}

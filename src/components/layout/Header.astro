@@ -1,11 +1,12 @@
 ---
-/** The bar every page starts with: red over the meeting, paper elsewhere. */
+/** The bar every page starts with: red over the meeting, paper elsewhere. It holds the languages of the page, once there are several. */
 import './Header.css';
 import Button from '../ui/Button.astro';
-import { wordsFor } from '../../i18n';
+import { languageNames, wordsFor } from '../../i18n';
+import type { Alternate } from '../../i18n/alternates';
 import { linksFor } from '../../i18n/links';
-interface Props { onRed?: boolean }
-const { onRed } = Astro.props;
+interface Props { onRed?: boolean; alternates: Alternate[] }
+const { onRed, alternates } = Astro.props;
 const { site } = wordsFor(Astro.currentLocale);
 const links = linksFor(Astro.currentLocale);
 const pages = [
@@ -23,5 +24,12 @@ const pages = [
   <nav class="header__nav" aria-label={site.nav.label}>
     {pages.map(({ href, text }) => <a href={href} aria-current={href === Astro.url.pathname ? 'page' : undefined}>{text}</a>)}
   </nav>
-  <Button class="header__start" look={onRed ? 'ghost' : 'yolk'} size="small" href={links.getStarted}>{site.nav.getStarted}</Button>
+  {alternates.length > 1 && (
+    <nav class="header__languages" aria-label={site.foot.languages}>
+      {alternates.map(({ locale, path }) => (
+        <a href={path} lang={locale} hreflang={locale} aria-label={languageNames[locale]} aria-current={path === Astro.url.pathname ? 'true' : undefined}>{locale.toUpperCase()}</a>
+      ))}
+    </nav>
+  )}
+  <Button class="header__start" look={onRed ? 'ghost' : 'yolk'} size="small" href={links.getStarted}><span set:html={site.offer.tryIt} /></Button>
 </header>
