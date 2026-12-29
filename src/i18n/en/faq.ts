@@ -16,6 +16,11 @@ export interface Question { theme: Theme; doubt?: boolean; question: string; ans
 /** The questions and their answers. An answer may lead to a page. */
 export const questions = (to: Links, prices: { alone: string; team: string } | null, contact: { email?: string | undefined; booking?: string | undefined }): Question[] => [
   {
+    theme: 'mail', doubt: true,
+    question: 'We already share a mailbox. Is that not enough?',
+    answer: '“Did you answer them?”<br>“No, I thought you did.”<br>If you hear that at the office, then no, it is not enough. In Klaro Inbox, you see who takes care of each email, and which ones are still waiting. You keep your Gmail or Outlook mailbox.',
+  },
+  {
     theme: 'mail',
     question: 'Which mailboxes can I connect?',
     answer: 'Gmail, Outlook and Microsoft 365, by signing in at Google or Microsoft, so without giving us a password. Other mailboxes work too, with their address and password (IMAP and SMTP).',

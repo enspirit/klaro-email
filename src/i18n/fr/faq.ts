@@ -10,6 +10,7 @@ export const faq: typeof english = {
 };
 
 export const questions: typeof englishQuestions = (to, prices, contact) => [
+  { theme: 'mail', doubt: true, question: 'On a déjà une boîte partagée, ça ne suffit pas ?', answer: '« Tu lui as répondu ? »<br>« Non, je croyais que c’était toi. »<br>Si vous entendez ça au bureau, non, ça ne suffit pas. Dans Klaro Inbox, on voit qui s’occupe de chaque email et lesquels attendent encore. Vous gardez votre boîte Gmail ou Outlook.' },
   { theme: 'mail', question: 'Quelles boîtes mail je peux connecter ?', answer: 'Gmail, Outlook et Microsoft 365, en vous connectant chez Google ou Microsoft, donc sans nous donner de mot de passe. Les autres boîtes marchent aussi, avec leur adresse et leur mot de passe (IMAP et SMTP).' },
   { theme: 'mail', question: 'Qu’est-ce qui change dans ma boîte mail ?', answer: 'Rien. Elle reste où elle est. Klaro Inbox lit le dossier que vous avez choisi et envoie vos réponses depuis votre adresse. Si vous répondez depuis votre messagerie habituelle, Klaro Inbox le voit aussi.' },
   { theme: 'mail', question: 'C’est pour une personne ou pour une équipe ?', answer: 'Les deux. Tout seul, vous êtes le seul à voir vos boîtes mail. En équipe, vous partagez les boîtes comme contact@ ou info@, et chacun garde ses boîtes personnelles pour lui.' },
