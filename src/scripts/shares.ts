@@ -8,6 +8,9 @@ export interface Share {
   element: HTMLElement;
 }
 
+/** The time to read a pain and to look at its drawing, in milliseconds. */
+const READING = 7000;
+
 export function runShares(): Share[] {
   return all('[data-share]').map((element) => {
     const key = element.dataset.share as ProblemKey;
@@ -76,6 +79,23 @@ function run(element: HTMLElement, play: Play | undefined): void {
       nudge.disconnect();
     }, { threshold: 0.7 });
     nudge.observe(stage);
+
+    /* A share nobody has touched shows its relief once the pain has been read, and stays there.
+       The count starts again when the scene leaves the window before the end. */
+    let reading: number | undefined;
+    const relieve = new IntersectionObserver((entries) => {
+      window.clearTimeout(reading);
+      if (touched || !entries.at(-1)!.isIntersecting) return;
+      reading = window.setTimeout(() => {
+        if (touched) return;
+        touched = true;
+        relieve.disconnect();
+        control.classList.remove('is-nudging');
+        for (const choice of all<HTMLInputElement>('input', control)) choice.checked = choice.value === 'after';
+        show(true);
+      }, READING);
+    }, { threshold: 0.7 });
+    relieve.observe(stage);
   }
 
   show(false);
