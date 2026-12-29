@@ -14,7 +14,7 @@ export const pricing: typeof english = {
   all: 'Toutes les questions',
   came: 'Je viens',
   whatIsIn: 'Ce qu’il y a dedans',
-  go: 'Commencer',
+  go: 'Essayer gratuitement',
   onQuote: 'Sur devis',
   ask: 'On en parle',
   book: 'Prendre rendez-vous',

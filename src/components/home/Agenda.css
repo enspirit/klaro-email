@@ -65,6 +65,11 @@
     .agenda li:not(.is-current) span { display: inline; }
   }
 
+  @media (max-width: 740px) {
+    .agenda .is-current a { padding: 0 7px; }
+    .agenda .is-current span { display: none; }
+  }
+
   /* On a phone: the numbers, the one on screen lit, and the way in. */
   @media (max-width: 620px) {
     .agenda { justify-content: space-between; gap: 0; }

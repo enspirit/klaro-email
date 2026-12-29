@@ -40,7 +40,7 @@ export const site = {
   startBand: {
     title: 'Your turn.',
     text: 'Create your account. <span class="more">Come alone, or invite your colleagues afterwards.</span>',
-    go: 'Get started',
+    go: 'Try it for free',
   },
   shot: { enlarge: 'Enlarge', enlargeThis: 'Enlarge this screen:', enlarged: 'A screen of the product, enlarged', close: 'Close' },
   carousel: { slide: 'slide', of: 'of', howTo: 'slide sideways, or use the arrow keys', which: 'Which screen to show' },

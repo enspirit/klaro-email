@@ -44,7 +44,7 @@ export const articles = {
   builtIn: {
     title: 'Or have it built in.',
     text: (habit: string) => `Klaro Inbox builds <em>${habit}</em> in: this is where it does it.`,
-    go: 'Get started',
+    go: 'Try it for free',
     see: 'See the nine habits',
   },
 };

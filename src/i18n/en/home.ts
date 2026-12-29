@@ -109,7 +109,7 @@ export const home = {
     scrawl: 'Before you go…',
     title: 'There is probably a client waiting for your answer.',
     text: 'Connect your mailbox, and you will see right away who it is.',
-    go: "See who's waiting",
+    go: 'Try it for free',
     drawing: 'An empty blue chair with a name sticker on it, waiting for you.',
     /** By the number of hands raised, from none to all six. */
     count: [

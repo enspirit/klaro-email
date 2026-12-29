@@ -39,5 +39,5 @@ export const articles: typeof english = {
   ways: { title: 'Dans Klaro Inbox, à votre façon.', lead: 'Prenez ce qui vous va et laissez le reste.' },
   between: 'Les autres habitudes',
   sources: 'Les étapes viennent de',
-  builtIn: { title: 'Ou laissez faire Klaro Inbox.', text: (habit: string) => `<em>${habit}</em> est déjà dans Klaro Inbox.`, go: 'Commencer', see: 'Voir les 9 habitudes' },
+  builtIn: { title: 'Ou laissez faire Klaro Inbox.', text: (habit: string) => `<em>${habit}</em> est déjà dans Klaro Inbox.`, go: 'Essayer gratuitement', see: 'Voir les 9 habitudes' },
 };

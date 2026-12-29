@@ -14,7 +14,7 @@ export const pricing = {
   all: 'All the questions',
   came: 'I came',
   whatIsIn: 'What is in it',
-  go: 'Get started',
+  go: 'Try it for free',
   onQuote: 'Custom quote',
   ask: 'Let’s talk',
   book: 'Book a call',

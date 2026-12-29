@@ -13,7 +13,7 @@ const { site } = wordsFor(Astro.currentLocale);
   <div class="strip__in">
     <span class="strip__label hand" aria-hidden="true">{label}</span>
     <slot />
-    <Button class="strip__cta" size="small" href={linksFor(Astro.currentLocale).getStarted}>{site.nav.getStarted}</Button>
+    <Button class="strip__cta" size="small" href={linksFor(Astro.currentLocale).getStarted}><span set:html={site.offer.tryIt} /></Button>
   </div>
 </nav>
 <script>

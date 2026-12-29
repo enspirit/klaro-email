@@ -38,7 +38,7 @@ export const site = {
   startBand: {
     title: 'À votre tour.',
     text: 'Créez votre compte. <span class="more">Venez tout seul, ou invitez vos collègues ensuite.</span>',
-    go: 'Commencer',
+    go: 'Essayer gratuitement',
   },
   shot: { enlarge: 'Agrandir', enlargeThis: 'Agrandir cet écran :', enlarged: 'Un écran du produit, agrandi', close: 'Fermer' },
   carousel: { slide: 'écran', of: 'sur', howTo: 'faites glisser, ou utilisez les flèches', which: 'Quel écran afficher' },

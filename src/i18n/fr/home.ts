@@ -95,7 +95,7 @@ export const home: typeof english = {
     scrawl: 'Avant de partir…',
     title: 'Il y a sûrement un client qui attend votre réponse.',
     text: 'Connectez votre boîte mail, vous verrez tout de suite lequel.',
-    go: 'Voir qui attend',
+    go: 'Essayer gratuitement',
     drawing: 'Une chaise bleue vide avec un badge, qui vous attend.',
     count: [
       'Vous n’avez pas levé la main une seule fois. On vous croit. La chaise est libre quand même.',
