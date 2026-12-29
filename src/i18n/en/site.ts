@@ -15,7 +15,7 @@ export const site = {
   foot: {
     label: 'All pages',
     product: 'Klaro Inbox',
-    nine: 'The nine habits',
+    nine: 'The 9 habits',
     read: 'To read',
     legal: 'Small print',
     feed: 'RSS feed',
@@ -30,10 +30,17 @@ export const site = {
     joke: 'No emails were harmed during this meeting. A few were finally answered.',
   },
   hello: 'HELLO',
+  /** The trial, and the lowest price with it, once the prices are known. */
+  offer: {
+    /** The button of the bar (HTML). */
+    tryIt: 'Try it<span class="more"> for free</span>',
+    trial: '14 days free, no bank card.',
+    from: (price: string) => `From ${price} per month, 14 days free, no bank card.`,
+  },
   startBand: {
-    title: 'Do this to your own email.',
-    text: 'It begins with creating your organisation. <span class="more">Come alone, or invite your colleagues afterwards.</span>',
-    go: 'Get started',
+    title: 'Your turn.',
+    text: 'Create your account. <span class="more">Come alone, or invite your colleagues afterwards.</span>',
+    go: 'Try it for free',
   },
   shot: { enlarge: 'Enlarge', enlargeThis: 'Enlarge this screen:', enlarged: 'A screen of the product, enlarged', close: 'Close' },
   carousel: { slide: 'slide', of: 'of', howTo: 'slide sideways, or use the arrow keys', which: 'Which screen to show' },

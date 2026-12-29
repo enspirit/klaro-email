@@ -25,7 +25,7 @@ const alternates = typeof at === 'function' ? alternatesOf(at) : at;
 const { site } = wordsFor(Astro.currentLocale);
 ---
 <!doctype html>
-<html lang={localeOf(Astro.currentLocale)} data-who="alone">
+<html lang={localeOf(Astro.currentLocale)} data-who="team">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,15 +41,15 @@ const { site } = wordsFor(Astro.currentLocale);
         root.classList.add('js');
         try {
           var kept = JSON.parse(sessionStorage.getItem('klaro-inbox.visitor') || '{}');
-          if (kept.who === 'team') root.dataset.who = 'team';
-        } catch (e) { /* Nothing kept: they came alone. */ }
+          if (kept.who === 'alone') root.dataset.who = 'alone';
+        } catch (e) { /* Nothing kept: they came with the team. */ }
       })(document.documentElement);
     </script>
   </head>
   <body>
     <a class="skip" href="#content">{site.skip}</a>
     <Symbols />
-    <Header onRed={onRed ?? false} />
+    <Header onRed={onRed ?? false} alternates={alternates} />
     <main id="content" tabindex="-1">
       <slot />
       {chair && <Closing counts={chair === 'counted'} />}

@@ -17,7 +17,7 @@ const peeking = [
 ];
 ---
 <section class="hero">
-  <h1 class="hero__title">
+  <h1 class:list={['hero__title', hero.email.length > 6 && 'hero__title--long']}>
     <span class="hero__ask" set:html={hero.ask} />
     <span class="hero__field">
       <span class="hero__email">
@@ -35,7 +35,7 @@ const peeking = [
   <div class="hero__foot">
     <p class="hero__line">{hero.fine}<br />{hero.makeIt} <TurningWord words={hero.turning} /></p>
     <div class="hero__welcome">
-      <p>{hero.welcome} <span class="more">{hero.scroll}</span></p>
+      <p>{hero.welcome} <span class="more">{hero.promises}</span></p>
       <div class="hero__go">
         <Button look="white" size="small" href="#sign-in">{hero.door} <Icon name="down" /></Button>
         <Button look="ghost" size="small" href={linksFor(Astro.currentLocale).cure}>{hero.skip}</Button>

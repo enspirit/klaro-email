@@ -7,9 +7,11 @@ import Scrawl from '../ui/Scrawl.astro';
 import Title from '../ui/Title.astro';
 import { wordsFor } from '../../i18n';
 import { linksFor } from '../../i18n/links';
+import { pricesFor } from '../../prices';
 interface Props { counts: boolean }
 const { counts } = Astro.props;
 const { home: { chair, share }, site } = wordsFor(Astro.currentLocale);
+const prices = pricesFor(Astro.currentLocale);
 ---
 <section class="closing" id="chair">
   <div class="wrap closing__grid">
@@ -19,6 +21,7 @@ const { home: { chair, share }, site } = wordsFor(Astro.currentLocale);
       <p set:html={chair.text} />
       {counts && <p class="closing__count needs-js" data-hands={JSON.stringify(chair.count)}>{chair.count[0]}</p>}
       <p class="closing__go"><Button look="ink" size="big" href={linksFor(Astro.currentLocale).getStarted}>{chair.go}</Button></p>
+      {counts && prices && <p class="closing__price">{site.offer.from(prices.alone)}</p>}
     </div>
     <svg class="closing__chair" viewBox="0 0 220 356" role="img" aria-label={chair.drawing}>
       <g transform="translate(16 12) scale(1.71)"><Chair /></g>

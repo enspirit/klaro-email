@@ -29,6 +29,12 @@
     text-wrap: balance;
   }
 
+  /* A longer question stays on one line of a computer. */
+  @media (min-width: 721px) {
+    .hero__title--long .hero__ask { font-size: min(8.9vw, 17vh, 168px); }
+    .hero__title--long .hero__email { font-size: min(28vw, 26vh, 260px); white-space: nowrap; }
+  }
+
   .hero__field {
     position: relative;
     display: grid;
@@ -198,6 +204,10 @@
     .hero__email {
       font-size: min(33vw, 29vh, 290px);
       transform: rotate(-3deg) translateY(-12%);
+    }
+
+    .hero__title--long .hero__email {
+      font-size: min(25vw, 22vh, 290px);
     }
 
     .hero__peek {

@@ -1,4 +1,7 @@
 @layer components {
+  .questions-theme + .questions-theme { margin-top: clamp(34px, 4vw, 54px); }
+  .questions-theme .title { margin-bottom: 14px; }
+
   .questions {
     max-width: 880px;
     border-top: var(--line) solid var(--ink);

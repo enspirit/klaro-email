@@ -48,15 +48,17 @@ src/assets/shots/       the screens of the product, one folder per language
 
 ## Words, and another language
 
-No sentence is written in a component: they are in `src/i18n/<language>/`, and addresses are words like the others (`slugs.ts`). To add French:
+No sentence is written in a component: they are in `src/i18n/<language>/`, and addresses are words like the others (`slugs.ts`). The site speaks English and French. To add a language, Dutch for example:
 
-1. Add `fr` to [`src/i18n/locales.ts`](src/i18n/locales.ts), with the name it gives itself.
-2. Copy `src/i18n/en/` to `src/i18n/fr/`, translate it, and add it to `src/i18n/index.ts`. TypeScript says what is missing.
-3. Copy `src/content/legal/en/` to `fr/` and translate it.
-4. Translate the articles you want, under the same file names. Those that are missing are not listed in French.
-5. Take the screens again in French, in `src/assets/shots/fr/`. Until then the English ones are shown.
+1. Add `nl` to [`src/i18n/locales.ts`](src/i18n/locales.ts), with the name it gives itself.
+2. Copy `src/i18n/en/` to `src/i18n/nl/`, translate it, and add it to `src/i18n/index.ts`. TypeScript says what is missing.
+3. Copy `src/content/legal/en/` to `nl/` and translate it.
+4. Translate the articles you want, under the same file names. Those that are missing are not listed in that language.
+5. Take the screens again, in `src/assets/shots/nl/`. Until then the English ones are shown.
 
-French then stands under `/fr/`, with `hreflang` links, a sitemap for both, and the choice of language in the footer. The style guide stays in English, and there is one 404 page, in the language at the root.
+The language then stands under `/nl/`, with `hreflang` links, a sitemap for all, and the choice of language in the footer. The style guide stays in English, and there is one 404 page, in the language at the root.
+
+In French, three things are still in English: the legal pages, the articles and the screens of the product.
 
 ## Articles
 

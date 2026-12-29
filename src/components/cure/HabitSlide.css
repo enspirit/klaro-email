@@ -15,7 +15,7 @@
   .habit-slide .screens__show { margin-top: calc(8px + var(--air) * .45); }
 
   .habit-slide__cures { flex: 1 1 380px; min-width: 0; font-size: var(--text-sm); font-weight: 600; line-height: 1.35; color: var(--ink-soft); }
-  .habit-slide__cures q { margin-left: .35em; quotes: "\201C" "\201D"; color: var(--red-deep); font-size: var(--text-md); font-weight: 800; letter-spacing: -.015em; }
+  .habit-slide__cures q { margin-left: .35em; quotes: auto; color: var(--red-deep); font-size: var(--text-md); font-weight: 800; letter-spacing: -.015em; }
 
   /* What the visitor ticked on the first page: a tick on the habits that cure it, and before its own words. */
   .habit-slide__cures q.is-mine::before { content: "\2713\00a0" open-quote; }

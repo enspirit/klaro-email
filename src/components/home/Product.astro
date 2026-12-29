@@ -1,0 +1,24 @@
+---
+/** The product itself, right after the opening: three of its screens, one at a time. */
+import './Product.css';
+import Screens from '../ui/Screens.astro';
+import Scrawl from '../ui/Scrawl.astro';
+import ShotDialog from '../ui/ShotDialog.astro';
+import Title from '../ui/Title.astro';
+import type { ShotName } from '../../data/shots';
+import { wordsFor } from '../../i18n';
+
+const { home: { product } } = wordsFor(Astro.currentLocale);
+const screens: ShotName[] = ['board', 'split-person', 'draft'];
+---
+<section class="product" id="product">
+  <div class="wrap product__grid">
+    <div>
+      <Scrawl>{product.scrawl}</Scrawl>
+      <Title as="h2">{product.title}</Title>
+      <p class="product__text">{product.text}</p>
+    </div>
+    <Screens shots={screens.map((name, i) => ({ name, label: product.names[i] }))} />
+  </div>
+  <ShotDialog />
+</section>

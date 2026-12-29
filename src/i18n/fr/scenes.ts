@@ -1,0 +1,63 @@
+/** The words written in the eight drawings of the meeting, and what each drawing shows. */
+import type { scenes as english } from '../en/scenes';
+
+export const scenes: typeof english = {
+  steps: { toSort: 'À trier', ours: 'À nous', theirs: 'À eux', closed: 'Fini' },
+  unread: { label: 'Un tas d’enveloppes non lues se range dans un tableau à quatre colonnes : À trier, À nous, À eux et Fini.', unread: 'non lus' },
+  noise: {
+    label: 'Newsletters, reçus et notifications recouvrent deux lettres écrites par des gens, puis des règles les mettent à part.',
+    front: 'Devant vous',
+    aside: 'Mis à part',
+    trays: ['Newsletters', 'Reçus', 'Notifications'],
+    newsletters: ['-50 % !', 'Lettre hebdo', 'Webinaire !!'],
+    receipts: ['Facture', 'Paiement ok', 'Colis parti'],
+    notifications: ['no-reply', 'Ping !', '1 alerte'],
+    lunch: 'On déjeune ?',
+    talk: ['On s’appelle', 'jeudi ?'],
+    people: ['Écrits par des gens.', 'Ils restent devant.'],
+  },
+  mailboxes: { label: 'Quelqu’un jongle avec trois boîtes mail, puis les trois alimentent un seul tableau.', board: 'Un tableau', boxes: ['info@', 'ventes@', 'moi@'] },
+  answer: {
+    label: 'Une enveloppe importante attend sur une chaise et prend la poussière, puis devient une carte dans la colonne À nous.',
+    day: 'Jour',
+    important: 'Important',
+    back: ['Le client a réécrit.', 'La carte est revenue.'],
+  },
+  followup: {
+    label: 'Un email envoyé reste sans réponse. Sept jours passent, et la carte revient de À eux à À nous.',
+    days: 'Jours sans réponse',
+    back: ['7 jours sans réponse :', 'ça revient chez vous.'],
+    cricket: 'cri…',
+  },
+  todos: {
+    label: 'Une tâche se perd dans une liste d’emails, puis devient une carte avec une priorité, une catégorie et une relation.',
+    todo: 'À faire : envoyer le devis',
+    wrote: 'Sam a écrit',
+    title: 'Envoyer le devis',
+    chips: ['Prioritaire', 'Devis', 'Client'],
+    steps: 'une carte, étape par étape',
+  },
+  who: {
+    label: 'Deux collègues se renvoient un email, puis le tableau montre une ligne par personne et une pour ce que personne n’a pris.',
+    who: 'Qui',
+    says: 's’occupe de quoi',
+    nobody: ['Libre', ''],
+    free: 'à prendre',
+    forward: 'TR:',
+    notMine: ['Pas moi.', 'Moi non plus.'],
+  },
+  questions: {
+    label: 'La même question arrive sans arrêt et la même réponse est retapée. Puis quelques mots deviennent un brouillon complet.',
+    categories: ['Question', 'Problème', 'Demande', 'Facture'],
+    question: 'Vous livrez le samedi ?',
+    few: 'samedi',
+    fewSays: 'quelques mots',
+    draftSays: 'Brouillon',
+    draft: ['Bonjour Sam,', 'Oui, nous livrons le samedi jusqu’à', 'midi. À samedi !', 'Claire'],
+    waits: 'Modifier',
+    send: 'Envoyer',
+    typedSays: 'Notre réponse, retapée. Encore.',
+    typed: ['Bonjour ! Oui, nous livrons', 'le samedi jusqu’à midi.'],
+    times: 'Déjà retapée :',
+  },
+};

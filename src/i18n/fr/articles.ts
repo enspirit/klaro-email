@@ -1,0 +1,43 @@
+/** The blog, the page of the habits by hand, and what surrounds an article. */
+import type { articles as english } from '../en/articles';
+
+export const articles: typeof english = {
+  blog: {
+    title: 'Blog : de meilleures habitudes avec ses emails',
+    description: '9 habitudes pour vos emails, et comment les mettre en place dans Gmail, Outlook, Thunderbird et Apple Mail.',
+    scrawl: 'Le compte rendu de la réunion.',
+    heading: 'Ce qu’on s’est dit sur les emails.',
+    lead: 'Les habitudes qui aident, et comment les mettre en place dans la messagerie que vous avez déjà.',
+    empty: 'Les premiers articles arrivent bientôt.',
+    feed: 'Suivre par RSS',
+  },
+  byHand: {
+    title: '9 habitudes pour ne plus subir ses emails',
+    description: '9 habitudes pour organiser vos emails : ce que chacune règle, et comment faire dans votre messagerie.',
+    scrawl: 'Pas prêt à changer d’outil ? Ok.',
+    heading: '9 habitudes, à la main.',
+    lead: 'Vous pouvez toutes les mettre en place dans votre messagerie actuelle. <span class="more">Prenez-en une, essayez-la une semaine, puis passez à la suivante.</span>',
+    someMissing: '<strong>Certains guides ne sont pas encore écrits.</strong><span class="more"> Ce sont les messageries sans lien.</span>',
+    noneWritten: '<strong>Les guides arrivent.</strong><span class="more"> Il y en aura un par habitude et par messagerie.</span>',
+    in: 'À la main dans',
+    stops: 'La limite',
+    see: 'Voir dans Klaro Inbox',
+    read: 'Lire l’article',
+  },
+  kinds: { habit: 'Habitude', howTo: 'Guide', post: 'Article', draft: 'Brouillon' },
+  minutes: (n: number) => `${n} min de lecture`,
+  updated: 'Mis à jour le',
+  tested: 'Étapes testées le',
+  draft: '<strong>Brouillon.</strong> Cet article n’est pas publié.',
+  untested: '<strong>Brouillon, étapes pas encore testées.</strong>',
+  crumbs: 'Vous êtes ici',
+  theHabit: 'L’habitude',
+  otherClients: 'La même habitude dans',
+  related: 'Va bien avec',
+  nth: (n: number, of: number) => `Habitude ${n} sur ${of}`,
+  inShort: 'En bref',
+  ways: { title: 'Dans Klaro Inbox, à votre façon.', lead: 'Prenez ce qui vous va et laissez le reste.' },
+  between: 'Les autres habitudes',
+  sources: 'Les étapes viennent de',
+  builtIn: { title: 'Ou laissez faire Klaro Inbox.', text: (habit: string) => `<em>${habit}</em> est déjà dans Klaro Inbox.`, go: 'Essayer gratuitement', see: 'Voir les 9 habitudes' },
+};

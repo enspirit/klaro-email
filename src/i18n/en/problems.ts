@@ -8,17 +8,17 @@ export const problems = {
   who: {
     short: 'Right person',
     alone: null,
-    team: 'Emails don\'t reach the right person.',
+    team: 'We forward emails and nobody knows who answers.',
   },
   questions: {
     short: 'Same questions',
     alone: null,
-    team: 'We answer the same questions over and over.',
+    team: 'We type the same answers all day long.',
   },
   noise: {
     short: 'Noise',
-    alone: 'Newsletters and notifications bury what matters.',
-    team: 'Newsletters and notifications bury what matters.',
+    alone: 'I miss emails among the newsletters.',
+    team: 'We miss client emails among the newsletters.',
   },
   mailboxes: {
     short: 'Mailboxes',
@@ -28,16 +28,16 @@ export const problems = {
   answer: {
     short: 'Answering',
     alone: 'I forget to answer important emails.',
-    team: 'We forget to answer important emails.',
+    team: 'We thought somebody had answered.',
   },
   followup: {
     short: 'Following up',
     alone: 'I forget to follow up when nobody answers.',
-    team: 'We forget to follow up when nobody answers.',
+    team: 'We sent a quote and forgot to follow up.',
   },
   todos: {
     short: 'To-dos',
-    alone: 'My to-dos are lost among my emails.',
-    team: 'Our to-dos are lost among our emails.',
+    alone: 'I email myself so I don’t forget.',
+    team: 'We email ourselves so we don’t forget.',
   },
 };

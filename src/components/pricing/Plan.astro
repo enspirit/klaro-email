@@ -1,15 +1,16 @@
 ---
-/** A plan: a name sticker with a price. What is in it is folded on a phone (scripts/plans.ts). */
+/** A plan: a name sticker with a price. One of them may stand out, with a line that says who it is for (pick). What is in it is folded on a phone (scripts/plans.ts). */
 import './Plan.css';
 import Button from '../ui/Button.astro';
 import Hello from '../ui/Hello.astro';
 import { wordsFor } from '../../i18n';
-interface Props { name: string; amount: string; unit?: string; lead: string; note?: string; list?: string[]; href: string; label: string; tilt: number }
-const { name, amount, unit, lead, note, list, href, label, tilt } = Astro.props;
+interface Props { name: string; amount: string; unit?: string; lead: string; note?: string; list?: string[]; href: string; label: string; tilt: number; pick?: string }
+const { name, amount, unit, lead, note, list, href, label, tilt, pick } = Astro.props;
 const { pricing } = wordsFor(Astro.currentLocale);
 ---
-<li class="plan" style={`--tilt:${tilt}deg`}>
+<li class:list={['plan', pick && 'plan--pick']} style={`--tilt:${tilt}deg`}>
   <Hello says={pricing.came} />
+  {pick && <p class="plan__pick">{pick}</p>}
   <h2 class="plan__name hand">{name}</h2>
   <p class="plan__price"><span class="plan__amount">{amount}</span>{unit && <span class="plan__unit">{unit}</span>}</p>
   <p class="plan__lead">{lead}</p>
@@ -20,7 +21,7 @@ const { pricing } = wordsFor(Astro.currentLocale);
       <ul class="plan__list">{list.map((line) => <li>{line}</li>)}</ul>
     </details>
   )}
-  <p class="plan__go"><Button look="white" size="small" wide href={href}>{label}</Button></p>
+  <p class="plan__go"><Button look={pick ? 'red' : 'white'} size="small" wide href={href}>{label}</Button></p>
 </li>
 <script>
   import { foldPlans } from '../../scripts/plans';

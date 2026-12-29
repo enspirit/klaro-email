@@ -1,5 +1,8 @@
 @layer components {
   .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px clamp(18px, 2.4vw, 34px); align-items: start; }
+  .plans__questions { margin-top: var(--section); }
+  .plans__questions .title { margin-bottom: 22px; }
+  .plans__all { margin-top: 20px; font-weight: 700; }
   .plans__foot { max-width: 78ch; margin-top: 34px; font-size: var(--text-sm); color: var(--ink-soft); }
 
   .plan {
@@ -11,6 +14,27 @@
     background: var(--white);
     overflow: hidden;
     transform: rotate(var(--tilt));
+  }
+
+  /* The one that stands out. */
+  .plan--pick { position: relative; border-width: var(--line-thick); background: var(--yolk-pale); box-shadow: 8px 8px 0 var(--ink); overflow: visible; }
+  .plan--pick .hello { border-radius: calc(var(--radius-l) - var(--line-thick)) calc(var(--radius-l) - var(--line-thick)) 0 0; }
+
+  /* A label stuck over its top edge, so that the sticker still reads in one go. */
+  .plan__pick {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 50%;
+    padding: 5px 16px 6px;
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--yolk);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    transform: translate(-50%, -86%) rotate(-2deg);
   }
 
   .plan__name { padding: 16px 20px 0; font-size: clamp(34px, 3.2vw, 44px); line-height: 1; text-align: center; }
@@ -67,6 +91,8 @@
     }
 
     .plan .hello { display: none; }
+    .plan--pick { margin: 0 calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: var(--yolk-pale); box-shadow: none; }
+    .plan__pick { position: static; width: fit-content; margin-bottom: 12px; padding: 4px 12px 5px; border-width: var(--line-thin); font-size: var(--text-xs); transform: none; }
     .plan__name { padding: 0; text-align: left; }
     .plan__price { justify-content: flex-start; margin: 8px 0 0; padding: 0; border: 0; }
     .plan :is(.plan__lead, .plan__note) { padding: 8px 0 0; }

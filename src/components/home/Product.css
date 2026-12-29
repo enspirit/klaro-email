@@ -1,0 +1,21 @@
+@layer components {
+  .product { padding: var(--section) 0; border-top: var(--line-thick) solid var(--ink); }
+
+  .product__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px var(--columns); align-items: center; }
+  .product .title { margin-top: 10px; }
+  .product__text { max-width: 34ch; margin-top: 16px; font-size: var(--text-lead); font-weight: 500; }
+  .product .screens__head { justify-content: flex-start; }
+
+  @media (max-width: 1099px) {
+    .product__grid { grid-template-columns: minmax(0, 1fr); }
+    .product__text { max-width: 50ch; }
+  }
+
+  /* On a phone the three screens are as tall, so that nothing below them moves. */
+  @media (max-width: 620px) {
+    .product { padding: var(--section-s) 0; }
+    .product__text { margin-top: 10px; }
+    .product .shot img { aspect-ratio: 7 / 6; object-fit: cover; object-position: 50% 0; }
+    .product .shot figcaption { min-height: 3.2em; }
+  }
+}
